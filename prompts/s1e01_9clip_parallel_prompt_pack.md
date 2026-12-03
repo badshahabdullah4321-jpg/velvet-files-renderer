@@ -23,7 +23,7 @@ Use a restrained, photorealistic live-action thriller aesthetic: deliberate came
 **Canon source:** current S1E01 Clip 01 dialogue file establishes a sealed file, X-14, R-7, H-06 archive vault, gatekeeper role and the rule that the file stays closed. It does not establish exact prop design or character appearance.
 
 **Prompt (approved-facts-only visual):**
-A restrained live-action cinematic shot of a sealed archival case, kept closed, in a secure archive-vault setting. The camera makes a slow, physically coherent push-in toward the sealed case; subtle environmental motion only, natural lens depth, realistic material response, controlled practical low-key lighting, fine film texture, photorealistic live-action cinematography. No person or face is visible. The seal remains intact and the case never opens. No readable text, no invented labels, no logos, no extra props, no new story information.
+A restrained live-action cinematic shot of a sealed file, kept closed, in a secure archive-vault setting. The camera makes a slow, physically coherent push-in toward the sealed file; subtle environmental motion only, natural lens depth, realistic material response, controlled practical low-key lighting, fine film texture, photorealistic live-action cinematography. No person or face is visible. The seal remains intact and the case never opens. No readable text, no invented labels, no logos, no extra props, no new story information.
 
 **Negative:** use the global negative prompt.  
 **GPU path:** LTX-Video 720p attempt → Wan 2.2 TI2V-5B 4-bit fallback → Wan 2.1 T2V-1.3B 480p fallback → Real-ESRGAN → 1080p MP4 + SHA-256.  
@@ -57,10 +57,10 @@ Each website receives one account only. Website outputs are not accepted as fina
 **Export check:** native resolution, watermark, duration, downloadability, rights, generation date and account credit cost.  
 **Current prompt content:** MISSING — do not generate until approved source shot is supplied.
 
-### Clip 09 — Vidu or Luma (one account on whichever platform is selected)
+### Clip 09 — Vidu + Luma (one account on each platform; parallel candidates)
 **Prompt:** Use the approved scene prompt for Clip 09 from the source shot list. Preserve the shared cinematic language above. Do not add any character, prop, location, dialogue or event not present in the approved source.  
 **Negative:** global negative prompt.  
-**Export check:** native resolution, watermark, duration, downloadability, rights, generation date and account credit cost. Record whether Vidu or Luma was used; do not assume both were used.  
+**Export check:** native resolution, watermark, duration, downloadability, rights, generation date and account credit cost. Run one independent candidate on Vidu and one on Luma, each using its own single account and its own platform-native credits. Compare both exports; select only after rights, watermark and quality checks. This is two platform candidates for the same Clip 09 slot, not a tenth clip.  
 **Current prompt content:** MISSING — do not generate until approved source shot is supplied.
 
 ## Cross-platform consistency checklist
