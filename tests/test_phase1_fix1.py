@@ -1,3 +1,4 @@
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -34,7 +35,6 @@ class AssemblySchemaTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             episode = Path(tmp) / "episode.mp4"
             episode.write_bytes(b"test-mp4-bytes")
-            import hashlib
             digest = hashlib.sha256(episode.read_bytes()).hexdigest()
             records = [{
                 "validation": "PASS_METADATA; FINAL_QC_HOLD",
@@ -49,6 +49,16 @@ class AssemblySchemaTests(unittest.TestCase):
             "validation": "PASS_METADATA; FINAL_QC_HOLD",
             "episode_result": {"episode_mp4": "/missing/episode.mp4", "sha256": "bad"}
         }]))
+
+    def test_existing_episode_with_mismatched_sha_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            episode = Path(tmp) / "episode.mp4"
+            episode.write_bytes(b"real-file-but-wrong-recorded-hash")
+            records = [{
+                "validation": "PASS_METADATA; FINAL_QC_HOLD",
+                "episode_result": {"episode_mp4": str(episode), "sha256": "0" * 64}
+            }]
+            self.assertFalse(assembly_is_valid(records))
 
 if __name__ == "__main__":
     unittest.main()

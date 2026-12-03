@@ -30,25 +30,50 @@ jobs:
           ref: production/s1e01-draft-clips
           fetch-depth: 0
 
-      - name: Preflight repair missing S1E01 Dialogue headings (preserve all spoken words)
+      - name: STEP 0 — Fix 1 regression gate (must pass before any factory setup)
+        id: regression
         shell: bash
         run: |
           set -euo pipefail
-          python -m py_compile pipeline/preflight_dialogue.py
-          python pipeline/preflight_dialogue.py --episode S1E01
+          python --version
+          python -m pip install --disable-pip-version-check Pillow
+          python -m py_compile pipeline/preflight_dialogue.py pipeline/factory_line.py tests/test_phase1_fix1.py
+          export PYTHONPATH="${GITHUB_WORKSPACE}${PYTHONPATH:+:$PYTHONPATH}"
+          python -m unittest discover -s tests -p "test_phase1_fix1.py" -v 2>&1 | tee fix1-regression-tests.log
+          python pipeline/preflight_dialogue.py --episode S1E01 --log docs/preflight-dialogue-repair.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          expected = [277, 277, 270, 266, 269, 261, 252, 256, 250]
+          report = json.loads(Path("docs/preflight-dialogue-repair.json").read_text(encoding="utf-8"))
+          assert report.get("status") == "PASS", report
+          assert report.get("files_checked") == 9, report
+          assert report.get("dialogue_words_changed") is False, report
+          entries = report.get("entries", [])
+          assert len(entries) == 9, report
+          actual = [entry.get("spoken_words_after") for entry in entries]
+          assert actual == expected, {"expected": expected, "actual": actual}
+          assert all(entry.get("words_unchanged") is True for entry in entries), report
+          print("STEP_0_REGRESSION_PASS")
+          print("EXACT_WORD_COUNTS=" + json.dumps(actual))
+          print("FILES_CHECKED=9; DIALOGUE_WORDS_CHANGED=false")
+          PY
 
       - name: Install FFmpeg, fonts, and base Python imaging dependency
+        if: steps.regression.outcome == 'success'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - name: Prepare MOSS-TTS-Nano environment
+        if: steps.regression.outcome == 'success'
         uses: conda-incubator/setup-miniconda@v3
         with:
           python-version: "3.11"
           auto-activate-base: true
 
       - name: Install Pillow into Python 3.11 base environment
+        if: steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
@@ -56,6 +81,7 @@ jobs:
           python -m pip install --no-cache-dir Pillow
 
       - name: Install MOSS-TTS-Nano and model verification dependencies
+        if: steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
@@ -68,6 +94,7 @@ jobs:
           conda run -n moss python -m pip install --no-cache-dir huggingface_hub requests soundfile
 
       - name: Prepare CPU WhisperX forced alignment (Python 3.11)
+        if: steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
@@ -77,6 +104,7 @@ jobs:
           conda run -n align python -m pip install --no-cache-dir whisperx==3.3.4
 
       - name: Verify Apache-2.0 evidence and pin/hash official MOSS model weights
+        if: steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
@@ -92,12 +120,14 @@ jobs:
           PY
 
       - name: Verify exact S1E01 dialogue and regenerate Batch 1 word-count report
+        if: steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
           python - <<'PY'
           import re
           from pathlib import Path
+          expected = {1:277, 2:277, 3:270, 4:266, 5:269, 6:261, 7:252, 8:256, 9:250}
           counts = {}
           for number in range(1, 10):
               path = Path(f"scripts/s1e01/clip-{number:02d}-dialogue.txt")
@@ -107,19 +137,21 @@ jobs:
               section = raw.split("## Dialogue", 1)[1]
               turns = [line.split(":**", 1)[1].strip() for line in section.splitlines() if line.startswith("**") and ":**" in line]
               count = sum(len(re.findall(r"[\w’'-]+", turn)) for turn in turns)
+              if count != expected[number]:
+                  raise SystemExit(f"LOCKED_CLIP_COUNT_CHANGED:{path}:{count}:expected_{expected[number]}")
               if not 250 <= count <= 300:
                   raise SystemExit(f"DIALOGUE_WORD_GATE_FAIL:{path}:{count}:required_250_300")
               counts[number] = count
-          if counts[1] != 277 or counts[2] != 277 or counts[3] != 270:
-              raise SystemExit(f"LOCKED_CLIP_COUNT_CHANGED:{counts}")
-          lines = ["# Batch 1 — S1E01 dialogue word-count verification", "", "- Repository: badshahabdullah4321-jpg/velvet-files-renderer", "- Branch: production/s1e01-draft-clips", "- Counting rule: spoken text in bold speaker turns; speaker labels excluded.", "- Clips 1–3 are preserved unchanged; Clip 3 is 270 words, not 508.", "", "| Clip | Spoken words | Result |", "|---:|---:|---|"]
+          lines = ["# Batch 1 — S1E01 dialogue word-count verification", "", "- Repository: badshahabdullah4321-jpg/velvet-files-renderer", "- Branch: production/s1e01-draft-clips", "- Counting rule: spoken text in bold speaker turns; speaker labels excluded.", "", "| Clip | Spoken words | Result |", "|---:|---:|---|"]
           lines += [f"| {n:02d} | {counts[n]} | PASS |" for n in range(1, 10)]
-          lines += ["", "All nine clips are within the required 250–300 spoken-word range.", "", "The six Clips 4–9 texts are the exact user-supplied dialogue. No merge or publishing approval is implied.", ""]
+          lines += ["", "All nine clips match the locked word counts and are within the required 250–300 spoken-word range.", "", "The six Clips 4–9 texts are the exact user-supplied dialogue. No merge or publishing approval is implied.", ""]
           Path("docs/batch1-wordcount.md").write_text(chr(10).join(lines), encoding="utf-8")
           print("S1E01_WORD_COUNTS=" + str(counts))
           PY
+
       - name: Run real threaded S1E01 queue factory only — no later episode may start
         id: production
+        if: steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
@@ -129,7 +161,7 @@ jobs:
           python -m pipeline.factory_line --episode S1E01 --align-python "conda run -n align python" --moss-python "conda run -n moss python" --resolution 720p
 
       - name: Enforce genuine-motion and release-evidence gate (stills cannot pass)
-        if: always()
+        if: always() && steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
@@ -137,7 +169,7 @@ jobs:
           python pipeline/cinematic_release_gate.py --seasons 1 --start-episode 1 --end-episode 1 --report docs/cinematic-release-gate-s1e01.json
 
       - name: Build explicitly labelled 1080p interim slideshow draft (never final)
-        if: always()
+        if: always() && steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
@@ -151,7 +183,7 @@ jobs:
           fi
 
       - name: Upload interim draft as a workflow artifact (independent of Final gate)
-        if: always()
+        if: always() && steps.regression.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: S1E01-interim-draft-stills-voice-${{ github.run_number }}
@@ -160,7 +192,7 @@ jobs:
           retention-days: 30
 
       - name: Prepare approved episodes for Dropbox delivery
-        if: success()
+        if: success() && steps.regression.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
@@ -180,7 +212,7 @@ jobs:
           PY
 
       - name: Upload final-QC-PASS episodes to Dropbox, if token is configured
-        if: success()
+        if: success() && steps.regression.outcome == 'success'
         env:
           DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
         run: |
@@ -194,7 +226,7 @@ jobs:
           fi
 
       - name: Create GitHub Release fallback when Dropbox token is empty
-        if: success()
+        if: success() && steps.regression.outcome == 'success'
         env:
           DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
           GH_TOKEN: ${{ github.token }}
