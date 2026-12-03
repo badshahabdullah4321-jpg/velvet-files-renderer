@@ -1,34 +1,55 @@
-# S01E06 — Clip 02: The Cost of Silence
+S1E06 — THE FOURTH RECORD
+Clip 02 — The Fourth Reference
+Spoken word count: 285
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Helena discovers the pressure independently and confronts Felix for making decisions on her behalf.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+ELIAS: Show me the fourth reference. Not the summary, the reference itself.
 
-## Dialogue
+NADIA: The fourth reference is one line in the earlier note. It lists a reference code, no holder, no location.
 
-**Felix Cross:** Helena discovers the pressure independently and confronts Felix for making decisions on her behalf.
+MARCO: Only a code?
 
-**Helena Cross:** We need to separate what we know from what we suspect.
+PETER HALES: Only a code. A code is a link, not a proof of custody.
 
-**Isabella Rourke:** Then show me the source, not the conclusion.
+NADIA: The line does not show a signature. It does not show a name. It does not show a date field.
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+ELIAS: Then what does it show?
 
-**Felix Cross:** A testable lead is not permission to put anyone at risk.
+NADIA: It shows that a fourth reference was recorded. The recording is the fact. The meaning is still open.
 
-**Helena Cross:** Agreed. Preserve the original, record the time, and get independent confirmation.
+MARCO: Could the fourth reference be a copy of the third?
 
-**Isabella Rourke:** And if the record contradicts us?
+PETER HALES: Do not call it a copy without evidence. A similar code is not proof of copying.
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+ELIAS: Could the fourth reference be a mistake?
 
-**Felix Cross:** There is one more consequence we have not dealt with yet.
+NADIA: Possible. A recording error, a copy error, or a filing error could explain a difference.
 
-**Helena Cross:** Say it plainly.
+MARCO: Three possibilities, none established.
 
-**Isabella Rourke:** Someone has already reacted to the fact that we are asking questions.
+PETER HALES: Correct. We compare the fourth reference to the available records, we do not choose a motive.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+ELIAS: What are the available records?
+
+NADIA: The receipt copy, the catalogue lines, and the preserved queries from the earlier searches.
+
+MARCO: Does any of those mention the fourth?
+
+NADIA: The catalogue lines mention only the second and third codes. They do not mention the fourth code.
+
+PETER HALES: A missing mention is not proof of absence. Silence is not proof.
+
+ELIAS: So the fourth reference stands alone?
+
+NADIA: It stands alone until a matching source is found.
+
+MARCO: Then we search.
+
+PETER HALES: We search the permitted fields, one query at a time.
+
+ELIAS: And if the search returns nothing?
+
+NADIA: Then we report no result in that source, and the fourth reference stays open.
+
+MARCO: Can we preserve the fourth reference line?
+
+PETER HALES: Preserve the line, preserve the queries, and preserve the earlier note for now today in chat here now.
