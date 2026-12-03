@@ -1,0 +1,54 @@
+import tempfile
+import unittest
+from pathlib import Path
+from pipeline.factory_line import assembly_is_valid
+from pipeline.preflight_dialogue import dialogue_bodies, repair_text, step9_word_count
+
+class PreflightRepairTests(unittest.TestCase):
+    def test_inserts_heading_after_metadata_without_changing_spoken_words(self):
+        source = (
+            "# Clip 03\n\n**Cast:** Ada, Ben\n\n"
+            "**Ada:** The sealed file remains missing.\n"
+            "**Ben:** Then preserve the original ledger.\n"
+        )
+        before_bodies = dialogue_bodies(source)
+        before_words = step9_word_count(source)
+        repaired, changed = repair_text(source)
+        self.assertTrue(changed)
+        self.assertIn("**Cast:** Ada, Ben\n\n## Dialogue\n\n**Ada:**", repaired)
+        self.assertEqual(before_bodies, dialogue_bodies(repaired))
+        self.assertEqual(before_words, step9_word_count(repaired))
+
+    def test_existing_heading_is_idempotent(self):
+        source = "# Clip\n\n## Dialogue\n\n**Ada:** Keep the evidence.\n"
+        repaired, changed = repair_text(source)
+        self.assertFalse(changed)
+        self.assertEqual(source, repaired)
+
+    def test_no_turn_fails_closed(self):
+        with self.assertRaises(ValueError):
+            repair_text("# Clip\n\nNo speaker turns here.\n")
+
+class AssemblySchemaTests(unittest.TestCase):
+    def test_real_matching_episode_output_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            episode = Path(tmp) / "episode.mp4"
+            episode.write_bytes(b"test-mp4-bytes")
+            import hashlib
+            digest = hashlib.sha256(episode.read_bytes()).hexdigest()
+            records = [{
+                "validation": "PASS_METADATA; FINAL_QC_HOLD",
+                "episode_result": {"episode_mp4": str(episode), "sha256": digest}
+            }]
+            self.assertTrue(assembly_is_valid(records))
+
+    def test_missing_assembled_output_fails_closed(self):
+        self.assertFalse(assembly_is_valid([]))
+        self.assertFalse(assembly_is_valid([{"validation": "HOLD"}]))
+        self.assertFalse(assembly_is_valid([{
+            "validation": "PASS_METADATA; FINAL_QC_HOLD",
+            "episode_result": {"episode_mp4": "/missing/episode.mp4", "sha256": "bad"}
+        }]))
+
+if __name__ == "__main__":
+    unittest.main()

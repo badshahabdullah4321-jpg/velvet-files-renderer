@@ -30,6 +30,13 @@ jobs:
           ref: production/s1e01-draft-clips
           fetch-depth: 0
 
+      - name: Preflight repair missing S1E01 Dialogue headings (preserve all spoken words)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile pipeline/preflight_dialogue.py
+          python pipeline/preflight_dialogue.py --episode S1E01
+
       - name: Install FFmpeg, fonts, and base Python imaging dependency
         run: |
           sudo apt-get update
@@ -215,7 +222,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout "$TARGET_BRANCH"
-          for f in docs/batch1-wordcount.md docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt docs/cinematic-release-gate-s1e01.json docs/three-season-cinematic-readiness.md; do
+          for f in docs/preflight-dialogue-repair.json docs/batch1-wordcount.md docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt docs/cinematic-release-gate-s1e01.json docs/three-season-cinematic-readiness.md; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -236,6 +243,7 @@ jobs:
             docs/licenses/MOSS-TTS-Nano-LICENSE.txt
             docs/cinematic-release-gate-s1e01.json
             docs/three-season-cinematic-readiness.md
+            docs/preflight-dialogue-repair.json
             docs/batch1-wordcount.md
             docs/batch-1-report.md
             scripts/s1e01/clip-04-dialogue.txt

@@ -56,6 +56,23 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
+def assembly_is_valid(assembly_records: list[dict[str, Any]]) -> bool:
+    """True only when the assembly validator produced a real, hash-matching MP4."""
+    if len(assembly_records) != 1:
+        return False
+    record = assembly_records[0]
+    result = record.get("episode_result", {})
+    episode_value = result.get("episode_mp4")
+    if record.get("validation") != "PASS_METADATA; FINAL_QC_HOLD" or not episode_value:
+        return False
+    episode_path = Path(episode_value)
+    return bool(
+        episode_path.is_file()
+        and result.get("sha256")
+        and digest(episode_path) == result.get("sha256")
+    )
+
+
 def clip_paths(number: int) -> dict[str, Path]:
     root = Path(f"output/s1e01/clip-{number:02d}")
     return {
@@ -507,6 +524,7 @@ class FactoryLine:
         for worker in workers:
             worker.join()
 
+        assembled_ok = assembly_is_valid(self.assembled)
         report = {
             "episode_id": EPISODE_ID,
             "pipeline": "threaded Queue-based staged factory",
@@ -521,6 +539,7 @@ class FactoryLine:
             "clips_assembled_candidates": len(self.assembled[0].get("received_clips", [])) if self.assembled else 0,
             "errors": self.errors,
             "stage_metrics": self.metrics,
+            "assembled": assembled_ok,
             "assembly": self.assembled,
             "no_idle_claim": "Not asserted; per-stage queue wait and busy time are measured.",
         }
