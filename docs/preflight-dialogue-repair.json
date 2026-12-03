@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "episode": "S1E01",
+  "files_checked": 9,
+  "files_repaired": 0,
+  "dialogue_words_changed": false,
+  "entries": [
+    {
+      "clip": 1,
+      "path": "scripts/s1e01/clip-01-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 277,
+      "spoken_words_after": 277,
+      "words_unchanged": true,
+      "sha256_before": "4fe1b1a4fb42f2543ae830c477d0dbcaba44077e1b13aef82401abfb38f98530",
+      "sha256_after": "4fe1b1a4fb42f2543ae830c477d0dbcaba44077e1b13aef82401abfb38f98530"
+    },
+    {
+      "clip": 2,
+      "path": "scripts/s1e01/clip-02-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 277,
+      "spoken_words_after": 277,
+      "words_unchanged": true,
+      "sha256_before": "fd21e2c0d660755fa9c6d75cdd8de6ec0c5c6bb32c30148492ee05671bf0d249",
+      "sha256_after": "fd21e2c0d660755fa9c6d75cdd8de6ec0c5c6bb32c30148492ee05671bf0d249"
+    },
+    {
+      "clip": 3,
+      "path": "scripts/s1e01/clip-03-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 270,
+      "spoken_words_after": 270,
+      "words_unchanged": true,
+      "sha256_before": "a7436cd7a334a5505f265e4d0eaab0c964626b9437e510b067952bb3ce9628d6",
+      "sha256_after": "a7436cd7a334a5505f265e4d0eaab0c964626b9437e510b067952bb3ce9628d6"
+    },
+    {
+      "clip": 4,
+      "path": "scripts/s1e01/clip-04-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 266,
+      "spoken_words_after": 266,
+      "words_unchanged": true,
+      "sha256_before": "792e67b96058197da18d2bff5342eef505dc3e98043010ec8cfab77bb4d062f1",
+      "sha256_after": "792e67b96058197da18d2bff5342eef505dc3e98043010ec8cfab77bb4d062f1"
+    },
+    {
+      "clip": 5,
+      "path": "scripts/s1e01/clip-05-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 269,
+      "spoken_words_after": 269,
+      "words_unchanged": true,
+      "sha256_before": "007d98edd1b04f4e7dd3f420742d4222d140f349236a83359d5215c9f2596b72",
+      "sha256_after": "007d98edd1b04f4e7dd3f420742d4222d140f349236a83359d5215c9f2596b72"
+    },
+    {
+      "clip": 6,
+      "path": "scripts/s1e01/clip-06-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 261,
+      "spoken_words_after": 261,
+      "words_unchanged": true,
+      "sha256_before": "9e1b469fabedbce914070243c712bc5476f9ae04481b5fd02e9ae44d6d34b3fd",
+      "sha256_after": "9e1b469fabedbce914070243c712bc5476f9ae04481b5fd02e9ae44d6d34b3fd"
+    },
+    {
+      "clip": 7,
+      "path": "scripts/s1e01/clip-07-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 252,
+      "spoken_words_after": 252,
+      "words_unchanged": true,
+      "sha256_before": "d3ab81278c1c13aa24aad7c5628e7a3adc37d0fdb559d7acf92d50a1fd730ec0",
+      "sha256_after": "d3ab81278c1c13aa24aad7c5628e7a3adc37d0fdb559d7acf92d50a1fd730ec0"
+    },
+    {
+      "clip": 8,
+      "path": "scripts/s1e01/clip-08-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 256,
+      "spoken_words_after": 256,
+      "words_unchanged": true,
+      "sha256_before": "0f6c82efaa16c31519bc106326053a0b17d8283c991a220ee92b554920f695f9",
+      "sha256_after": "0f6c82efaa16c31519bc106326053a0b17d8283c991a220ee92b554920f695f9"
+    },
+    {
+      "clip": 9,
+      "path": "scripts/s1e01/clip-09-dialogue.txt",
+      "repaired": false,
+      "spoken_words_before": 250,
+      "spoken_words_after": 250,
+      "words_unchanged": true,
+      "sha256_before": "632d6d57e4682a5ea54dcfa57d7d2c1642ee55446a3373e353cbbba4293c7fbb",
+      "sha256_after": "632d6d57e4682a5ea54dcfa57d7d2c1642ee55446a3373e353cbbba4293c7fbb"
+    }
+  ]
+}
