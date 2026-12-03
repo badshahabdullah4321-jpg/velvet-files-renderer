@@ -7,4 +7,4 @@ S1E01-C05,THE BLACK INDEX,1,1,5,GPU_MAIN,Colab,LTX->Wan2.2-Q4->Wan2.1-1.3B-480p,
 S1E01-C06,THE BLACK INDEX,1,1,5,GPU_MAIN,Colab,LTX->Wan2.2-Q4->Wan2.1-1.3B-480p,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"Manual provider launch; manual checkpoint/artifact handoff only"
 S1E01-C07,THE BLACK INDEX,1,1,5,WEBSITE_BACKUP,Kling,Single account / platform-native free credits,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"One Kling account only; check watermark and rights"
 S1E01-C08,THE BLACK INDEX,1,1,5,WEBSITE_BACKUP,Hailuo,Single account / platform-native free credits,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"One Hailuo account only; check watermark and rights"
-S1E01-C09,THE BLACK INDEX,1,1,5,WEBSITE_BACKUP,Vidu or Luma,Single account / platform-native free credits,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"Choose one platform; one account only; check watermark and rights"
+S1E01-C09,THE BLACK INDEX,1,1,5,WEBSITE_BACKUP,Vidu + Luma,One account per platform; parallel candidates,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"One Clip 09 slot; render one candidate on Vidu and one on Luma, one account each; compare watermark and rights"
