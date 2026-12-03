@@ -1,0 +1,74 @@
+name: Fix 1 Regression Only
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fix1-regression-only
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    name: Fix 1 regression tests (no production factory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout selected production branch only
+        uses: actions/checkout@v4
+        with:
+          ref: production/s1e01-draft-clips
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install only the import dependency needed by regression tests
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+
+      - name: Compile Fix 1 modules and regression tests
+        run: |
+          python -m py_compile pipeline/preflight_dialogue.py pipeline/factory_line.py tests/test_phase1_fix1.py
+
+      - name: Run heading repair, assembly schema, missing MP4, and SHA tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p "test_phase1_fix1.py" -v 2>&1 | tee fix1-regression-tests.log
+
+      - name: Run real nine-file S1E01 preflight and verify repair log
+        run: |
+          set -euo pipefail
+          python pipeline/preflight_dialogue.py --episode S1E01 --log docs/preflight-dialogue-regression.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("docs/preflight-dialogue-regression.json").read_text())
+          assert report.get("status") == "PASS", report
+          assert report.get("files_checked") == 9, report
+          assert report.get("dialogue_words_changed") is False, report
+          assert all(x.get("words_unchanged") is True for x in report.get("entries", [])), report
+          print("PREFLIGHT_REGRESSION_PASS", {
+              "files_checked": report["files_checked"],
+              "files_repaired": report["files_repaired"],
+              "dialogue_words_changed": report["dialogue_words_changed"],
+          })
+          PY
+
+      - name: Upload regression-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fix1-regression-only-evidence
+          path: |
+            fix1-regression-tests.log
+            docs/preflight-dialogue-regression.json
+          if-no-files-found: warn
+          retention-days: 30
