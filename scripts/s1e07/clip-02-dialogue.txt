@@ -1,34 +1,51 @@
-# S01E07 — Clip 02: The Circle
+ELIAS: Show me the fifth reference. Not the summary, the reference itself.
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Rhea Mercer leads a containment operation and receives an instruction that would knowingly endanger a civilian witness.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+NADIA: The fifth reference is one line in the earlier note. It lists a reference code, no holder, no location.
 
-## Dialogue
+MARCO: Only a code?
 
-**Nadia Chen:** Rhea Mercer leads a containment operation and receives an instruction that would knowingly endanger a civilian witness.
+PETER HALES: Only a code. A code is a link, not a proof of custody.
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+NADIA: The line does not show a signature. It does not show a name. It does not show a date field.
 
-**Rhea Mercer:** Then show me the source, not the conclusion.
+ELIAS: Then what does it show?
 
-**Lucien Krell:** The source is incomplete, but it gives us a testable next step.
+NADIA: It shows that a fifth reference was recorded. The recording is the fact. The meaning is still open.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+MARCO: Could the fifth reference be a copy of the fourth?
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+PETER HALES: Do not call it a copy without evidence. A similar code is not proof of copying.
 
-**Rhea Mercer:** And if the record contradicts us?
+ELIAS: Could the fifth reference be a mistake?
 
-**Lucien Krell:** Then we correct our account. We do not bend evidence to fit the story.
+NADIA: Possible. A recording error, a copy error, or a filing error could explain a difference.
 
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
+MARCO: Three possibilities, none established.
 
-**Isabella Rourke:** Say it plainly.
+PETER HALES: Correct. We compare the fifth reference to the available records, we do not choose a motive.
 
-**Rhea Mercer:** Someone has already reacted to the fact that we are asking questions.
+ELIAS: What are the available records?
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+NADIA: The receipt copy, the catalogue lines, and the preserved queries from the earlier searches.
+
+MARCO: Does any of those mention the fifth?
+
+NADIA: The catalogue lines mention only the second, third, and fourth codes. They do not mention the fifth code.
+
+PETER HALES: A missing mention is not proof of absence. Silence is not proof.
+
+ELIAS: So the fifth reference stands alone?
+
+NADIA: It stands alone until a matching source is found.
+
+MARCO: Then we search.
+
+PETER HALES: We search the permitted fields, one query at a time.
+
+ELIAS: And if the search returns nothing?
+
+NADIA: Then we report no result in that source, and the fifth reference stays open.
+
+MARCO: Can we preserve the fifth reference line?
+
+PETER HALES: Preserve the line, preserve the queries, and preserve the earlier note for now today in chat here.
