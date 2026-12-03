@@ -1,34 +1,8 @@
-# S01E01 — Clip 06: The Blank Interval
+# S1E01 — Clip 06: Return To H-06
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** Nadia compares the public docket with the old index checksum and finds a missing entry.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+**Status:** USER-SUPPLIED EXACT DIALOGUE — word-count verified; production draft.
+**Canon:** X-14 remains sealed until two signatures satisfy Rule Seven. Peter Hales is Senior Archivist and gatekeeper of Archive Room H-06. Peter enforces R-7 and does not open files himself.
 
 ## Dialogue
 
-**Marco Venn:** Nadia compares the public docket with the old index checksum and finds a missing entry.
-
-**Elias Ward:** We need to separate what we know from what we suspect.
-
-**Adrian Vale:** Then show me the source, not the conclusion.
-
-**Isabella Rourke:** The source is incomplete, but it gives us a testable next step.
-
-**Marco Venn:** A testable lead is not permission to put anyone at risk.
-
-**Elias Ward:** Agreed. Preserve the original, record the time, and get independent confirmation.
-
-**Adrian Vale:** And if the record contradicts us?
-
-**Isabella Rourke:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Marco Venn:** There is one more consequence we have not dealt with yet.
-
-**Elias Ward:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+**ADRIAN VALE (V.O.):** I walked back into Archive Room H-06 with the second signature folded inside my jacket, and Peter Hales was still there, exactly where I had left him, like he had not moved at all. The vault door was still closed. The logbook was still open. The air was still cold. I placed the paper on the desk, slowly, so he could see both signatures, mine and hers, clear and real. He did not smile. He did not say well done. He checked the first signature against the log. He checked the second signature against the record. He checked the time. He checked the reason. Rule Seven is not about trust, he said. It is about proof. If there is no proof, there is no opening. I stood there, my heart beating so loud I thought he could hear it. He looked at the X-14 file in my hands. It was still sealed. He looked at the door. It was still locked. Then he did the only thing a gatekeeper is allowed to do. He stepped aside. I am not opening it for you, he said. That is your job. I only enforce the rule. The door is yours now. I stepped forward, my hands still shaking, but my mind clear. I knew this moment would decide everything, and I was ready to open the door myself. Peter stayed behind me, silent, watching, making sure Rule Seven was followed to the very end. I took a deep breath and placed my hand on the cold vault door, ready to open it myself.
