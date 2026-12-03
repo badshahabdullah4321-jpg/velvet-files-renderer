@@ -1,7 +1,6 @@
 name: MOSS TTS Clip 01 Production Voice
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - production/s1e01-draft-clips
@@ -22,12 +21,12 @@ jobs:
           text = source.read_text(encoding="utf-8")
           speaker_lines = []
           for line in text.splitlines():
-              match = re.match(r'^\*\*[A-Z][A-Z ]*(?:\(PHONE\))?:\*\*\s*(.+?)\s*$', line)
+              match = re.match(r'^\\*\\*[A-Z][A-Z ]*(?:\\(PHONE\\))?:\\*\\*\\s*(.+?)\\s*$', line)
               if match:
                   speaker_lines.append(match.group(1).strip())
-          dialogue = "\n".join(speaker_lines).strip()
-          words = re.findall(r"\b[\w’'-]+\b", dialogue)
-          Path("output/s1e01/clip-01/dialogue.txt").write_text(dialogue + "\n", encoding="utf-8")
+          dialogue = "\\n".join(speaker_lines).strip()
+          words = re.findall(r"\\b[\\w’'-]+\\b", dialogue)
+          Path("output/s1e01/clip-01/dialogue.txt").write_text(dialogue + "\\n", encoding="utf-8")
           receipt = {
               "source": str(source),
               "speaker_lines": len(speaker_lines),
@@ -37,7 +36,7 @@ jobs:
               "dialogue_extracted": bool(dialogue),
               "status": "READY_FOR_TTS" if len(words) == 277 else "BLOCKED_WORD_COUNT_MISMATCH"
           }
-          Path("output/s1e01/clip-01/dialogue-validation.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          Path("output/s1e01/clip-01/dialogue-validation.json").write_text(json.dumps(receipt, indent=2) + "\\n", encoding="utf-8")
           print(json.dumps(receipt, indent=2))
           if len(words) != 277:
               raise SystemExit(f"Expected exactly 277 spoken words; found {len(words)}. Refusing to generate production audio.")
@@ -68,7 +67,7 @@ jobs:
         shell: bash -el {0}
         run: |
           set -o pipefail
-          python pipeline/tts_moss.py --text "$(cat output/s1e01/clip-01/dialogue.txt)" --output output/s1e01/clip-01/clip-01.wav 2>&1 | tee output/s1e01/clip-01/moss-tts.log
+          python pipeline/tts_moss.py --text "$(cat output/s1e01/clip-01/dialogue.txt)" --output output/s1e01/clip-01/clip-01.wav --receipt output/s1e01/clip-01/moss-adapter-receipt.json 2>&1 | tee output/s1e01/clip-01/moss-tts.log
           python - <<'PY'
           import hashlib, json
           from pathlib import Path
@@ -87,7 +86,7 @@ jobs:
               "sha256": hashlib.sha256(wav.read_bytes()).hexdigest(),
               "dialogue_validation": json.loads(Path("output/s1e01/clip-01/dialogue-validation.json").read_text())
           }
-          Path("output/s1e01/clip-01/receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          Path("output/s1e01/clip-01/receipt.json").write_text(json.dumps(receipt, indent=2) + "\\n")
           print(json.dumps(receipt, indent=2))
           PY
       - uses: actions/upload-artifact@v4

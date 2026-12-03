@@ -1,0 +1,6 @@
+spoken_word_count=277
+required_word_count=277
+status=PASS
+counting_rule=Python-compatible regex: \\b[\\w’'-]+\\b
+source=output/s1e01/clip-01/script.md
+classification=NEWLY AUTHORED DIALOGUE, INSPIRED BY PROPOSAL, NOT PROPOSAL TRANSCRIPT
