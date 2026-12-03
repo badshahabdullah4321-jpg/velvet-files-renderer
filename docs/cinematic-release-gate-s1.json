@@ -1,0 +1,706 @@
+{
+  "schema": "VELVET_CINEMATIC_RELEASE_GATE_V1",
+  "checked_at_utc": "2026-12-03T19:51:10.066504+00:00",
+  "scope": {
+    "seasons": [
+      1
+    ],
+    "episodes_per_season_checked": [
+      1,
+      8
+    ]
+  },
+  "required_clip_count_per_episode": 9,
+  "passed_episodes": 0,
+  "held_episodes": 8,
+  "release_authorized": false,
+  "episodes": [
+    {
+      "episode": "S1E01",
+      "status": "HOLD",
+      "clip_pass_count": 0,
+      "clips": [
+        {
+          "clip": 1,
+          "status": "HOLD",
+          "video": "output/s1e01/clip-01/clip01.mp4",
+          "video_sha256": "2196f3b1f288f207b86e87b4cff04f711580c69af07eaabb1ef52fe7be33bd18",
+          "reasons": [
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        },
+        {
+          "clip": 2,
+          "status": "HOLD",
+          "video": "output/s1e01/clip-02/clip02.mp4",
+          "video_sha256": "3c29d44d6f696ce5638d6039e4323189d905605a6f9734d469f582051bacd301",
+          "reasons": [
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        },
+        {
+          "clip": 3,
+          "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
+          "reasons": [
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        },
+        {
+          "clip": 4,
+          "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
+          "reasons": [
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        },
+        {
+          "clip": 5,
+          "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
+          "reasons": [
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        },
+        {
+          "clip": 6,
+          "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
+          "reasons": [
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        },
+        {
+          "clip": 7,
+          "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
+          "reasons": [
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        },
+        {
+          "clip": 8,
+          "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
+          "reasons": [
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        },
+        {
+          "clip": 9,
+          "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
+          "reasons": [
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
+          ]
+        }
+      ],
+      "reasons": [
+        "9/9 clips failed cinematic evidence gate",
+        "YouTube AI-use disclosure evidence missing/not confirmed",
+        "episode assembly receipt missing or not PASS",
+        "episode master is not 1920x1080",
+        "episode master is not 30 fps",
+        "final-qc.json missing or not PASS",
+        "series-level video model rights evidence missing"
+      ]
+    },
+    {
+      "episode": "S1E02",
+      "status": "HOLD",
+      "clip_pass_count": 0,
+      "clips": [
+        {
+          "clip": 1,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 2,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 3,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 4,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 5,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 6,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 7,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 8,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 9,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        }
+      ],
+      "reasons": [
+        "9/9 clips failed cinematic evidence gate",
+        "YouTube AI-use disclosure evidence missing/not confirmed",
+        "episode assembly receipt missing or not PASS",
+        "assembled episode.mp4 missing",
+        "final-qc.json missing or not PASS",
+        "series-level video model rights evidence missing"
+      ]
+    },
+    {
+      "episode": "S1E03",
+      "status": "HOLD",
+      "clip_pass_count": 0,
+      "clips": [
+        {
+          "clip": 1,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 2,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 3,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 4,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 5,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 6,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 7,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 8,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 9,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        }
+      ],
+      "reasons": [
+        "9/9 clips failed cinematic evidence gate",
+        "YouTube AI-use disclosure evidence missing/not confirmed",
+        "episode assembly receipt missing or not PASS",
+        "assembled episode.mp4 missing",
+        "final-qc.json missing or not PASS",
+        "series-level video model rights evidence missing"
+      ]
+    },
+    {
+      "episode": "S1E04",
+      "status": "HOLD",
+      "clip_pass_count": 0,
+      "clips": [
+        {
+          "clip": 1,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 2,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 3,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 4,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 5,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 6,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 7,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 8,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 9,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        }
+      ],
+      "reasons": [
+        "9/9 clips failed cinematic evidence gate",
+        "YouTube AI-use disclosure evidence missing/not confirmed",
+        "episode assembly receipt missing or not PASS",
+        "assembled episode.mp4 missing",
+        "final-qc.json missing or not PASS",
+        "series-level video model rights evidence missing"
+      ]
+    },
+    {
+      "episode": "S1E05",
+      "status": "HOLD",
+      "clip_pass_count": 0,
+      "clips": [
+        {
+          "clip": 1,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 2,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 3,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 4,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 5,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 6,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 7,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 8,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 9,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        }
+      ],
+      "reasons": [
+        "9/9 clips failed cinematic evidence gate",
+        "YouTube AI-use disclosure evidence missing/not confirmed",
+        "episode assembly receipt missing or not PASS",
+        "assembled episode.mp4 missing",
+        "final-qc.json missing or not PASS",
+        "series-level video model rights evidence missing"
+      ]
+    },
+    {
+      "episode": "S1E06",
+      "status": "HOLD",
+      "clip_pass_count": 0,
+      "clips": [
+        {
+          "clip": 1,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 2,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 3,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 4,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 5,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 6,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 7,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 8,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 9,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        }
+      ],
+      "reasons": [
+        "9/9 clips failed cinematic evidence gate",
+        "YouTube AI-use disclosure evidence missing/not confirmed",
+        "episode assembly receipt missing or not PASS",
+        "assembled episode.mp4 missing",
+        "final-qc.json missing or not PASS",
+        "series-level video model rights evidence missing"
+      ]
+    },
+    {
+      "episode": "S1E07",
+      "status": "HOLD",
+      "clip_pass_count": 0,
+      "clips": [
+        {
+          "clip": 1,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 2,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 3,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 4,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 5,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 6,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 7,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 8,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 9,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        }
+      ],
+      "reasons": [
+        "9/9 clips failed cinematic evidence gate",
+        "YouTube AI-use disclosure evidence missing/not confirmed",
+        "episode assembly receipt missing or not PASS",
+        "assembled episode.mp4 missing",
+        "final-qc.json missing or not PASS",
+        "series-level video model rights evidence missing"
+      ]
+    },
+    {
+      "episode": "S1E08",
+      "status": "HOLD",
+      "clip_pass_count": 0,
+      "clips": [
+        {
+          "clip": 1,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 2,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 3,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 4,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 5,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 6,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 7,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 8,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        },
+        {
+          "clip": 9,
+          "status": "HOLD",
+          "reasons": [
+            "missing readable motion-video receipt"
+          ]
+        }
+      ],
+      "reasons": [
+        "9/9 clips failed cinematic evidence gate",
+        "YouTube AI-use disclosure evidence missing/not confirmed",
+        "episode assembly receipt missing or not PASS",
+        "assembled episode.mp4 missing",
+        "final-qc.json missing or not PASS",
+        "series-level video model rights evidence missing"
+      ]
+    }
+  ],
+  "policy": "No still-image slideshow, Ken Burns render, unverified watermark scan, or unverified rights/disclosure receipt can pass."
+}
