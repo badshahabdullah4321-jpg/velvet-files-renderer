@@ -1,34 +1,8 @@
-# S01E01 — Clip 05: Two Signatures
+# S1E01 — Clip 05: The Second Signature
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** The team reaches the sealed records building and requests the public docket without crossing the legal boundary.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+**Status:** USER-SUPPLIED EXACT DIALOGUE — word-count verified; production draft.
+**Canon:** X-14 remains sealed until two signatures satisfy Rule Seven. Peter Hales is Senior Archivist and gatekeeper of Archive Room H-06. Peter enforces R-7 and does not open files himself.
 
 ## Dialogue
 
-**Marco Venn:** The team reaches the sealed records building and requests the public docket without crossing the legal boundary.
-
-**Elias Ward:** We need to separate what we know from what we suspect.
-
-**Adrian Vale:** Then show me the source, not the conclusion.
-
-**Isabella Rourke:** The source is incomplete, but it gives us a testable next step.
-
-**Marco Venn:** A testable lead is not permission to put anyone at risk.
-
-**Elias Ward:** Agreed. Preserve the original, record the time, and get independent confirmation.
-
-**Adrian Vale:** And if the record contradicts us?
-
-**Isabella Rourke:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Marco Venn:** There is one more consequence we have not dealt with yet.
-
-**Elias Ward:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+**ADRIAN VALE (V.O.):** The second signature was not in the building. It was across the city, in a small office where the light never worked properly and the files were stacked higher than the desk. The woman who could sign was waiting for me, but she was not happy to see me. She had read the summary of X-14, and she knew what opening it would mean. If we open this, she said, we cannot close it again. Once the seal is broken, everyone will know we looked. Are you ready for that? I told her I was ready, that I had already stood in front of Peter Hales in H-06, that I had already signed the log, that I had already followed Rule Seven to the letter. She looked at my hands. They were shaking. She looked at the file. It was still sealed. She picked up the pen, but she did not sign yet. She asked me one question. Who else knows about X-14? I told her the truth. No one else. Only us. Only Peter. She nodded, she signed, and she pushed the paper back to me. Now you have two signatures. Now Rule Seven is satisfied. Go back to H-06. Do not lose that paper. I folded the paper carefully, put it in my jacket, and promised her I would not lose it. I thanked her, and I walked out knowing the hardest part was still ahead, facing Peter again with real proof. The city felt quiet on the way back, and I kept checking my jacket again and again to make sure the paper was still there.
