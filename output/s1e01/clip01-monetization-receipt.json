@@ -1,0 +1,25 @@
+{
+  "receipt_type": "VELVET_CLIP01_MONETIZATION_REVIEW_V1",
+  "status": "NOT_ASSESSED_PENDING_WATERMARK_SCAN_AND_HUMAN_REVIEW",
+  "asset": "output/s1e01/clip01.mp4",
+  "asset_sha256": "4793d2074ff962f1539df3921e0753feb97ed8683b8ea0fa54766319395f35ae",
+  "content_classification": "TEMP VIDEO - Pillow-generated stills + MOSS-TTS-Nano narration + burned subtitles + FFmpeg",
+  "ai_video_generated": false,
+  "script_status": "PROPOSAL-BASED DRAFT; NOT CANON-LOCKED; NOT RECOVERED",
+  "voice": {
+    "model": "OpenMOSS/MOSS-TTS-Nano ONNX CPU",
+    "preset": "Adam",
+    "approval": "GENERIC_TTS_OUTPUT_ONLY; NOT_APPROVED_AS_A_LOCKED_CHARACTER_VOICE"
+  },
+  "music_or_third_party_video": "NONE_IN_THIS_PILOT",
+  "watermark_scan": "NOT_RUN",
+  "human_review": "PENDING",
+  "copyright_claim_assessment": "NOT_ASSESSED",
+  "youtube_monetization_eligibility": "NOT_DETERMINED",
+  "publish_gate": "CLOSED",
+  "notes": [
+    "Technical render success is not a YouTube monetization approval.",
+    "This is a 10-second technical pilot, not the complete planned 2-minute Clip 01.",
+    "Do not publish until watermark scan, human review, rights/provenance checks and final episode approval are complete."
+  ]
+}

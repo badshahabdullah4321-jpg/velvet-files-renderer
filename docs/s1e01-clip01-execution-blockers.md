@@ -1,30 +1,52 @@
-# Clip 01 execution blockers and evidence
+# Clip 01 blockers — updated after actual pilot
 
 **Branch:** `production/s1e01-draft-clips`
-**Run date:** 2026-12-03
-**Status:** DRAFT-NEEDS-FIX — no media PASS claimed.
+**Latest verified media run:** GitHub Actions run `47084900495`
+**Status:** TEMP VIDEO PILOT GENERATED; full 2-minute clip and AI video remain outstanding.
 
-## Attempt result
-- Requested command: `python pipeline/tts_moss.py`
-- Result: NOT RUN — the file `pipeline/tts_moss.py` does not exist in this branch.
-- Runtime/model availability: no executable MOSS runtime or model weights are present in this repository branch.
-- Local checkout attempt: failed before checkout because the execution container could not resolve `github.com` (`Could not resolve host: github.com`). Measured checkout-attempt duration: 0.080 seconds. This is not production time.
-- Existing prior evidence: a generic MOSS-TTS-Nano CPU smoke-test receipt exists in the user's Library, dated 2026-12-03. It reports a 48 kHz stereo 30-second WAV, but its approval is explicitly `NOT_APPROVED_FOR_ANY_LOCKED_CHARACTER`. It is not Clip 01 dialogue and is not copied into Clip 01.
-- Video runtime: no configured AI video runtime or executable video-generation entry point is present in this branch.
-- FFmpeg: installed in the ChatGPT execution container, but no approved scene source/stills or voice track are available to finish into the requested mixed clip.
-- Proposal source: the referenced `docs/story-revision/series-story-revision-v1.md` is absent from this branch; script text is labelled as a proposal-based draft but cannot be verified against source proposal text.
+## Blocker 1 — MOSS-TTS-Nano runtime
+<badge>RESOLVED FOR PILOT</badge>
+- Created `pipeline/tts_moss.py` with `--text` and `--output` arguments.
+- Uses official OpenMOSS ONNX CPU runtime, pinned source commit `dc75ef90620157bc73cd2950614c79b4eba3ee01`.
+- Actual Clip 01 test line: “Adrian Vale. Signature required.”
+- Actual WAV: 48,000 Hz, 2 channels, PCM16, 2.72 seconds.
+- WAV SHA-256: `0bbd1adfc369d42619763ca3ead3de8594c2aa715a4186b38fb40dfc22bb29ec`.
+- TTS elapsed: 9.089 seconds.
+- Voice preset Adam is generic output only; NOT APPROVED AS A LOCKED CHARACTER VOICE.
 
-## Required next inputs / work
-1. Add or connect the actual MOSS-TTS-Nano runtime entry point and model assets so the requested command can execute; do not use the unrelated smoke-test WAV as clip dialogue.
-2. Make the owner-approved revised story proposal source available in the branch or conversation files for accurate draft reconciliation.
-3. Connect an executable no-cost AI video runtime, or provide authorized scene stills for the temporary audio/subtitles/stills fallback.
-4. Execute the full pipeline, capture stage timings, file hashes, audio/video metadata, subtitle alignment and QC.
-5. Create a GitHub Release only after a real MP4 exists and is verified. The available GitHub connection in this session exposes no release-creation or release-asset-upload action; do not create an empty/fake release.
+## Blocker 2 — proposal recovery
+<badge>RESOLVED</badge>
+- Found `docs/story-revision/series-story-revision-v1.md` on GitLab `main`, `production/s1e01-draft-clips` and `fix/automation-16char-qwen48khz`.
+- Source commit: `2f3735a209d201ae8c524c726fa113a0b0a84bdb`.
+- Exact proposal body saved in `docs/s1e01-proposal-source.md`; reconciliation details in `docs/s1e01-proposal-reconciliation.md`.
+- Clip 01 script is newly authored from the proposal's S01E01 Act I; it is PROPOSAL-BASED DRAFT, NOT CANON-LOCKED, NOT RECOVERED. The missing original screenplay is still missing.
 
-## Output truth
-- `output/s1e01/clip01.mp4`: NOT PRESENT.
-- Clip 01 WAV: NOT GENERATED in this run.
-- Clip 01 MP4 SHA-256: NOT AVAILABLE.
-- Clip 01 elapsed production time: NOT MEASURED.
-- Release URL: NOT CREATED.
-- Dropbox upload: NOT STARTED; no Dropbox access token was provided.
+## Blocker 3 — video runtime
+<badge>RESOLVED FOR TEMP STILL-BASED PILOT ONLY</badge>
+- Created `pipeline/video_gen.py` using Pillow + FFmpeg.
+- Actual MP4: `output/s1e01/clip01.mp4`, 10.000 seconds, 1920×1080, 30 fps, H.264 video + AAC audio.
+- MP4 SHA-256: `4793d2074ff962f1539df3921e0753feb97ed8683b8ea0fa54766319395f35ae`.
+- The file is explicitly TEMP VIDEO — Pillow stills + MOSS narration + burned subtitles + FFmpeg. It is NOT AI-generated motion/video.
+- Final SH08 reveal frame visually rechecked: six wells remain within the box; one matte-black card in well 1; five wells empty.
+
+## Parallel Wan2.1 1.3B split check
+- Probe ran in parallel in the hosted CI runner.
+- Result: `HOLD_NO_GPU_WORKER_OR_ENDPOINT`; no local CUDA GPU and no configured no-cost remote GPU endpoint.
+- No Wan2.1 generation claimed. See `output/s1e01/wan21-split-probe.json`.
+
+## Actual production timing
+- Started: `2026-12-03T10:20:23.506221+00:00`
+- Finished: `2026-12-03T10:20:42.002186+00:00`
+- End-to-end pilot elapsed: 18.496 seconds = 0.308 minutes.
+- Requested ×9 arithmetic: 2.774 minutes. This is not a valid 15–20-minute episode forecast because the tested pilot is 10 seconds, not a complete 2-minute clip.
+
+## Still NEEDS FIX
+1. Expand Clip 01 to the full 2-minute segment; current MP4 is only a 10-second technical pilot.
+2. Real Wan2.1 AI video remains blocked on a GPU worker.
+3. Watermark scan not run.
+4. Human review pending.
+5. Monetization/copyright status NOT ASSESSED; publish gate CLOSED.
+6. GitHub Release not created. The MP4 is saved on the production branch; do not claim a Release asset.
+7. Dropbox upload not started; no access token was provided.
+
+No fake PASS, no main changes, no merge.

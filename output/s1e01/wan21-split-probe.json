@@ -1,0 +1,14 @@
+{
+  "receipt_type": "VELVET_WAN21_13B_SPLIT_PROBE_V1",
+  "timestamp_utc": "2026-12-03T10:19:40Z",
+  "model_target": "Wan2.1 T2V 1.3B split/low-memory method",
+  "host": "GitHub-hosted Ubuntu runner",
+  "local_cuda_available": false,
+  "gpu_name": null,
+  "vram_gib": null,
+  "remote_gpu_endpoint_configured": false,
+  "status": "HOLD_NO_GPU_WORKER_OR_ENDPOINT",
+  "ai_video_generated": false,
+  "reason": "The runner has no attached CUDA GPU and no configured no-cost remote GPU endpoint.",
+  "billing_or_paid_provider_used": false
+}
