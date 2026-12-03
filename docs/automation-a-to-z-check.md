@@ -39,3 +39,16 @@
 - No Google account selection.
 - No new Google Flow test.
 - Do not trigger another Season 1 run until the missing deliverables and evidence have been verified.
+
+## Clip rendering recovery
+- Step 6 run 47105900813 failed both Clip 01 re-render and Clip 02 render because `pipeline/video_gen.py` could not import Pillow (`ModuleNotFoundError: No module named 'PIL'`).
+- Clip 02 WAV and forced alignment were successful: 277 spoken words, 277 aligned segments, 148.96 seconds, 48 kHz stereo WAV.
+- Clip 02 QC explicitly recorded `video_exists: false`, `video_sha256: null`, and 0 bytes. It is not an MP4.
+- The Step 6 workflow was patched to install Pillow and rebase its local commit on the latest branch before pushing.
+- Retry run 47113126952 is currently in progress; no MP4 PASS is claimed until the job finishes and the branch file is verified.
+
+## Dropbox access check
+- Dropbox search for `clip01.mp4` returned no matching file.
+- Dropbox search for `season1 production zip` returned no matching file.
+- The Step 6 output is a GitHub Actions ZIP artifact, not a Dropbox file. The Dropbox upload action requires a ChatGPT-provided file attachment; the connected Dropbox search did not surface a source file to upload.
+- **Dropbox upload: NOT DONE.** No Dropbox link exists; do not claim upload.
