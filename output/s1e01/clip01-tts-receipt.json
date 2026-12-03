@@ -1,9 +1,9 @@
 {
   "receipt_type": "VELVET_CLIP01_MOSS_TTS_RECEIPT_V1",
   "status": "PASS_AUDIO_GENERATION_ONLY_NOT_CHARACTER_APPROVED",
-  "started_utc": "2026-12-03T10:17:33.581406+00:00",
-  "finished_utc": "2026-12-03T10:17:43.102622+00:00",
-  "elapsed_seconds": 9.521,
+  "started_utc": "2026-12-03T10:20:23.605641+00:00",
+  "finished_utc": "2026-12-03T10:20:32.694694+00:00",
+  "elapsed_seconds": 9.089,
   "model": "OpenMOSS/MOSS-TTS-Nano ONNX CPU",
   "source_repository": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
   "source_commit": "dc75ef90620157bc73cd2950614c79b4eba3ee01",
