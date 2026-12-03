@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - production/s1e01-draft-clips
+    paths-ignore:
+      - ".github/workflows/**"
+      - "docs/**"
 
 jobs:
   clip01-voice:

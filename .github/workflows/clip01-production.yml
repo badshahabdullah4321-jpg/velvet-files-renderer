@@ -7,7 +7,6 @@ on:
       - "pipeline/**"
       - "output/s1e01/**"
       - "docs/s1e01-proposal-source.md"
-      - ".github/workflows/clip01-production.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -45,6 +44,11 @@ jobs:
           git clone https://github.com/OpenMOSS/MOSS-TTS-Nano.git MOSS-TTS-Nano
           git -C MOSS-TTS-Nano checkout dc75ef90620157bc73cd2950614c79b4eba3ee01
           test -f MOSS-TTS-Nano/onnx_tts_runtime.py
+      - name: Install repository requirements
+        run: python -m pip install --no-cache-dir -r requirements.txt
+      - name: Install pinned MOSS-TTS-Nano package in editable mode
+        working-directory: MOSS-TTS-Nano
+        run: python -m pip install --no-cache-dir -e .
       - name: Generate actual MOSS WAV and temporary stills/audio/subtitle MP4
         id: render
         run: |
