@@ -1,0 +1,26 @@
+{
+  "episode_id": "S1E01",
+  "clip_id": "S1E01-Clip-03",
+  "clip_order": 3,
+  "episode_title": "The Velvet Files — The Velvet Box",
+  "clip_title": "The Courier's Second Receipt",
+  "story_arc": "X-14 sealed case file investigation",
+  "characters_in_clip": [
+    "Marco Venn",
+    "Elias Ward",
+    "Adrian Vale",
+    "Isabella Rourke"
+  ],
+  "continuity_keys": [
+    "X-14",
+    "R-7",
+    "H-06",
+    "Peter Hales"
+  ],
+  "previous_clip_id": "S1E01-Clip-02",
+  "next_clip_id": "S1E01-Clip-04",
+  "duration": null,
+  "sha256": null,
+  "qc_status": "NEEDS_FIX",
+  "production_note": "Metadata scaffold committed before a verified media artifact exists; duration and SHA-256 remain null until generated and measured."
+}
