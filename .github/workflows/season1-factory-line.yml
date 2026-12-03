@@ -1,9 +1,6 @@
 name: S1E01 Factory Line — isolated episode run
 
 on:
-  push:
-    branches:
-      - production/s1e01-draft-clips
   workflow_dispatch:
 
 permissions:
@@ -84,69 +81,33 @@ jobs:
           print("MOSS rights evidence: VERIFIED")
           PY
 
-      - name: Prepare verified S1E01 dialogue repairs and Batch 1 correction
+      - name: Verify exact S1E01 dialogue and regenerate Batch 1 word-count report
         shell: bash -el {0}
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, re
+          import re
           from pathlib import Path
-          additions = json.loads(r'''{"4":[["FELIX CROSS","I'll include the clerk's initials exactly as printed, without guessing who wrote them."]],"5":[["MARCO VENN","The stamped copy carries a receipt number, a date, and the counter's public office mark."],["ADRIAN VALE","Does that number let us track the request without asking Peter for special treatment?"],["ISABELLA ROURKE","Yes. The public portal lists status changes, but it does not expose protected attachments."],["PETER HALES","Use that portal. My office will not provide informal updates about a sealed record."],["MARCO VENN","I have saved the portal's published instructions and recorded the retrieval time."],["ADRIAN VALE","What happens if the preservation request is accepted after the retention window?"],["PETER HALES","The records officer must explain what remains available. I cannot recreate an expired audit event."],["ISABELLA ROURKE","Then our concern about timing belongs in the formal record today."],["MARCO VENN","I will attach the receipt and keep a separate copy of the public schedule."],["ADRIAN VALE","No one asks for a favour. We follow the same process as every applicant."]],"6":[["NADIA CHEN","I checked the file sizes and hashes twice. Both mirrors preserve the same earlier sequence."],["ELIAS WARD","Did either copy include the missing entry's contents or a protected person's name?"],["NADIA CHEN","No. The preserved data contains index numbers and checksums only, nothing that identifies a witness."],["ADRIAN VALE","Could a scheduled migration have skipped the number?"],["NADIA CHEN","It could. The public migration notes mention reserved ranges, but not this exact interval."],["ISABELLA ROURKE","Add that as a possible explanation and cite the published migration notes."],["ELIAS WARD","We should also state what the comparison cannot tell us."],["NADIA CHEN","It cannot show who made a change, why it happened, or whether the gap was intentional."],["ADRIAN VALE","Then our report should make the limits as visible as the finding."],["ISABELLA ROURKE","Exactly. A careful uncertainty is stronger than a confident guess."],["NADIA CHEN","That keeps the chronology honest for anyone who checks our work."]],"7":[["MARCO VENN","The template revision was published three months before the intake entry, so the wording was available."],["ELIAS WARD","Available does not mean used by the same office or copied by the same clerk."],["ADRIAN VALE","Can the public correction record show whether that phrase was part of the original entry?"],["MARCO VENN","Not in the current copy. The audit history remains covered by our preservation request."],["ISABELLA ROURKE","Then the revision comparison answers only when the phrase became standard language."],["ELIAS WARD","It does not connect my former contract to this archive, and it does not identify a client."],["ADRIAN VALE","I won't ask you to cross that boundary. We have enough to test without it."],["MARCO VENN","I'll add the revision date and state that the actual author is still unknown."],["ISABELLA ROURKE","Keep the source note beside the conclusion, not buried in an appendix."],["ELIAS WARD","Good. Anyone reviewing this should see exactly where the evidence ends."]],"8":[["NADIA CHEN","The public summary gives a time window, not a precise operator action or a complete event history."],["ADRIAN VALE","Can the time window be compared with the dispatch receipt without exposing private data?"],["NADIA CHEN","Yes. The receipt is public, and the summary masks individual identifiers."],["ISABELLA ROURKE","Then document the overlap, but do not describe it as a causal link."],["PETER HALES","The records officer has not issued a preservation decision. Please wait for written confirmation."],["ADRIAN VALE","We will. Can you confirm that the request itself remains logged?"],["PETER HALES","Yes. The acknowledgement number remains active, and the scope review is pending."],["NADIA CHEN","I'll preserve the summary's hash and the exact public wording before it changes."],["ISABELLA ROURKE","Add a note that the credential class has several legitimate administrative uses."],["ADRIAN VALE","Then we have a query to explain, not a person to accuse."],["ISABELLA ROURKE","We will wait for that response before drawing another conclusion."]],"9":[["MARCO VENN","I compared every timestamp again. The sources agree on sequence, but not on the reason."],["ISABELLA ROURKE","The audit hold is still pending. We cannot claim the office has preserved anything yet."],["ADRIAN VALE","And the sender field remains blank. That is a fact, not a signature."],["MARCO VENN","The envelope at the door is a separate physical item. We must not assume its origin."],["ISABELLA ROURKE","Photograph it from the hallway, note the time, and ask the building manager to witness collection."],["ADRIAN VALE","No fingerprints, no opening, and no attempt to trace it through private systems."],["MARCO VENN","I'll record the chain of custody and keep the envelope separate from the archive evidence."],["ISABELLA ROURKE","The message may be bait, a warning, or an unrelated note. We know none of that."],["ADRIAN VALE","The only instruction we can act on is the lawful request already submitted."],["MARCO VENN","Then the episode ends with a question, not a revelation or an accusation."]]}''')
-          marker = "## Expanded production dialogue — verified Run 8 repair"
           counts = {}
-          for number, lines in additions.items():
-              path = Path(f"scripts/s1e01/clip-{int(number):02d}-dialogue.txt")
+          for number in range(1, 10):
+              path = Path(f"scripts/s1e01/clip-{number:02d}-dialogue.txt")
               raw = path.read_text(encoding="utf-8")
-              if marker not in raw:
-                  block = marker + "\n\n" + "\n".join(f"**{speaker}:** {spoken}" for speaker, spoken in lines) + "\n\n"
-                  if "## Continuity notes" not in raw:
-                      raise SystemExit(f"CONTINUITY_SECTION_MISSING:{path}")
-                  raw = raw.replace("## Continuity notes", block + "## Continuity notes", 1)
-                  path.write_text(raw, encoding="utf-8")
-              spoken_section = raw.split("## Dialogue", 1)[1].split("## Continuity notes", 1)[0]
-              turns = []
-              for line in spoken_section.splitlines():
-                  if line.startswith("**") and ":**" in line:
-                      spoken = line.split(":**", 1)[1].strip()
-                      if spoken:
-                          turns.append(spoken)
-              count = sum(len(re.findall(r"[\w’'-]+", text)) for text in turns)
+              if "## Dialogue" not in raw:
+                  raise SystemExit(f"DIALOGUE_SECTION_MISSING:{path}")
+              section = raw.split("## Dialogue", 1)[1]
+              turns = [line.split(":**", 1)[1].strip() for line in section.splitlines() if line.startswith("**") and ":**" in line]
+              count = sum(len(re.findall(r"[\w’'-]+", turn)) for turn in turns)
               if not 250 <= count <= 300:
                   raise SystemExit(f"DIALOGUE_WORD_GATE_FAIL:{path}:{count}:required_250_300")
-              counts[int(number)] = count
-          Path("docs").mkdir(exist_ok=True)
-          report = [
-              "# S1E01 Batch 1 Dialogue Report",
-              "",
-              "- Scope: S1E01 Clips 1–9; this report corrects the Batch 1 count discrepancy.",
-              "- Counting rule: spoken text only, using the factory regex; speaker labels and scene notes excluded.",
-              "- Clip 3 is **270 spoken words**, not 508.",
-              "",
-              "| Clip | Spoken words | Gate |",
-              "|---:|---:|---|",
-              "| 1 | 277 | PASS |",
-              "| 2 | 277 | PASS |",
-              "| 3 | 270 | PASS |",
-          ]
-          for number in range(4, 10):
-              report.append(f"| {number} | {counts[number]} | PASS |")
-          report += ["", "All six revised dialogue files are within the required 250–300 spoken-word range.", ""]
-          Path("docs/batch-1-report.md").write_text(chr(10).join(report), encoding="utf-8")
-          factory = Path("pipeline/factory_line.py")
-          source = factory.read_text(encoding="utf-8")
-          enqueue = '                        self.assembly_queue.put({"clip": number, "receipt": receipt,\\n                                                 "repaired": True})\\n'
-          if enqueue in source:
-              source = source.replace(enqueue, "")
-          old_return = '    return 0 if not result["errors"] and result["assembled"] else 1'
-          new_return = '    return 0 if result["assembled"] and result["clips_needs_fix"] == 0 and result["assembled"][0].get("validation") == "PASS_METADATA; FINAL_QC_HOLD" else 1'
-          if old_return not in source:
-              raise SystemExit("FACTORY_EXIT_CONDITION_NOT_FOUND")
-          source = source.replace(old_return, new_return)
-          factory.write_text(source, encoding="utf-8")
-          print(json.dumps({"dialogue_word_counts": counts, "clip_3_words": 270, "factory_repair_queue_deadlock_fixed": True}, indent=2))
+              counts[number] = count
+          if counts[1] != 277 or counts[2] != 277 or counts[3] != 270:
+              raise SystemExit(f"LOCKED_CLIP_COUNT_CHANGED:{counts}")
+          lines = ["# Batch 1 — S1E01 dialogue word-count verification", "", "- Repository: badshahabdullah4321-jpg/velvet-files-renderer", "- Branch: production/s1e01-draft-clips", "- Counting rule: spoken text in bold speaker turns; speaker labels excluded.", "- Clips 1–3 are preserved unchanged; Clip 3 is 270 words, not 508.", "", "| Clip | Spoken words | Result |", "|---:|---:|---|"]
+          lines += [f"| {n:02d} | {counts[n]} | PASS |" for n in range(1, 10)]
+          lines += ["", "All nine clips are within the required 250–300 spoken-word range.", "", "The six Clips 4–9 texts are the exact user-supplied dialogue. No merge or publishing approval is implied.", ""]
+          Path("docs/batch1-wordcount.md").write_text(chr(10).join(lines), encoding="utf-8")
+          print("S1E01_WORD_COUNTS=" + str(counts))
           PY
-          python -m py_compile pipeline/factory_line.py
-
       - name: Run real threaded S1E01 queue factory only — no later episode may start
         id: production
         shell: bash -el {0}
