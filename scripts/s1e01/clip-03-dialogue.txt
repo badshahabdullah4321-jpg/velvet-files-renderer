@@ -1,34 +1,54 @@
-# S01E01 — Clip 03: The Velvet Box
+# S01E01 — Clip 03: The Courier's Second Receipt
+**Status:** POLISHED DRAFT — newly authored from the owner-approved proposal; not a recovered screenplay.
+**Scene:** INT. TRANSIT INTERCHANGE — SERVICE CONCOURSE — NIGHT
+**Cast:** Marco Venn, Elias Ward, Adrian Vale, Isabella Rourke (phone)
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Marco traces the courier route through ordinary traffic; Elias spots surveillance at a transit interchange.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+Rainwater beads on the glass roof. Marco studies a printed route trace beside a ticket machine. Elias watches the crowd without staring at any one commuter. Adrian joins them carrying the sealed evidence envelope from the courier inquiry.
 
-## Dialogue
+**MARCO VENN:** The first receipt says the courier left the depot at 20:14. The public camera puts the same coat at the east entrance six minutes later. That should be impossible if the route sheet is genuine.
 
-**Marco Venn:** Marco traces the courier route through ordinary traffic; Elias spots surveillance at a transit interchange.
+**ELIAS WARD:** Or the camera clock is wrong. Don't turn a mismatch into a person.
 
-**Elias Ward:** We need to separate what we know from what we suspect.
+**ADRIAN VALE:** What can we establish without guessing?
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+**MARCO:** The ticket machine issued a maintenance receipt at 20:19. Its clock is checked against the transit operator's daily sync. The image timestamp is two minutes slow, not six.
 
-**Isabella Rourke:** The source is incomplete, but it gives us a testable next step.
+**ELIAS:** Better. Still not proof that the courier used the machine.
 
-**Marco Venn:** A testable lead is not permission to put anyone at risk.
+**MARCO:** I know. The paper receipt was found folded inside the delivery sleeve. It carries the same batch number as the machine's public maintenance roll. Someone wanted us to notice the route, but not necessarily the traveller.
 
-**Elias Ward:** Agreed. Preserve the original, record the time, and get independent confirmation.
+**ADRIAN:** Why leave a second receipt at all?
 
-**Adrian Vale:** And if the record contradicts us?
+**MARCO:** Because the first one ends at the depot. This one records a transfer window. It doesn't name a passenger, and it doesn't prove who carried the sleeve.
 
-**Isabella Rourke:** Then we correct our account. We do not bend evidence to fit the story.
+**ELIAS:** Then we preserve both. Separate the physical paper from the digital scan, photograph the fold, and record who handled each copy.
 
-**Marco Venn:** There is one more consequence we have not dealt with yet.
+**ISABELLA ROURKE (PHONE):** And do not ask the station staff for a name. They have no reason to become part of this.
 
-**Elias Ward:** Say it plainly.
+**ADRIAN:** We need to know where the route points.
 
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
+**ISABELLA:** You need to know whether the route is authentic. Those are different jobs.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+**MARCO:** The transfer window overlaps the service corridor beside Archive Room H-06.
+
+**ELIAS:** H-06 is a location, not an invitation. We have no access authority.
+
+**ADRIAN:** Peter Hales controls the gate.
+
+**ISABELLA:** Then contact him through the formal channel. He is the Senior Archivist and gatekeeper of the Velvet Files. He controls access to X-14; he does not open files himself.
+
+**MARCO:** If he confirms the corridor was used, we have a direction.
+
+**ELIAS:** A direction, not a culprit.
+
+**ADRIAN:** And X-14 stays sealed until the proper authority is in place.
+
+**ISABELLA:** Remember R-7: no sealed file can be opened without two authorized signatures. One request, one signature, or a persuasive story is not enough.
+
+**MARCO:** So the second receipt gets us to the door, not through it.
+
+**ELIAS:** Exactly. Tonight we verify the route. Tomorrow we ask for the record to be preserved.
+
+**ADRIAN:** No shortcuts. If the evidence is real, it can survive the proper process.
+
+The station announcement swallows the next train number. Marco folds neither receipt; he places each in a separate sleeve and seals both. Across the concourse, a service door closes before anyone reaches it.

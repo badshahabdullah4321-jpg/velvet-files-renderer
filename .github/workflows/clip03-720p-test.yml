@@ -1,0 +1,76 @@
+name: S1E01 Clip 03 — MOSS voice + 720p enhanced draft
+on:
+  push:
+    branches: [production/s1e01-draft-clips]
+    paths: [scripts/s1e01/clip-03-dialogue.txt]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: s1e01-clip03-720p-test
+  cancel-in-progress: false
+jobs:
+  clip03:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg, fonts and system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir Pillow soundfile huggingface_hub
+      - name: Install official MOSS-TTS-Nano
+        run: |
+          conda install -y -c conda-forge pynini=2.1.6.post1 || true
+          git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
+          python -m pip install --no-cache-dir -r /tmp/MOSS-TTS-Nano/requirements.txt
+          python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
+      - name: Download official ONNX voice models
+        run: |
+          mkdir -p models
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download("OpenMOSS-Team/MOSS-TTS-Nano-100M-ONNX", local_dir="models/MOSS-TTS-Nano-100M-ONNX")
+          snapshot_download("OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX", local_dir="models/MOSS-Audio-Tokenizer-Nano-ONNX")
+          PY
+      - name: Validate dialogue and synthesize Clip 03 with same Junhao voice
+        run: |
+          mkdir -p output/s1e01/clip-03
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          p=Path("scripts/s1e01/clip-03-dialogue.txt")
+          t=p.read_text()
+          spoken="\n".join(re.findall(r"^\*\*[^*]+:\*\*\s*(.+)$",t,re.M))
+          n=len(re.findall(r"\b[\w’'-]+\b",spoken))
+          Path("output/s1e01/clip-03/dialogue.txt").write_text(spoken+"\n")
+          print("spoken_words",n)
+          if not 250 <= n <= 300: raise SystemExit("DIALOGUE_WORD_COUNT_OUT_OF_RANGE")
+          PY
+          python pipeline/tts_moss.py --text "$(cat output/s1e01/clip-03/dialogue.txt)" --output output/s1e01/clip-03/clip-03.wav --receipt output/s1e01/clip-03/moss-tts-receipt.json --voice Junhao --model-dir models
+      - name: Render 720p before/after and enhancement log
+        run: |
+          python pipeline/video_enhance_720.py --audio output/s1e01/clip-03/clip-03.wav --dialogue scripts/s1e01/clip-03-dialogue.txt --outdir output/s1e01/clip-03
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          import soundfile as sf
+          p=Path("output/s1e01/clip-03/clip-03.wav"); i=sf.info(str(p))
+          r=json.loads(Path("output/s1e01/clip-03/moss-tts-receipt.json").read_text())
+          r["sha256"]=hashlib.sha256(p.read_bytes()).hexdigest(); r["duration_seconds"]=i.duration
+          Path("output/s1e01/clip-03/moss-tts-receipt.json").write_text(json.dumps(r,indent=2)+"\n")
+          print(json.dumps(r,indent=2))
+          PY
+      - name: Upload Clip 03 test files and receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s1e01-clip03-720p-enhanced-draft
+          path: output/s1e01/clip-03/
+          if-no-files-found: warn
+          retention-days: 30
