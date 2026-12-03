@@ -1,34 +1,55 @@
-# S01E07 — Clip 05: The Circle
+ELIAS: The search returned one line. One line, not a file.
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** The team obtains a signed operational order through an independent copy, not a system intrusion.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+NADIA: Read the line exactly. Do not summarise it into a story.
 
-## Dialogue
+ELIAS: The line says fifth reference code matches, no holder, no location, no date field.
 
-**Nadia Chen:** The team obtains a signed operational order through an independent copy, not a system intrusion.
+MARCO: So the catalogue and the note agree on the code?
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+PETER HALES: They agree on the code only. They do not agree on custody, holder, or location.
 
-**Rhea Mercer:** Then show me the source, not the conclusion.
+NADIA: The catalogue line does not list a custodian. It does not list a holder. It does not list a location.
 
-**Lucien Krell:** The source is incomplete, but it gives us a testable next step.
+ELIAS: Then what did we find?
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+NADIA: We found a matching reference. We did not find the fifth record itself.
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+MARCO: A match is not a record.
 
-**Rhea Mercer:** And if the record contradicts us?
+PETER HALES: Correct. A match is a link. A record is a source.
 
-**Lucien Krell:** Then we correct our account. We do not bend evidence to fit the story.
+ELIAS: Can we compare the note line to the catalogue line?
 
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
+NADIA: The note line says fifth code. The catalogue line says fifth code. The codes match.
 
-**Isabella Rourke:** Say it plainly.
+MARCO: Two sources, same code.
 
-**Rhea Mercer:** Someone has already reacted to the fact that we are asking questions.
+PETER HALES: Two sources, same code, still no holder, no signature, no transfer proof.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+ELIAS: Could the code be copied from one to the other?
+
+NADIA: Possible. A copy, a filing repeat, or a shared template could explain the same code.
+
+MARCO: Three possibilities, none established.
+
+PETER HALES: We record the match, we leave the cause open.
+
+ELIAS: And the fifth record?
+
+NADIA: The fifth record is still a reference. We have a matching reference, not a produced record.
+
+MARCO: So we are one step closer, not done.
+
+PETER HALES: One step closer, with the same rule. Evidence first.
+
+ELIAS: And the other records?
+
+NADIA: The other records stay open until each one is verified one by one.
+
+MARCO: Can we preserve the catalogue line?
+
+PETER HALES: Preserve the line, preserve the queries, and preserve the earlier note. Three items, all sealed.
+
+ELIAS: And if a sixth source appears later?
+
+NADIA: Then we compare it one by one for now.
