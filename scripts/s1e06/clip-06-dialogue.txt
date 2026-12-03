@@ -1,34 +1,60 @@
-# S01E06 — Clip 06: The Cost of Silence
+# S1E06 — THE FOURTH RECORD
+## Clip 06 — The Fourth Custody Question
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** A physical copy disappears during the handoff; Nadia confirms the source copy was transferred, not destroyed.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+MARCO: Who held the fourth record? Someone must have held it.
 
-## Dialogue
+NADIA: The record does not say who held it. The holder is still missing.
 
-**Felix Cross:** A physical copy disappears during the handoff; Nadia confirms the source copy was transferred, not destroyed.
+ELIAS: Could the holder be Peter?
 
-**Helena Cross:** We need to separate what we know from what we suspect.
+PETER HALES: Do not give me a record I have not produced. My role is gatekeeper, not holder.
 
-**Isabella Rourke:** Then show me the source, not the conclusion.
+NADIA: The gatekeeper controls access. The holder holds the record. Those are two different roles.
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+MARCO: Could the holder be Nadia, Elias, or Marco?
 
-**Felix Cross:** A testable lead is not permission to put anyone at risk.
+PETER HALES: Do not give yourselves a record you have not produced. You are investigators, not holders.
 
-**Helena Cross:** Agreed. Preserve the original, record the time, and get independent confirmation.
+ELIAS: Then who is the holder?
 
-**Isabella Rourke:** And if the record contradicts us?
+NADIA: Missing. No verified holder is attached to the fourth reference.
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+MARCO: So custody is a question, not a name.
 
-**Felix Cross:** There is one more consequence we have not dealt with yet.
+PETER HALES: Custody is a question until a custody record is produced and verified.
 
-**Helena Cross:** Say it plainly.
+ELIAS: What would a custody record need to prove?
 
-**Isabella Rourke:** Someone has already reacted to the fact that we are asking questions.
+NADIA: It would need a holder name, a date, a signature, and a link to the fourth code. We have none of those four.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+MARCO: Four items, zero confirmed.
+
+PETER HALES: Zero confirmed means zero names. Write no names.
+
+ELIAS: Could custody have changed hands?
+
+NADIA: Possible. A transfer, a filing move, or a reclassification could explain a change. None is established.
+
+MARCO: So we cannot say it moved, or stayed.
+
+PETER HALES: We cannot say either. We can only say the holder is missing.
+
+ELIAS: And the receipt?
+
+NADIA: The receipt shows a reference, not a holder. A reference is not custody.
+
+MARCO: Then the custody question stays open.
+
+PETER HALES: It stays open until a custody record is produced, one by one.
+
+ELIAS: One record at a time.
+
+NADIA: One verified record at a time. That is how the archive works.
+
+MARCO: And if the holder is never found today?
+
+PETER HALES: Then the holder stays missing. A missing holder is not a guilty holder.
+
+ELIAS: And if the holder appears?
+
+NADIA: Then we verify that holder one by one.
