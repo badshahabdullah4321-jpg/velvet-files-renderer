@@ -1,34 +1,8 @@
-# S01E01 — Clip 09: The Name at the Door
+# S1E01 — Clip 09: The Choice
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** Marco establishes that the query happened after the box was dispatched, but cannot identify the operator.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+**Status:** USER-SUPPLIED EXACT DIALOGUE — word-count verified; production draft.
+**Canon:** X-14 remains sealed until two signatures satisfy Rule Seven. Peter Hales is Senior Archivist and gatekeeper of Archive Room H-06. Peter enforces R-7 and does not open files himself.
 
 ## Dialogue
 
-**Marco Venn:** Marco establishes that the query happened after the box was dispatched, but cannot identify the operator.
-
-**Elias Ward:** We need to separate what we know from what we suspect.
-
-**Adrian Vale:** Then show me the source, not the conclusion.
-
-**Isabella Rourke:** The source is incomplete, but it gives us a testable next step.
-
-**Marco Venn:** A testable lead is not permission to put anyone at risk.
-
-**Elias Ward:** Agreed. Preserve the original, record the time, and get independent confirmation.
-
-**Adrian Vale:** And if the record contradicts us?
-
-**Isabella Rourke:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Marco Venn:** There is one more consequence we have not dealt with yet.
-
-**Elias Ward:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+**ADRIAN VALE (V.O.):** Peter Hales closed the logbook slowly, and he looked at me like he was seeing me for the first time, not as a visitor, but as someone who now carried the weight of X-14. You have opened the file, he said. You have followed Rule Seven. You have two signatures, you have the proof, you have the seal broken in front of a witness. That means you are responsible now. You cannot say you did not know. You cannot say you did not see it. The file is yours to protect, and yours to use wisely. I looked at the papers, at the photographs, at the note that said the file was never meant to stay sealed forever. I knew I had a choice. I could close X-14 again, put it back in H-06, and pretend I had never opened it. Or I could take what I had learned, and follow it to the next episode, to the next file, to the next truth that was still sealed. I picked up the file. I held it tight. I looked at Peter, and I said, I am not closing it. I am going forward. He opened the door of H-06 for me, and as I walked out, I knew Season One had only just begun. The corridor felt different now, lighter, like the archive itself was letting me go forward. I knew I would be back, and I knew Peter would be waiting, with the logbook open. I will return soon.
