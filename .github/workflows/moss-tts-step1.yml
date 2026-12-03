@@ -4,25 +4,8 @@ on:
   push:
     branches:
       - production/s1e01-draft-clips
-    paths-ignore:
-      - ".github/workflows/**"
-      - "docs/**"
-      - "pipeline/step6-trigger.txt"
-      - "pipeline/whisperx_forced_align.py"
-      - "pipeline/verify_moss_rights.py"
-      - "pipeline/step6_finalize.py"
-      - "output/s1e01/clip-01/clip-01.wav"
-      - "output/s1e01/clip-01/clip01.mp4"
-      - "output/s1e01/clip-01/clip01.srt"
-      - "output/s1e01/clip-01/clip01-aligned.srt"
-      - "output/s1e01/clip-01/clip01.srt"
-      - "output/s1e01/clip-01/step6-final-qc.json"
-      - "output/s1e01/clip-01/stills/**"
-      - "output/s1e01/clip-01/subtitle-alignment.json"
-      - "output/s1e01/clip-01/video-receipt.json"
-      - "output/s1e01/clip-01/step5-qc-receipt.json"
-      - "output/s1e01/clip-02/**"
-
+    paths:
+      - "output/s1e01/clip-01/script.md"
 jobs:
   clip01-voice:
     runs-on: ubuntu-latest
