@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: season1-factory-line
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   factory-line:
