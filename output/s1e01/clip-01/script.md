@@ -1,65 +1,78 @@
 # S1E01 — Clip 01: The Delivery
 
-**Status:** **PROPOSAL-BASED DRAFT — NOT CANON-LOCKED — NOT RECOVERED**
-**Source authority:** Owner-approved revised story proposal, as identified by the owner. The proposal source document referenced by the earlier draft (`docs/story-revision/series-story-revision-v1.md`) is not present in the current production branch, so this text has not been reconciled line-by-line against that source.
-**Target duration:** 02:00
-**Canon warning:** The original S1E01 screenplay is MISSING. This is not the original screenplay and is not a recovered screenplay. Do not treat this draft as locked canon.
+**Status:** PROPOSAL-BASED DRAFT — NOT CANON-LOCKED  
+**Target duration:** approximately 2 minutes  
+**Story basis:** `docs/s1e01-proposal-source.md` — S01E01 Act I  
+**Authority:** The original E01 screenplay remains missing. This dialogue is newly written from the owner-approved story proposal and is not restored original dialogue.
 
-## Scene
-
-**INT. ADRIAN'S APARTMENT — NIGHT**
-
-Rain taps against the high windows. Adrian Vale works alone at a desk. A muted television throws silent light across a wall of unopened archive boxes. His phone vibrates: **UNKNOWN NUMBER**. He lets it stop.
-
-A soft knock.
-
-Adrian checks the door camera. A courier stands in the corridor, empty-handed except for a small delivery case. No visible logo. No urgency.
-
-Adrian opens the door but keeps the chain engaged.
+## Dialogue
 
 **ADRIAN:** You have the wrong address.
 
-The courier checks a handheld device.
+**COURIER:** Adrian Vale?
 
-**COURIER:** Adrian Vale. Signature required.
+**ADRIAN:** I didn't say that was me.
 
-**ADRIAN:** Who sent it?
+**COURIER:** The device says this is the address. The name matches the delivery record. I need a signature, nothing more.
 
-**COURIER:** I was told to deliver it. Nothing else.
+**ADRIAN:** Then tell me who sent it.
 
-The courier sets down a compact burgundy box. Adrian does not touch it.
+**COURIER:** I wasn't given a sender.
 
-**ADRIAN:** You expect me to sign for something you can't identify?
+**ADRIAN:** Everyone is given something. A name, a company, a route. What were you told?
 
-**COURIER:** I expect you to decide whether you want the record to show it was refused.
+**COURIER:** Deliver the case to this door. Confirm the recipient. Record whether it was accepted.
 
-A beat. Adrian studies the courier, then the corridor beyond. No one there.
+**ADRIAN:** And if I refuse?
 
-He signs. The courier leaves without looking back.
+**COURIER:** I mark it refused. The record stays with the delivery.
 
-Adrian closes the door, locks it, and places the box under the desk lamp. Burgundy. Six precise wells beneath the lid. He circles it once, searching for a seam, a switch, a sender's mark. Nothing.
+**ADRIAN:** That sounds rehearsed.
 
-His phone lights again. **UNKNOWN NUMBER**.
+**COURIER:** It's the only part of this job I'm allowed to explain.
 
-He answers.
+**ADRIAN:** You expect me to sign for a package with no sender, no explanation, and no way to verify where it came from?
 
-**ADRIAN:** I have it.
+**COURIER:** I expect you to decide whether refusing it tells you anything useful.
 
-Silence. Then a woman's voice, calm and controlled.
+**ADRIAN:** Leave it there. I'll sign.
 
-**ISABELLA (PHONE):** Don't open it until we know where it came from.
+**COURIER:** Thank you. Have a quiet evening.
 
-**ADRIAN:** That's why I'm calling you.
+**ADRIAN:** You first.
 
-Adrian ends the call. He looks at the box, then at the unanswered number on his screen.
+**ISABELLA (PHONE):** You sound like you've already made a decision.
+
+**ADRIAN:** A courier brought something to my door. No sender, no useful route, and a delivery record that seems more important than the package.
+
+**ISABELLA:** Did you open it?
+
+**ADRIAN:** No.
+
+**ISABELLA:** Good. Don't. Photograph the outside, keep the receipt, and don't move it again until we can establish who handled it.
+
+**ADRIAN:** I thought you'd ask what was inside.
+
+**ISABELLA:** That's the least useful question right now. We need to know where it came from.
+
+**ADRIAN:** That's why I called you.
+
+**ISABELLA:** Then leave everything exactly as it is. I'm on my way.
+
+**ADRIAN:** Isabella—
+
+**ISABELLA:** What?
+
+**ADRIAN:** The delivery record already has my name. Someone knew exactly where to send it.
+
+**ISABELLA:** Then assume they know it arrived. And Adrian? Don't answer that number if it calls again.
+
+**ADRIAN:** Too late. It's calling now.
 
 **CUT TO BLACK.**
 
-## Production notes
-- Scene 1 prop lock: burgundy `#5A0E1B`, six wells, one matte-black card in well 1, five empty wells.
-- **SH08 is the first interior reveal.** Before SH08, never show the inside of the box or the card.
-- No yellow, brass, extra cards, readable card text, logos, or added insignia.
-- Victor Sable must not appear in Scene 1.
-- Isabella is heard by phone only in this clip; do not show her face.
-- Courier remains unidentified and non-distinctive; no extra named character is created.
-- Dialogue and beats remain provisional. Reconcile against the owner-approved proposal before canon lock.
+## Draft continuity notes
+- Scene 1 remains before the first interior reveal; do not show the inside of the box or the card in this clip.
+- The box remains the locked burgundy six-well prop; no extra cards, yellow, brass, logos, or insignia.
+- Victor Sable does not appear. Isabella is heard by phone only.
+- Dialogue is provisional and requires continuity review before any canon lock.
