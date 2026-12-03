@@ -1,0 +1,11 @@
+{
+  "status": "REAL_WAV_VERIFIED",
+  "generator": "MOSS-TTS-Nano ONNX CPU",
+  "wav": "output/s1e01/clip-02/clip-02.wav",
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "frames": 7150080,
+  "duration_seconds": 148.96,
+  "sha256": "6102acbe669ceedcd747301edce4eb746c8332a324db298023129c3ffeb05e10",
+  "voice": "Junhao"
+}

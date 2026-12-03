@@ -1,200 +1,244 @@
 1
-00:00:00,000 --> 00:00:01,920
+00:00:00,000 --> 00:00:01,540
 You said signature required.
 
 2
-00:00:02,000 --> 00:00:06,800
+00:00:02,161 --> 00:00:03,701
 You didn't say the delivery would come
-without a sender.
 
 3
-00:00:06,880 --> 00:00:12,160
-The instruction was simple: deliver the
-box, obtain your signature, leave.
+00:00:03,741 --> 00:00:04,581
+without a sender.
 
 4
-00:00:12,240 --> 00:00:14,160
-And if I refuse?
+00:00:05,182 --> 00:00:07,182
+The instruction was simple: deliver the
+box,
 
 5
-00:00:14,240 --> 00:00:17,600
-Then I record that you refused it.
+00:00:07,222 --> 00:00:09,003
+obtain your signature, leave.
 
 6
-00:00:17,680 --> 00:00:19,600
-The decision stays yours.
+00:00:09,863 --> 00:00:10,803
+And if I refuse?
 
 7
-00:00:19,680 --> 00:00:22,080
-You don't know what's inside.
+00:00:11,323 --> 00:00:12,764
+Then I record that you refused it.
 
 8
-00:00:22,160 --> 00:00:25,520
-I was told not to inspect it.
+00:00:13,724 --> 00:00:15,184
+The decision stays yours.
 
 9
-00:00:25,600 --> 00:00:33,760
-A stranger brings this package, knows my
-name, and makes it my problem without
-offering any explanation.
+00:00:15,685 --> 00:00:16,845
+You don't know what's inside.
 
 10
-00:00:33,840 --> 00:00:39,120
-I know the address and the name printed on
-the device.
+00:00:17,265 --> 00:00:18,705
+I was told not to inspect it.
 
 11
-00:00:39,200 --> 00:00:40,160
-Nothing more.
+00:00:21,246 --> 00:00:23,327
+A stranger brings this package, knows my
 
 12
-00:00:40,240 --> 00:00:42,160
-Who entered the delivery?
+00:00:23,407 --> 00:00:25,648
+name, and makes it my problem without
 
 13
-00:00:42,240 --> 00:00:45,120
-That information isn't available to me.
+00:00:25,808 --> 00:00:27,388
+offering any explanation.
 
 14
-00:00:45,200 --> 00:00:52,880
-Is that an answer you practice, or is it
-the only one you're allowed to give?
+00:00:29,189 --> 00:00:30,429
+I know the address and the name
 
 15
-00:00:52,960 --> 00:00:55,840
-It's the only answer I have.
+00:00:30,549 --> 00:00:31,469
+printed on the device.
 
 16
-00:00:55,920 --> 00:00:57,360
-Look at me.
+00:00:32,249 --> 00:00:32,850
+Nothing more.
 
 17
-00:00:57,440 --> 00:01:00,800
-Have you delivered one of these before?
+00:00:34,090 --> 00:00:35,130
+Who entered the delivery?
 
 18
-00:01:00,880 --> 00:01:01,360
-No.
+00:00:36,251 --> 00:00:38,351
+That information isn't available to me.
 
 19
-00:01:01,440 --> 00:01:03,840
-Please sign on the line.
+00:00:38,751 --> 00:00:40,752
+Is that an answer you practice, or
 
 20
-00:01:03,920 --> 00:01:04,400
-There.
+00:00:40,772 --> 00:00:41,772
+is it the only one you're allowed
 
 21
-00:01:04,480 --> 00:01:10,720
-Now tell whoever sent you that I want a
-name, not another message.
+00:00:41,792 --> 00:00:42,092
+to give?
 
 22
-00:01:10,800 --> 00:01:13,200
-I wasn't given a contact.
+00:00:42,753 --> 00:00:43,953
+It's the only answer I have.
 
 23
-00:01:13,280 --> 00:01:15,200
-Of course you weren't.
+00:00:45,273 --> 00:00:45,693
+Look at me.
 
 24
-00:01:15,280 --> 00:01:16,240
-Six wells.
+00:00:46,974 --> 00:00:48,434
+Have you delivered one of these before?
 
 25
-00:01:16,320 --> 00:01:17,760
-One matte-black card.
+00:00:49,514 --> 00:00:49,715
+No.
 
 26
-00:01:17,840 --> 00:01:19,760
-Five spaces remain empty.
+00:00:52,175 --> 00:00:53,156
+Please sign on the line.
 
 27
-00:01:19,840 --> 00:01:22,240
-Don't touch the card again.
+00:00:55,376 --> 00:00:55,616
+There.
 
 28
-00:01:22,320 --> 00:01:24,240
-I haven't touched it.
+00:00:57,817 --> 00:00:59,037
+Now tell whoever sent you that I
 
 29
-00:01:24,320 --> 00:01:26,720
-I only lifted the lid.
+00:00:59,097 --> 00:01:01,718
+want a name, not another message.
 
 30
-00:01:26,800 --> 00:01:28,240
-Then close it.
+00:01:02,178 --> 00:01:03,259
+I wasn't given a contact.
 
 31
-00:01:28,320 --> 00:01:30,720
-Step away from the desk.
+00:01:05,599 --> 00:01:06,259
+Of course you weren't.
 
 32
-00:01:30,800 --> 00:01:35,120
-Tell me exactly what was written on the
-outside.
+00:01:07,860 --> 00:01:08,400
+Six wells.
 
 33
-00:01:35,200 --> 00:01:35,680
-Nothing.
+00:01:09,400 --> 00:01:10,201
+One matte-black card.
 
 34
-00:01:35,760 --> 00:01:37,200
-That's the point.
+00:01:13,542 --> 00:01:14,722
+Five spaces remain empty.
 
 35
-00:01:37,280 --> 00:01:41,120
-It arrived with my name and no explanation.
+00:01:16,162 --> 00:01:17,123
+Don't touch the card again.
 
 36
-00:01:41,200 --> 00:01:43,120
-That isn't an explanation.
+00:01:18,663 --> 00:01:19,323
+I haven't touched it.
 
 37
-00:01:43,200 --> 00:01:44,640
-It's a warning.
+00:01:21,244 --> 00:01:22,124
+I only lifted the lid.
 
 38
-00:01:44,720 --> 00:01:48,080
-You sound as if you recognize it.
+00:01:27,506 --> 00:01:27,786
+Then close it.
 
 39
-00:01:48,160 --> 00:01:50,080
-I recognize the method.
+00:01:27,806 --> 00:01:28,786
+Step away from the desk.
 
 40
-00:01:50,160 --> 00:01:54,480
-I don't know who is using it this time.
+00:01:29,366 --> 00:01:32,047
+Tell me exactly what was written on
 
 41
-00:01:54,560 --> 00:01:55,520
-This time?
+00:01:32,087 --> 00:01:32,727
+the outside.
 
 42
-00:01:55,600 --> 00:01:58,480
-Isabella, what aren't you telling me?
+00:01:33,827 --> 00:01:34,208
+Nothing.
 
 43
-00:01:58,560 --> 00:02:03,360
-I'm telling you not to make the next
-decision alone.
+00:01:35,848 --> 00:01:36,488
+That's the point.
 
 44
-00:02:03,440 --> 00:02:07,280
-Keep the box closed and wait for me.
+00:01:36,988 --> 00:01:38,669
+It arrived with my name and no
 
 45
-00:02:07,360 --> 00:02:09,280
-You have ten minutes.
+00:01:38,789 --> 00:01:39,409
+explanation.
 
 46
-00:02:09,360 --> 00:02:13,200
-After that, I'm finding out who sent it.
+00:01:40,169 --> 00:01:41,390
+That isn't an explanation.
 
 47
-00:02:13,280 --> 00:02:14,240
-Adrian, don't—
+00:01:41,670 --> 00:01:42,290
+It's a warning.
 
 48
-00:02:14,320 --> 00:02:16,720
-The line is already dead.
+00:01:42,850 --> 00:01:44,371
+You sound as if you recognize it.
+
+49
+00:01:47,031 --> 00:01:49,892
+I recognize the method.
+
+50
+00:01:50,192 --> 00:01:56,594
+I don't know who is using it
+
+51
+00:01:56,614 --> 00:01:57,034
+this time.
+
+52
+00:01:59,115 --> 00:01:59,655
+This time?
+
+53
+00:01:59,675 --> 00:02:01,576
+Isabella, what aren't you telling me?
+
+54
+00:02:03,776 --> 00:02:05,717
+I'm telling you not to make the
+
+55
+00:02:05,757 --> 00:02:06,717
+next decision alone.
+
+56
+00:02:07,697 --> 00:02:09,278
+Keep the box closed and wait for
+
+57
+00:02:09,318 --> 00:02:09,438
+me.
+
+58
+00:02:09,978 --> 00:02:10,898
+You have ten minutes.
+
+59
+00:02:11,478 --> 00:02:13,099
+After that, I'm finding out who sent
+
+60
+00:02:13,179 --> 00:02:13,239
+it.
+
+61
+00:02:13,919 --> 00:02:16,720
+Adrian, don't— The line is already dead.

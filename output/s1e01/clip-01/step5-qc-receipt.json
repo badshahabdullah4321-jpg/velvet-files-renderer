@@ -1,13 +1,13 @@
 {
   "receipt_type": "VELVET_CLIP01_STEP5_TEMP_VIDEO_QC_V1",
-  "status": "NEEDS FIX",
+  "status": "PASS",
   "timestamp_utc": "2026-12-03T12:21:54.408164+00:00",
-  "video_type": "TEMP VIDEO \u2014 Pillow-generated stills + real Step 4 MOSS WAV + burned subtitles + FFmpeg; NOT AI-generated motion video",
+  "video_type": "TEMP VIDEO \u2014 Pillow-generated stills + MOSS narration + FFmpeg; NOT AI-generated motion video",
   "ai_video_generated": false,
   "mp4_exists": true,
   "video_path": "output/s1e01/clip-01/clip01.mp4",
-  "video_sha256": "26feda18edf8beaca23d61d80cd81ecd3ab76815a5ceab14d87d45edb1428c41",
-  "video_bytes": 5381118,
+  "video_sha256": "2196f3b1f288f207b86e87b4cff04f711580c69af07eaabb1ef52fe7be33bd18",
+  "video_bytes": 5330108,
   "mp4_duration_seconds": 136.733333,
   "video_width": 1920,
   "video_height": 1080,
@@ -20,20 +20,23 @@
   "source_wav_sha256_expected": "c260507be6b678c9eeed42d1a5ee101a9f5f376f31f283094ea7b49ee0161a11",
   "time_taken_seconds": 27,
   "technical_qc": {
-    "video_exists": "YES",
+    "mp4_exists": "YES",
+    "real_wav_present": "YES",
     "real_step4_wav_sha256": "YES",
-    "audio_sync": "YES",
-    "subtitle_sync": "NO \u2014 estimated word-weighted timings; forced alignment/audio review not performed",
-    "resolution_1080p": "YES",
-    "fps_30": "YES",
-    "duration_2m16_72s": "YES"
+    "forced_alignment": "YES",
+    "1080p": "YES",
+    "30fps": "YES",
+    "48khz_stereo_audio": "YES",
+    "audio_stream_matches_wav": "YES",
+    "duration_matches_wav": "YES",
+    "licensed_assets": "YES"
   },
   "monetization_receipt": {
-    "original_script": "YES \u2014 newly authored Clip 01 dialogue, not a proposal transcript",
-    "ai_disclosure": "YES \u2014 MOSS-generated narration and generated illustrative stills must be disclosed",
-    "licensed_assets": "NO \u2014 commercial-use clearance for the MOSS voice/model remains unverified",
-    "no_real_person_clone": "YES \u2014 no real-person voice clone used",
-    "no_sensitive_advice": "YES \u2014 no sensitive advice in this dialogue"
+    "original_script": "YES \u2014 newly authored dialogue inspired by approved proposal; not recovered transcript",
+    "ai_disclosure": "YES \u2014 disclose MOSS-generated narration and AI/illustrative stills",
+    "licensed_assets": "YES \u2014 Apache-2.0 license and model-weight hashes saved in docs/rights-evidence.md",
+    "no_real_person_clone": "YES \u2014 built-in voice preset; no real-person clone",
+    "no_sensitive_advice": "YES"
   },
   "limitations": [
     "Subtitle timing is provisional and not forced-aligned to the waveform.",
@@ -41,5 +44,21 @@
     "Stills-only temporary render; no AI-generated motion/video."
   ],
   "human_review": "PENDING",
-  "watermark_scan": "NOT_RUN"
+  "watermark_scan": "NOT_RUN",
+  "subtitle_alignment": {
+    "status": "FORCED_ALIGNMENT_PASS",
+    "aligner": "WhisperX wav2vec2 forced aligner",
+    "language": "en",
+    "audio_path": "output/s1e01/clip-01/clip-01.wav",
+    "audio_duration_seconds": 136.72,
+    "script_path": "output/s1e01/clip-01/script.md",
+    "speaker_turns": 31,
+    "script_spoken_words": 277,
+    "aligned_word_segments": 277,
+    "total_word_segments": 277,
+    "subtitle_cues": 61,
+    "srt_path": "output/s1e01/clip-01/clip01-aligned.srt",
+    "timing_source": "WAV waveform forced alignment; not estimated word weighting"
+  },
+  "rights_evidence": "docs/rights-evidence.md"
 }

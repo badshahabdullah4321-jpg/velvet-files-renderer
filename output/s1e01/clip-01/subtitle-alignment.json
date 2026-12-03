@@ -1,0 +1,15 @@
+{
+  "status": "FORCED_ALIGNMENT_PASS",
+  "aligner": "WhisperX wav2vec2 forced aligner",
+  "language": "en",
+  "audio_path": "output/s1e01/clip-01/clip-01.wav",
+  "audio_duration_seconds": 136.72,
+  "script_path": "output/s1e01/clip-01/script.md",
+  "speaker_turns": 31,
+  "script_spoken_words": 277,
+  "aligned_word_segments": 277,
+  "total_word_segments": 277,
+  "subtitle_cues": 61,
+  "srt_path": "output/s1e01/clip-01/clip01-aligned.srt",
+  "timing_source": "WAV waveform forced alignment; not estimated word weighting"
+}

@@ -1,0 +1,40 @@
+{
+  "receipt_type": "VELVET_CLIP01_TEMP_STILLS_AUDIO_VIDEO_RECEIPT_V1",
+  "status": "PASS_TECHNICAL_TEMP_RENDER_ONLY",
+  "timestamp_utc": "2026-12-03T13:23:35.844768+00:00",
+  "video_type": "TEMP VIDEO - Pillow-generated stills + MOSS audio + burned subtitles + FFmpeg",
+  "ai_video_generated": false,
+  "wan21_ai_video_generated": false,
+  "output": "output/s1e01/clip-02/clip02.mp4",
+  "sha256": "3c29d44d6f696ce5638d6039e4323189d905605a6f9734d469f582051bacd301",
+  "bytes": 5904076,
+  "duration_seconds": 148.966667,
+  "width": 1920,
+  "height": 1080,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_sample_rate_hz": 48000,
+  "audio_channels": 2,
+  "audio_codec": "aac",
+  "subtitle_file": "output/s1e01/clip-02/clip02.srt",
+  "subtitle_sha256": "78ef341bb2eec267946cd107ecc9e4a97a7e7fe9f94219f0386377bfecec7037",
+  "stills": [
+    "output/s1e01/clip-02/stills/shot01.jpg",
+    "output/s1e01/clip-02/stills/shot02.jpg",
+    "output/s1e01/clip-02/stills/shot03.jpg",
+    "output/s1e01/clip-02/stills/shot04.jpg",
+    "output/s1e01/clip-02/stills/shot05.jpg",
+    "output/s1e01/clip-02/stills/shot06.jpg",
+    "output/s1e01/clip-02/stills/shot07.jpg",
+    "output/s1e01/clip-02/stills/shot08.jpg"
+  ],
+  "technical_checks": {
+    "video_1920x1080": true,
+    "video_30fps": true,
+    "audio_48khz_stereo": true,
+    "mp4_nonempty": true
+  },
+  "watermark_scan": "NOT_RUN",
+  "human_review": "PENDING",
+  "monetization_status": "NOT_ASSESSED"
+}

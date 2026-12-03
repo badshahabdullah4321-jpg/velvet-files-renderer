@@ -1,0 +1,259 @@
+1
+00:00:00,000 --> 00:00:01,020
+The card isn't a drive.
+
+2
+00:00:02,001 --> 00:00:05,862
+No storage, battery, or hidden chip.
+
+3
+00:00:05,882 --> 00:00:06,642
+Then what am I holding?
+
+4
+00:00:08,642 --> 00:00:09,683
+An authentication token.
+
+5
+00:00:10,503 --> 00:00:13,404
+Its markings match a public-record index
+reference.
+
+6
+00:00:14,984 --> 00:00:15,804
+A reference to what?
+
+7
+00:00:17,325 --> 00:00:19,365
+An entry that should exist but doesn't.
+
+8
+00:00:19,825 --> 00:00:20,666
+Someone removed it.
+
+9
+00:00:21,686 --> 00:00:22,466
+Can you prove that?
+
+10
+00:00:23,546 --> 00:00:24,667
+The format is valid.
+
+11
+00:00:25,987 --> 00:00:28,008
+An old catalogue reserved this sequence.
+
+12
+00:00:29,128 --> 00:00:30,228
+Reserved isn't published.
+
+13
+00:00:31,148 --> 00:00:31,468
+Correct.
+
+14
+00:00:32,509 --> 00:00:33,709
+I found a cached checksum on an
+
+15
+00:00:33,769 --> 00:00:34,549
+independent mirror.
+
+16
+00:00:35,710 --> 00:00:36,370
+Who controls it?
+
+17
+00:00:36,450 --> 00:00:37,290
+University library.
+
+18
+00:00:37,630 --> 00:00:41,111
+Its copy is read-only and predates removal.
+
+19
+00:00:42,511 --> 00:00:43,712
+Could that checksum be planted?
+
+20
+00:00:44,832 --> 00:00:45,312
+Possibly.
+
+21
+00:00:46,432 --> 00:00:48,393
+Its signed preservation receipt matches the
+
+22
+00:00:48,433 --> 00:00:48,653
+date.
+
+23
+00:00:49,513 --> 00:00:50,734
+Where does the reference lead?
+
+24
+00:00:51,514 --> 00:00:52,814
+A sealed records location.
+
+25
+00:00:53,714 --> 00:00:55,395
+Access is restricted by court order.
+
+26
+00:00:55,715 --> 00:00:56,695
+We don't break the seal.
+
+27
+00:00:58,516 --> 00:01:00,096
+We identify who queried it.
+
+28
+00:01:01,336 --> 00:01:03,197
+The log shows a query after box
+
+29
+00:01:03,257 --> 00:01:03,777
+dispatch.
+
+30
+00:01:04,497 --> 00:01:04,957
+By whom?
+
+31
+00:01:05,898 --> 00:01:08,158
+An institutional credential, not a person's
+
+32
+00:01:08,218 --> 00:01:08,498
+name.
+
+33
+00:01:10,519 --> 00:01:11,639
+I need another source.
+
+34
+00:01:13,480 --> 00:01:13,760
+Good.
+
+35
+00:01:14,540 --> 00:01:16,300
+No guesses, no accusations.
+
+36
+00:01:17,921 --> 00:01:19,261
+Can we trace the credential?
+
+37
+00:01:22,002 --> 00:01:22,462
+Not here.
+
+38
+00:01:22,882 --> 00:01:26,723
+The audit trail belongs to the records
+
+39
+00:01:26,763 --> 00:01:27,383
+administrator.
+
+40
+00:01:29,564 --> 00:01:31,645
+I'll request its preservation through
+counsel.
+
+41
+00:01:34,525 --> 00:01:35,326
+And if they refuse?
+
+42
+00:01:36,846 --> 00:01:37,646
+We document it.
+
+43
+00:01:39,647 --> 00:01:43,488
+A missing entry isn't permission to
+trespass.
+
+44
+00:01:43,508 --> 00:01:45,248
+One detail remains: the query used the
+
+45
+00:01:45,308 --> 00:01:46,349
+card's reference family.
+
+46
+00:01:46,769 --> 00:01:48,049
+Someone knew the card existed.
+
+47
+00:01:49,669 --> 00:01:50,510
+Or knew the sequence.
+
+48
+00:01:51,410 --> 00:01:52,450
+Those are different claims.
+
+49
+00:01:53,090 --> 00:01:54,391
+Keep them separate in the report.
+
+50
+00:01:55,271 --> 00:01:57,231
+Then we verify the audit trail before
+
+51
+00:01:57,312 --> 00:01:58,672
+anything is opened or exposed.
+
+52
+00:01:59,712 --> 00:02:00,752
+You said the card was only a
+
+53
+00:02:00,832 --> 00:02:01,053
+key.
+
+54
+00:02:03,933 --> 00:02:06,154
+A key to verification, not the records.
+
+55
+00:02:06,614 --> 00:02:09,795
+The library archivist signed the
+preservation
+
+56
+00:02:09,835 --> 00:02:11,115
+receipt.
+
+57
+00:02:11,135 --> 00:02:12,976
+Their institutional certificate is attached
+
+58
+00:02:13,016 --> 00:02:14,876
+to the record.
+
+59
+00:02:14,896 --> 00:02:16,557
+We should preserve the original response.
+
+60
+00:02:17,417 --> 00:02:18,857
+And keep protected names out of our
+
+61
+00:02:18,917 --> 00:02:19,197
+notes.
+
+62
+00:02:21,978 --> 00:02:22,338
+Agreed.
+
+63
+00:02:23,499 --> 00:02:25,899
+I'll record hashes, dates, and custody.
+
+64
+00:02:25,919 --> 00:02:28,960
+No one gets the card until then.

@@ -1,0 +1,38 @@
+The card isn't a drive. No storage, battery, or hidden chip.
+Then what am I holding?
+An authentication token. Its markings match a public-record index reference.
+A reference to what?
+An entry that should exist but doesn't. Someone removed it.
+Can you prove that?
+The format is valid. An old catalogue reserved this sequence.
+Reserved isn't published.
+Correct. I found a cached checksum on an independent mirror.
+Who controls it?
+University library. Its copy is read-only and predates removal.
+Could that checksum be planted?
+Possibly. Its signed preservation receipt matches the date.
+Where does the reference lead?
+A sealed records location. Access is restricted by court order.
+We don't break the seal. We identify who queried it.
+The log shows a query after box dispatch.
+By whom?
+An institutional credential, not a person's name. I need another source.
+Good. No guesses, no accusations.
+Can we trace the credential?
+Not here. The audit trail belongs to the records administrator.
+I'll request its preservation through counsel.
+And if they refuse?
+We document it. A missing entry isn't permission to trespass.
+One detail remains: the query used the card's reference family.
+Someone knew the card existed.
+Or knew the sequence. Those are different claims.
+Keep them separate in the report.
+Then we verify the audit trail before anything is opened or exposed.
+You said the card was only a key.
+A key to verification, not the records.
+The library archivist signed the preservation receipt.
+Their institutional certificate is attached to the record.
+We should preserve the original response.
+And keep protected names out of our notes.
+Agreed. I'll record hashes, dates, and custody.
+No one gets the card until then.

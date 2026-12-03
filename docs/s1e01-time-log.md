@@ -1,9 +1,10 @@
 # S1E01 production time log
 
-**Clip 01 status:** DRAFT-NEEDS-FIX — media pipeline did not complete.
-**Attempt elapsed:** 0.001 minutes (0.031 seconds).
-**Successful Clip 01 production time:** NOT MEASURED.
-**Episode estimate (Clip 1 × 9):** UNKNOWN until a complete clip exists.
-**Started (UTC):** 2026-12-03T11:12:34.023825+00:00
-**Finished (UTC):** 2026-12-03T11:12:34.054609+00:00
-**Failure:** CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'pipeline/tts_moss.py', '--text', 'Adrian Vale. Signature required.', '--output', 'output/s1e01/clip01.wav', '--voice', 'Adam', '--receipt', 'output/s1e01/clip01-tts-receipt.json']' returned non-zero exit status 2.
+- Clip 01 Step 4 MOSS voice run: 383 seconds (measured from 11:58:16 to 12:04:39 UTC).
+- Clip 01 Step 5 first stills render: 27 seconds (verified Step 5 run).
+- Clip 01 Step 6 forced-alignment + corrected re-render: 73 seconds.
+- Clip 01 measured pipeline total: 483 seconds (8.05 minutes).
+- Clip 02 TTS + forced alignment + render + QC: 399 seconds (6.65 minutes).
+- 9-clip episode estimate using Clip 01: 4347 seconds (72.45 minutes).
+- 9-clip episode estimate using Clip 02: 3591 seconds (59.85 minutes).
+- Estimates exclude story writing, human review, and any real AI-motion-video generation.
