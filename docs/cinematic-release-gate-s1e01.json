@@ -1,6 +1,6 @@
 {
   "schema": "VELVET_CINEMATIC_RELEASE_GATE_V1",
-  "checked_at_utc": "2026-12-03T15:37:10.244406+00:00",
+  "checked_at_utc": "2026-12-03T16:27:59.266196+00:00",
   "scope": {
     "seasons": [
       1
@@ -49,50 +49,99 @@
         {
           "clip": 3,
           "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
           "reasons": [
-            "missing readable motion-video receipt"
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
           ]
         },
         {
           "clip": 4,
           "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
           "reasons": [
-            "missing readable motion-video receipt"
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
           ]
         },
         {
           "clip": 5,
           "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
           "reasons": [
-            "missing readable motion-video receipt"
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
           ]
         },
         {
           "clip": 6,
           "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
           "reasons": [
-            "missing readable motion-video receipt"
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
           ]
         },
         {
           "clip": 7,
           "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
           "reasons": [
-            "missing readable motion-video receipt"
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
           ]
         },
         {
           "clip": 8,
           "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
           "reasons": [
-            "missing readable motion-video receipt"
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
           ]
         },
         {
           "clip": 9,
           "status": "HOLD",
+          "video": null,
+          "video_sha256": null,
           "reasons": [
-            "missing readable motion-video receipt"
+            "receipt output MP4 missing",
+            "not verified as genuine AI-generated motion video (stills/Ken Burns rejected)",
+            "motion model ID and immutable revision missing",
+            "video-model license/revision/weight-hash evidence missing",
+            "per-clip third-party asset rights receipt missing or not PASS",
+            "per-clip watermark scan missing or not PASS"
           ]
         }
       ],
@@ -100,7 +149,8 @@
         "9/9 clips failed cinematic evidence gate",
         "YouTube AI-use disclosure evidence missing/not confirmed",
         "episode assembly receipt missing or not PASS",
-        "assembled episode.mp4 missing",
+        "episode master is not 1920x1080",
+        "episode master is not 30 fps",
         "final-qc.json missing or not PASS",
         "series-level video model rights evidence missing"
       ]
