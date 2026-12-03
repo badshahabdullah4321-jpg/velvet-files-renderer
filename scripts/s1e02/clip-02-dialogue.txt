@@ -1,34 +1,21 @@
-# S01E02 — Clip 02: Mara's Duplicate
+Marco Venn: I found a second reference path, but it doesn't lead to a second copy of the record. It leads to a duplicate index entry. The wording is close enough to look routine, yet the reference points back to the same empty position. It is not proof of a second document. It is proof that the archive can display two paths while giving us no underlying record.
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** Isabella contacts Mara Voss, who recognises the pattern but withholds why her earlier partner was discredited.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+Nadia Chen: Let me see the exact string. Don't paraphrase it, and don't correct the punctuation. A single altered character could change the reference.
 
-## Dialogue
+Marco Venn: I kept the original capture untouched. The duplicate carries the same identifier, but its position in the sequence differs. I have not tried to open anything or bypass an access control.
 
-**Nadia Chen:** Isabella contacts Mara Voss, who recognises the pattern but withholds why her earlier partner was discredited.
+Isabella Rourke: Good. A duplicate index is not permission to access a sealed file. It is a lead we can test without crossing that boundary.
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+Adrian Vale: Could the duplicate be a normal mirror?
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+Nadia Chen: It could. We need a comparison against an independently held copy and a documented chain of custody. Until then, we call it an unresolved duplicate, not a recovered record.
 
-**Mara Voss:** The source is incomplete, but it gives us a testable next step.
+Felix Cross: If the public system shows two references and neither reveals the entry, someone may expect a searcher to choose the wrong one.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+Elias Ward: Or the duplication may be a harmless technical residue. We should not decide motive before we know the history.
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+Marco Venn: I can preserve both captures, their retrieval details, and the time I observed them. Nothing leaves the evidence folder without a hash.
 
-**Adrian Vale:** And if the record contradicts us?
+Adrian Vale: Then the duplicate becomes our second question: why does the index point twice to an absence?
 
-**Mara Voss:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
-
-**Isabella Rourke:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+Isabella Rourke: Keep the question open. The record must answer it, not our imagination.

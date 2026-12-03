@@ -1,34 +1,23 @@
-# S01E02 — Clip 07: The Dissent Field
+Felix Cross: The report is ready, but there is a field asking for the reason the index entry is absent. We should leave it unresolved. If we select a cause, the form will turn an assumption into a statement.
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** The six evidence custodians are mapped from cross-references; no single custodian holds the complete archive.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+Isabella Rourke: Leave the cause blank and state why. We observed an empty index position and a duplicate reference. We have not established whether the cause was removal, migration, suppression, or a technical error.
 
-## Dialogue
+Nadia Chen: I have added the comparison method and the limits of the result. The public index and the second capture agree on the location of the gap. They do not agree in how the reference is presented. Neither contains the missing record.
 
-**Nadia Chen:** The six evidence custodians are mapped from cross-references; no single custodian holds the complete archive.
+Marco Venn: I also separated the evidence from our interpretation. The evidence section contains only captured strings, hashes, and retrieval notes. The interpretation section says the duplicate may indicate a deliberate change, but that remains unverified.
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+Adrian Vale: Does that make the report weaker?
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+Elias Ward: It makes it honest. A report that hides uncertainty can be challenged with one unanswered question. A report that records uncertainty gives the next reviewer a task.
 
-**Mara Voss:** The source is incomplete, but it gives us a testable next step.
+Felix Cross: The request also asks who should certify the discrepancy.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+Isabella Rourke: We do not choose a custodian or invent an authority. We ask the records procedure to identify the authorized route. R-7 still requires two authorized signatures for access to X-14.
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+Nadia Chen: The report does not request access. It requests correction or explanation of the index discrepancy through the proper channel.
 
-**Adrian Vale:** And if the record contradicts us?
+Marco Venn: I will lock the evidence bundle read-only and preserve a separate working copy.
 
-**Mara Voss:** Then we correct our account. We do not bend evidence to fit the story.
+Adrian Vale: Submit it.
 
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
-
-**Isabella Rourke:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+Isabella Rourke: Submit the facts, not a verdict. We can be certain about what we saw without pretending to know what we have not seen.

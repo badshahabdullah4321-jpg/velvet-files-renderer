@@ -1,0 +1,27 @@
+{
+  "canon_policy": {
+    "invent": false,
+    "unknown_values": "MISSING",
+    "no_unverified_character_names": true,
+    "no_unapproved_canon_expansion": true
+  },
+  "locked_terms": {
+    "X-14": "central sealed case file, suppressed Velvet Files case",
+    "R-7": "Rule 7 requiring two authorized signatures",
+    "H-06": "Archive Room H-06 physical vault/hall",
+    "Peter Hales": "Senior Archivist/gatekeeper controlling X-14 access and enforcing R-7, not opening files himself"
+  },
+  "allowed_character_names": [
+    "Adrian Vale",
+    "Isabella Rourke",
+    "Marco Venn",
+    "Nadia Chen",
+    "Elias Ward",
+    "Felix Cross",
+    "Victor Sable",
+    "Peter Hales"
+  ],
+  "unverified_elements": {
+    "six_custodians": "MISSING_NAMES_AND_ASSIGNMENTS_NOT_VERIFIED"
+  }
+}

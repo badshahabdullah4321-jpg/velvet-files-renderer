@@ -1,34 +1,21 @@
-# S01E02 — Clip 04: The Clock Dispute
+Elias Ward: The dates around the missing position are consistent in the copy Nadia found, but consistency alone does not establish when the entry disappeared. We need a reliable time source and an independent record of the index before the gap appeared.
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** Felix and Marco retrieve a partial duplicate from a lawful public repository while Elias watches for surveillance.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+Nadia Chen: Agreed. The public archive gives us its current state. It does not provide a complete history. The duplicate path gives us another state to compare, but we still do not know when that version was created.
 
-## Dialogue
+Marco Venn: I can build a timeline from the captures we already possess. I will mark every unknown interval as unknown. No smooth line drawn across a gap just because a report looks better that way.
 
-**Nadia Chen:** Felix and Marco retrieve a partial duplicate from a lawful public repository while Elias watches for surveillance.
+Adrian Vale: What if the removal happened before either copy we have?
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+Isabella Rourke: Then we say exactly that. A timeline can show the earliest verified appearance and the latest verified absence. It cannot manufacture the moment in between.
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+Felix Cross: The difference matters. If we accuse someone based on a guessed date, the accusation could destroy the value of the evidence.
 
-**Mara Voss:** The source is incomplete, but it gives us a testable next step.
+Elias Ward: It could also warn whoever controls the record that we are close. We should keep our inquiry narrow and our copies secure.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+Nadia Chen: There is another boundary. X-14 is the central sealed case file. We know the reference points toward it, but that does not mean we can access it or infer its contents.
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+Adrian Vale: And R-7?
 
-**Adrian Vale:** And if the record contradicts us?
+Isabella Rourke: Rule 7 requires two authorized signatures. We do not have two signatures, so we do not have authority to proceed.
 
-**Mara Voss:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
-
-**Isabella Rourke:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+Marco Venn: Then the clock is not our permission. It is just a question we still need to answer.

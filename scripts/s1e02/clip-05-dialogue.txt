@@ -1,34 +1,21 @@
-# S01E02 — Clip 05: The Redaction Window
+Peter Hales: I received your request. Before you ask anything further, understand the distinction between an index reference and access to a sealed case file. They are not interchangeable. X-14 remains a sealed case file. A reference to it does not grant entry.
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** The former custodian becomes frightened and withdraws; Isabella refuses to pressure the witness.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+Isabella Rourke: We are not asking you to open it. We are asking whether the public index should contain an entry at the position we identified.
 
-## Dialogue
+Peter Hales: I can confirm the access rule. R-7 requires two authorized signatures. I enforce that rule. I do not open X-14 myself, and I will not turn an informal conversation into an access decision.
 
-**Nadia Chen:** The former custodian becomes frightened and withdraws; Isabella refuses to pressure the witness.
+Adrian Vale: Can you confirm whether our request has the required signatures?
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+Peter Hales: Your request, as submitted, does not establish two authorized signatures. I will not interpret a name, a copied mark, or an index reference as authorization.
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+Nadia Chen: We have a duplicate index path that points to the same empty position. We want to know whether there is a formal way to report that discrepancy without accessing the sealed file.
 
-**Mara Voss:** The source is incomplete, but it gives us a testable next step.
+Peter Hales: A discrepancy may be reported through the proper records procedure. That report must preserve the original reference and distinguish observed facts from conclusions. Do not attach speculation as if it were a finding.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+Felix Cross: And the H-06 location?
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+Peter Hales: H-06 is the physical archive room and vault. Its location does not change the access rule. No one should treat the room as an alternative route around R-7.
 
-**Adrian Vale:** And if the record contradicts us?
+Marco Venn: Then we will submit the discrepancy, preserve our copies, and wait for the authorized process.
 
-**Mara Voss:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
-
-**Isabella Rourke:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+Peter Hales: That is the correct course. Do not mistake restraint for confirmation of what the missing entry contains.

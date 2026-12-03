@@ -1,34 +1,19 @@
-# S01E02 — Clip 08: The Publication Queue
+Adrian Vale: The response confirms that the discrepancy has been received, but it does not explain the missing entry. We have not been given access to X-14, and no one has claimed that the underlying record has been recovered.
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** A custodian's record bears Thomas Vale's old technical signature; Adrian wants to treat it as proof of betrayal.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+Nadia Chen: The receipt confirms submission only. It is not confirmation that the index was altered, that the duplicate is authentic, or that the case file contains what we suspect. I have added the receipt to the evidence bundle without changing the earlier captures.
 
-## Dialogue
+Marco Venn: Both versions remain preserved. The first is the public index capture. The second is the duplicate reference capture. Their hashes match the values recorded at the time we stored them. If either file changes, the comparison will show it.
 
-**Nadia Chen:** A custodian's record bears Thomas Vale's old technical signature; Adrian wants to treat it as proof of betrayal.
+Isabella Rourke: We should now ask for an independent record of the index state before the discrepancy was reported. That is a narrower request than asking for X-14, and it does not require us to bypass R-7.
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+Elias Ward: Peter Hales has made the boundary clear. He controls access and enforces the two-signature rule. We should not turn his refusal to open the file into evidence against him.
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+Felix Cross: The six-custodian idea is still only a proposed explanation. We do not have verified names, assignments, or a custody ledger.
 
-**Mara Voss:** The source is incomplete, but it gives us a testable next step.
+Adrian Vale: Then the empty well stays empty until evidence tells us what belongs there.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+Nadia Chen: I can prepare a neutral comparison package for independent review. It will show the discrepancy and the limits of every conclusion.
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+Marco Venn: No reconstructed entry, no invented custodian, no guessed timestamp.
 
-**Adrian Vale:** And if the record contradicts us?
-
-**Mara Voss:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
-
-**Isabella Rourke:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+Isabella Rourke: Good. We have made the absence visible. The next step is to find an independent record that can explain it.

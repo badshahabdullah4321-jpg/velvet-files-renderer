@@ -1,294 +1,104 @@
-name: Season 1 Sequential Draft Factory — isolated production branch
-
+name: Season 1 manifest-driven factory (isolated production branch)
 on:
   push:
     branches:
       - production/s1e01-draft-clips
-  workflow_dispatch:
-
 permissions:
   contents: write
   actions: read
-
 concurrency:
-  group: season1-sequential-factory
+  group: season1-manifest-factory
   cancel-in-progress: false
-
 jobs:
-  factory-line:
+  validate-and-factory:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-    env:
-      MOSS_TTS_VOICE: Junhao
-      TARGET_BRANCH: production/s1e01-draft-clips
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
+    timeout-minutes: 60
     steps:
-      - name: Checkout the approved production branch only
+      - name: Checkout production branch only
         uses: actions/checkout@v4
         with:
           ref: production/s1e01-draft-clips
           fetch-depth: 0
-
-      - name: STEP 0 — Fix 1 regression gate (must pass before any factory setup)
-        id: regression
+      - name: Branch and main safety guard
         shell: bash
-        run: |
-          set -euo pipefail
-          python --version
-          python -m pip install --disable-pip-version-check Pillow
-          python -m py_compile pipeline/preflight_dialogue.py pipeline/factory_line.py tests/test_phase1_fix1.py
-          export PYTHONPATH="${GITHUB_WORKSPACE}${PYTHONPATH:+:$PYTHONPATH}"
-          python -m unittest discover -s tests -p "test_phase1_fix1.py" -v 2>&1 | tee fix1-regression-tests.log
-          python pipeline/preflight_dialogue.py --episode S1E01 --log docs/preflight-dialogue-repair.json
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          expected = [277, 277, 270, 266, 269, 261, 252, 256, 250]
-          report = json.loads(Path("docs/preflight-dialogue-repair.json").read_text(encoding="utf-8"))
-          assert report.get("status") == "PASS", report
-          assert report.get("files_checked") == 9, report
-          assert report.get("dialogue_words_changed") is False, report
-          entries = report.get("entries", [])
-          assert len(entries) == 9, report
-          actual = [entry.get("spoken_words_after") for entry in entries]
-          assert actual == expected, {"expected": expected, "actual": actual}
-          assert all(entry.get("words_unchanged") is True for entry in entries), report
-          print("STEP_0_REGRESSION_PASS")
-          print("EXACT_WORD_COUNTS=" + json.dumps(actual))
-          print("FILES_CHECKED=9; DIALOGUE_WORDS_CHANGED=false")
-          PY
-
-      - name: Install FFmpeg, fonts, and base Python imaging dependency
-        if: steps.regression.outcome == 'success'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-
-      - name: Prepare MOSS-TTS-Nano environment
-        if: steps.regression.outcome == 'success'
-        uses: conda-incubator/setup-miniconda@v3
-        with:
-          python-version: "3.11"
-          auto-activate-base: true
-
-      - name: Install Pillow into Python 3.11 base environment
-        if: steps.regression.outcome == 'success'
-        shell: bash -el {0}
-        run: |
-          set -euo pipefail
-          python --version
-          python -m pip install --no-cache-dir Pillow
-
-      - name: Install MOSS-TTS-Nano and model verification dependencies
-        if: steps.regression.outcome == 'success'
-        shell: bash -el {0}
-        run: |
-          set -euo pipefail
-          conda create -y -n moss python=3.11 -c conda-forge
-          conda install -y -n moss -c conda-forge pynini=2.1.6.post1
-          git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
-          conda run -n moss python -m pip install --no-cache-dir git+https://github.com/WhizZest/WeTextProcessing.git
-          conda run -n moss python -m pip install --no-cache-dir -r /tmp/MOSS-TTS-Nano/requirements.txt
-          conda run -n moss python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
-          conda run -n moss python -m pip install --no-cache-dir huggingface_hub requests soundfile
-
-      - name: Prepare CPU WhisperX forced alignment (Python 3.11)
-        if: steps.regression.outcome == 'success'
-        shell: bash -el {0}
-        run: |
-          set -euo pipefail
-          conda create -y -n align python=3.11 pip -c conda-forge
-          conda run -n align python -m pip install --upgrade pip
-          conda run -n align python -m pip install --no-cache-dir torch==2.9.1+cpu torchaudio==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
-          conda run -n align python -m pip install --no-cache-dir whisperx==3.3.4
-
-      - name: Verify Apache-2.0 evidence and pin/hash official MOSS model weights
-        if: steps.regression.outcome == 'success'
-        shell: bash -el {0}
-        run: |
-          set -euo pipefail
-          conda run -n moss python pipeline/verify_moss_rights.py
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          r=json.loads(Path("docs/rights-evidence.json").read_text())
-          assert r.get("status") == "APACHE_2_LICENSE_AND_WEIGHTS_HASHED"
-          assert len(r.get("models", [])) == 2
-          assert all(m.get("license") == "apache-2.0" and m.get("weight_files") for m in r["models"])
-          print("MOSS rights evidence: VERIFIED")
-          PY
-
-      - name: Verify exact S1E01 dialogue and regenerate Batch 1 word-count report
-        if: steps.regression.outcome == 'success'
-        shell: bash -el {0}
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import re
-          from pathlib import Path
-          expected = {1:277, 2:277, 3:270, 4:266, 5:269, 6:261, 7:252, 8:256, 9:250}
-          counts = {}
-          for number in range(1, 10):
-              path = Path(f"scripts/s1e01/clip-{number:02d}-dialogue.txt")
-              raw = path.read_text(encoding="utf-8")
-              if "## Dialogue" not in raw:
-                  raise SystemExit(f"DIALOGUE_SECTION_MISSING:{path}")
-              section = raw.split("## Dialogue", 1)[1]
-              turns = [line.split(":**", 1)[1].strip() for line in section.splitlines() if line.startswith("**") and ":**" in line]
-              count = sum(len(re.findall(r"[\w’'-]+", turn)) for turn in turns)
-              if count != expected[number]:
-                  raise SystemExit(f"LOCKED_CLIP_COUNT_CHANGED:{path}:{count}:expected_{expected[number]}")
-              if not 250 <= count <= 300:
-                  raise SystemExit(f"DIALOGUE_WORD_GATE_FAIL:{path}:{count}:required_250_300")
-              counts[number] = count
-          lines = ["# Batch 1 — S1E01 dialogue word-count verification", "", "- Repository: badshahabdullah4321-jpg/velvet-files-renderer", "- Branch: production/s1e01-draft-clips", "- Counting rule: spoken text in bold speaker turns; speaker labels excluded.", "", "| Clip | Spoken words | Result |", "|---:|---:|---|"]
-          lines += [f"| {n:02d} | {counts[n]} | PASS |" for n in range(1, 10)]
-          lines += ["", "All nine clips match the locked word counts and are within the required 250–300 spoken-word range.", "", "The six Clips 4–9 texts are the exact user-supplied dialogue. No merge or publishing approval is implied.", ""]
-          Path("docs/batch1-wordcount.md").write_text(chr(10).join(lines), encoding="utf-8")
-          print("S1E01_WORD_COUNTS=" + str(counts))
-          PY
-
-      - name: Run reusable sequential Season 1 factory (S1E01 through S1E08)
-        id: production
-        if: steps.regression.outcome == 'success'
-        shell: bash -el {0}
-        run: |
-          set -euo pipefail
-          export PYTHONPATH="${GITHUB_WORKSPACE}${PYTHONPATH:+:$PYTHONPATH}"
-          python -m py_compile pipeline/factory_line.py
-          python -c "import pipeline.factory_line; print('PIPELINE_IMPORT_PASS')"
-          python -m py_compile pipeline/season1_factory.py pipeline/factory_line.py
-          python -m pipeline.season1_factory --start-episode 1 --end-episode 8 --align-python "conda run -n align python" --moss-python "conda run -n moss python"
-
-      - name: Enforce genuine-motion and release-evidence gate (stills cannot pass)
-        if: always() && steps.regression.outcome == 'success'
-        shell: bash -el {0}
-        run: |
-          set -euo pipefail
-          python -m py_compile pipeline/cinematic_release_gate.py
-          python pipeline/cinematic_release_gate.py --seasons 1 --start-episode 1 --end-episode 8 --report docs/cinematic-release-gate-s1.json
-
-      - name: Build explicitly labelled 1080p interim slideshow drafts for available episodes (never final)
-        if: always() && steps.regression.outcome == 'success'
-        shell: bash -el {0}
-        run: |
-          set -euo pipefail
-          python -m py_compile pipeline/build_interim_draft.py
-          for n in $(seq 1 8); do
-            episode=$(printf "S1E%02d" "$n")
-            source="output/${episode,,}/episode.mp4"
-            target="draft-delivery/$episode/INTERIM-DRAFT-$episode-1080p.mp4"
-            if [ -s "$source" ]; then
-              python pipeline/build_interim_draft.py --episode "$episode" --input "$source" --output "$target"
-            else
-              echo "DRAFT_BLOCKED: $episode assembled source MP4 missing; no slideshow fabricated."
-              mkdir -p "draft-delivery/$episode"
-              printf '%s\n' "$episode interim draft not produced: source episode.mp4 missing." > "draft-delivery/$episode/DRAFT-BLOCKED.txt"
-            fi
-          done
-
-      - name: Upload all available interim drafts as a workflow artifact (independent of Final gate)
-        if: always() && steps.regression.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: season1-interim-drafts-stills-voice-${{ github.run_number }}
-          path: draft-delivery/
-          if-no-files-found: warn
-          retention-days: 30
-
-      - name: Prepare approved episodes for Dropbox delivery
-        if: success() && steps.regression.outcome == 'success'
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p delivery
-          python - <<'PY'
-          import json, shutil
-          from pathlib import Path
-          for n in range(1, 9):
-              d=Path(f"output/s1e{n:02d}")
-              q=d/"final-qc.json"
-              if not q.exists(): continue
-              r=json.loads(q.read_text())
-              if r.get("final_qc") != "PASS": continue
-              dest=Path("delivery")/f"S1E{n:02d}"
-              dest.mkdir(parents=True,exist_ok=True)
-              shutil.copy2(d/"episode.mp4",dest/"episode.mp4")
-          PY
-
-      - name: Upload final-QC-PASS episodes to Dropbox, if token is configured
-        if: success() && steps.regression.outcome == 'success'
         env:
-          DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
+          EXPECTED_MAIN_SHA: 0b9e0f72a311804cd6d6a41a018a73f24328ceb9
         run: |
           set -euo pipefail
-          if [ -z "$DROPBOX_ACCESS_TOKEN" ]; then
-            echo "DROPBOX_ACCESS_TOKEN is empty; Dropbox upload skipped."
-          elif find delivery -type f -name episode.mp4 -size +10k | grep -q .; then
-            python pipeline/dropbox_upload.py --source delivery --remote-root "/AI Series Studio/04_Episodes/Season 1"
-          else
-            echo "No episode passed Final QC; Dropbox upload correctly skipped."
+          test "$GITHUB_REF_NAME" = "production/s1e01-draft-clips"
+          test "$(git branch --show-current)" = "production/s1e01-draft-clips"
+          actual_main="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          test "$actual_main" = "$EXPECTED_MAIN_SHA"
+          echo "MAIN_UNTOUCHED=$actual_main"
+      - name: STEP 4 — Validate configuration and canon before TTS
+        id: step4
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile pipeline/retry_policy.py pipeline/episode_config.py pipeline/factory_line.py pipeline/season1_factory.py
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          from pipeline.episode_config import load_master_register, load_episode, ConfigurationError
+          reg=load_master_register()
+          assert reg["canon_policy"]["invent"] is False
+          e1=load_episode("S1E01")
+          e2=load_episode("S1E02")
+          assert e1["status"] == "USER_APPROVED"
+          assert e2["status"] == "PROVISIONAL_NOT_CANON_LOCKED"
+          assert e2["title"] == "The Empty Well"
+          assert e2["source_title"] == "The Missing Index"
+          assert e2["title_status"] == "PROVISIONAL_TITLE_CONFLICT"
+          expected=[270,269,258,258,262,261,273,265,259]
+          actual=[]
+          allowed=set(reg["allowed_character_names"])
+          for i,want in enumerate(expected,1):
+              p=Path(f"scripts/s1e02/clip-{i:02d}-dialogue.txt")
+              lines=p.read_text(encoding="utf-8").splitlines()
+              words=0
+              for line in lines:
+                  if not line.strip(): continue
+                  speaker, text=line.split(": ",1)
+                  assert speaker in allowed, f"UNAPPROVED_CHARACTER:{speaker}"
+                  words += len(re.findall(r"\b[\w’'-]+\b",text))
+              actual.append(words)
+              assert words == want, (p,words,want)
+          assert actual == expected
+          for i in range(3,9):
+              try: load_episode(f"S1E{i:02d}")
+              except ConfigurationError as exc:
+                  assert str(exc).startswith("EPISODE_NOT_FOUND:")
+              else: raise AssertionError(f"S1E{i:02d} must HOLD as MISSING")
+          print("STEP_4_PASS")
+          print("S1E02_WORD_COUNTS_PASS="+json.dumps(actual))
+          print("S1E03-S1E08=HOLD_MISSING")
+          PY
+      - name: Run manifest-driven S1E02 preflight (no TTS for provisional canon)
+        id: preflight
+        if: steps.step4.outcome == 'success'
+        run: |
+          set +e
+          python -m pipeline.factory_line --episode S1E02
+          status=$?
+          set -e
+          if [ "$status" -ne 2 ]; then
+            echo "Expected fail-closed HOLD for provisional S1E02; got exit=$status"
+            exit 1
           fi
-
-      - name: Create GitHub Release fallback when Dropbox token is empty
-        if: success() && steps.regression.outcome == 'success'
+          echo "S1E02_PREFLIGHT_HOLD_CANON_NOT_LOCKED"
+      - name: Commit report only when explicitly enabled
+        if: always() && vars.ALLOW_PRODUCTION_REPORT_COMMIT == 'true'
         env:
-          DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ -n "$DROPBOX_ACCESS_TOKEN" ]; then
-            echo "Dropbox token configured; Release fallback not needed."
-            exit 0
-          fi
-          shopt -s nullglob
-          files=(delivery/S1E*/episode.mp4)
-          if [ ${#files[@]} -gt 0 ]; then
-            gh release create "season1-final-qc-${GITHUB_RUN_NUMBER}" "${files[@]}" \
-              --title "Season 1 — Final QC approved episodes" \
-              --notes "Only Final-QC-PASS episodes. Branch: production/s1e01-draft-clips."
-          else
-            echo "No episode passed Final QC; no release created."
-          fi
-
-      - name: Commit production report to the production branch only
-        if: always()
-        shell: bash
-        run: |
-          set +e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout "$TARGET_BRANCH"
-          for f in docs/preflight-dialogue-repair.json docs/batch1-wordcount.md docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt docs/cinematic-release-gate-s1.json docs/three-season-cinematic-readiness.md; do
-            if [ -f "$f" ]; then git add "$f"; fi
-          done
+          git add output/ docs/ 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "production: record Season 1 factory line evidence [skip ci]"
-            git push origin HEAD:"$TARGET_BRANCH"
+            git commit -m "production: record factory validation report [skip ci]"
+            git push origin HEAD:production/s1e01-draft-clips
           fi
-
-      - name: Upload full factory evidence and media artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: season1-factory-line-run-${{ github.run_number }}
-          path: |
-            output/
-            docs/season1-factory-line-report.md
-            docs/rights-evidence.json
-            docs/rights-evidence.md
-            docs/licenses/MOSS-TTS-Nano-LICENSE.txt
-            docs/cinematic-release-gate-s1.json
-            docs/three-season-cinematic-readiness.md
-            docs/preflight-dialogue-repair.json
-            docs/batch1-wordcount.md
-            docs/batch-1-report.md
-            scripts/s1e01/clip-04-dialogue.txt
-            scripts/s1e01/clip-05-dialogue.txt
-            scripts/s1e01/clip-06-dialogue.txt
-            scripts/s1e01/clip-07-dialogue.txt
-            scripts/s1e01/clip-08-dialogue.txt
-            scripts/s1e01/clip-09-dialogue.txt
-          if-no-files-found: warn
-          retention-days: 90
+      - name: Report-only default
+        if: always() && vars.ALLOW_PRODUCTION_REPORT_COMMIT != 'true'
+        run: echo "REPORT_ONLY=true; no workflow commit or push."

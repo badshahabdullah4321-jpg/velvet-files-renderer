@@ -1,34 +1,21 @@
-# S01E02 — Clip 09: A Public Correction
+Isabella Rourke: We have reached the end of what these captures can establish. The index has an empty position. A duplicate path points toward the same absence. The discrepancy has been reported, but the underlying record has not been recovered.
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** Isabella establishes the signature is authentic but not proof of authorship; the team verifies timestamp and custody.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+Adrian Vale: It feels incomplete.
 
-## Dialogue
+Nadia Chen: It is incomplete. That is not a reason to fill the gap with a theory. We have preserved the original card reference, both index captures, the hashes, the retrieval notes, and the submission receipt. Every conclusion is traceable to something we actually observed.
 
-**Nadia Chen:** Isabella establishes the signature is authentic but not proof of authorship; the team verifies timestamp and custody.
+Marco Venn: The six-custodian structure remains unverified. We have not identified six people, assigned them roles, or linked any one of them to a well in the box. The parallel is worth testing, but it is not a finding.
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+Felix Cross: And the duplicate is not the case file.
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+Elias Ward: Nor is a sealed file proof of wrongdoing by the person who protects it. The process may be frustrating, but we cannot claim it has been broken just because it has not given us the answer we want.
 
-**Mara Voss:** The source is incomplete, but it gives us a testable next step.
+Isabella Rourke: X-14 remains sealed. R-7 still requires two authorized signatures. H-06 remains the physical archive room and vault. Peter Hales controls access and enforces the rule; he does not open the file himself.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+Adrian Vale: Then what is the next question?
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+Nadia Chen: Who can provide an independent, authorized record of the index before the gap appeared? We need the source, its date, and its custody history.
 
-**Adrian Vale:** And if the record contradicts us?
+Marco Venn: I'll keep the evidence bundle unchanged until that answer arrives.
 
-**Mara Voss:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
-
-**Isabella Rourke:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+Isabella Rourke: The empty well is not proof of what was taken. It is proof that we still have work to do.

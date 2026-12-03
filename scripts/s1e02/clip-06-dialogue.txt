@@ -1,34 +1,23 @@
-# S01E02 — Clip 06: A Copy With Two Edges
+Nadia Chen: I have compared the two index captures again. The empty position remains the same, and the duplicate path still points toward it. The comparison supports a discrepancy. It does not reveal the missing entry or prove who changed the archive.
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** Nadia compares the duplicate against the independent checksum and establishes that one section was deliberately removed.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+Marco Venn: I have stored the original captures separately. Each file has a hash, retrieval note, and timestamp from the device that recorded it. The hashes prove these copies have not changed since capture. They do not prove the archive itself was accurate.
 
-## Dialogue
+Isabella Rourke: Put that limitation in the report. A hash protects our copy; it does not authenticate the source. We need independent corroboration before anyone treats the duplicate as an original record.
 
-**Nadia Chen:** Nadia compares the duplicate against the independent checksum and establishes that one section was deliberately removed.
+Adrian Vale: Could the duplicate be a partial copy?
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+Nadia Chen: It could be a partial index representation. We have no basis to call it a duplicate of the underlying case file. That distinction must remain visible in every handover.
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+Elias Ward: We should also record what we did not do. No one entered H-06, no one opened X-14, and no one bypassed R-7. The integrity of the inquiry matters as much as the clue.
 
-**Mara Voss:** The source is incomplete, but it gives us a testable next step.
+Felix Cross: If a later reviewer sees only the duplicate, they may assume we recovered the record.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+Isabella Rourke: Then the label must be impossible to misunderstand: duplicate index reference, underlying record not recovered.
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+Marco Venn: I'll attach a comparison table with the exact strings, not a rewritten summary. Any uncertain field will remain blank.
 
-**Adrian Vale:** And if the record contradicts us?
+Adrian Vale: And the next decision?
 
-**Mara Voss:** Then we correct our account. We do not bend evidence to fit the story.
+Nadia Chen: Submit the discrepancy through the authorized route and seek an independent record of the index's earlier state.
 
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
-
-**Isabella Rourke:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+Elias Ward: We have a lead. We do not yet have the file.
