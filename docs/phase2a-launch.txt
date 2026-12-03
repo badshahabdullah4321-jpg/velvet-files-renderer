@@ -1,0 +1,10 @@
+# Phase 2A verification and sequential draft run trigger
+
+- Phase 2A implementation commit: `f8ebe8d66f5efd6bdbe75bcc087a2465492f9306`
+- Target branch: `production/s1e01-draft-clips`
+- Main branch: unchanged
+- Run #14 is permitted only after the Phase 2A commit is verified.
+- Run #14 scope: sequential S1E01 through S1E08 draft factory.
+- Draft visual source: illustrative stills + Ken Burns + narration + subtitles; not genuine AI motion.
+- Final cinematic QC remains fail-closed; YouTube publishing remains blocked.
+- No merge is authorized.
