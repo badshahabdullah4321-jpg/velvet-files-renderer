@@ -20,6 +20,11 @@ def check_clip(name,mp4,wav,srt,align_json,expected_wav_hash=None,rights_ok=Fals
     duration=float(details.get("format",{}).get("duration",0) or 0)
     wav_hash=sha(wav) if wav.is_file() else ""
     align=json.loads(align_json.read_text()) if align_json.is_file() else {}
+    wav_duration=0.0
+    if wav.is_file():
+        wav_probe=probe(wav)
+        wav_duration=float(wav_probe.get("format",{}).get("duration",0) or 0)
+    audio_stream_duration=float(a.get("duration",duration) or duration)
     checks={
       "mp4_exists":"YES" if exists else "NO",
       "real_wav_present":"YES" if wav.is_file() else "NO",
@@ -28,7 +33,8 @@ def check_clip(name,mp4,wav,srt,align_json,expected_wav_hash=None,rights_ok=Fals
       "1080p":"YES" if v.get("width")==1920 and v.get("height")==1080 else "NO",
       "30fps":"YES" if v.get("avg_frame_rate")=="30/1" else "NO",
       "48khz_stereo_audio":"YES" if a.get("sample_rate")=="48000" and a.get("channels")==2 else "NO",
-      "duration_matches_wav":"YES" if exists and wav.is_file() and abs(duration-float(align.get("audio_duration_seconds",0)))<=0.04 else "NO",
+      "audio_stream_matches_wav":"YES" if wav.is_file() and abs(audio_stream_duration-wav_duration)<=0.04 else "NO",
+      "duration_matches_wav":"YES" if exists and wav.is_file() and abs(duration-wav_duration)<=0.04 and abs(duration-float(align.get("audio_duration_seconds",0)))<=0.04 else "NO",
       "licensed_assets":"YES" if rights_ok else "NO"
     }
     status="PASS" if all(v=="YES" for k,v in checks.items() if k!="real_step4_wav_sha256" or expected_wav_hash) else "NEEDS FIX"
