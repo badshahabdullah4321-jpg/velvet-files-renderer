@@ -2,6 +2,7 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
+import pipeline.factory_line as factory_line
 from pipeline.factory_line import assembly_is_valid
 from pipeline.preflight_dialogue import dialogue_bodies, repair_text, step9_word_count
 
@@ -29,6 +30,17 @@ class PreflightRepairTests(unittest.TestCase):
     def test_no_turn_fails_closed(self):
         with self.assertRaises(ValueError):
             repair_text("# Clip\n\nNo speaker turns here.\n")
+
+class ReusableEpisodeRoutingTests(unittest.TestCase):
+    def test_episode_argument_routes_inputs_and_outputs_by_episode(self):
+        original = factory_line.EPISODE_ID
+        try:
+            factory_line.EPISODE_ID = "S1E06"
+            paths = factory_line.clip_paths(4)
+            self.assertEqual(paths["source"], Path("scripts/s1e06/clip-04-dialogue.txt"))
+            self.assertEqual(paths["root"], Path("output/s1e06/clip-04"))
+        finally:
+            factory_line.EPISODE_ID = original
 
 class AssemblySchemaTests(unittest.TestCase):
     def test_real_matching_episode_output_passes(self):

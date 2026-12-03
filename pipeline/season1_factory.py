@@ -237,57 +237,90 @@ def assemble_episode(ep, clip_receipts, rights_ok):
     return result
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--start-episode",type=int,default=1)
-    parser.add_argument("--end-episode",type=int,default=8)
-    parser.add_argument("--moss-python",default="conda")
-    parser.add_argument("--align-python",default="/tmp/align-env/bin/python")
+    parser=argparse.ArgumentParser(description="Run Season 1 draft factories sequentially; final cinematic QC remains fail-closed.")
+    parser.add_argument("--start-episode",type=int,default=1,choices=range(1,9))
+    parser.add_argument("--end-episode",type=int,default=8,choices=range(1,9))
+    parser.add_argument("--moss-python",default="conda run -n moss python")
+    parser.add_argument("--align-python",default="conda run -n align python")
     args=parser.parse_args()
-    moss_cmd=["conda","run","-n","moss","python","pipeline/tts_moss.py"]
+    if args.start_episode > args.end_episode:
+        parser.error("--start-episode must be <= --end-episode")
+    moss_ok=check_rights()
     started=datetime.now(timezone.utc).isoformat()
-    REPORT.parent.mkdir(parents=True,exist_ok=True)
-    rows=[ "# Season 1 Factory Line Report","",f"- Started UTC: {started}",
-           "- Order: episodes 01→08; clips 01→09; sequential, fail-closed.",
-           "- Quality rule: no stage advances after a failed gate.",
-           "- Visual disclosure: current generator is illustrative stills, not AI motion video.",""]
-    all_episodes=[]; total_clip_pass=0; failure=None
-    rights_ok=check_rights()
-    rows.append(f"- MOSS Apache-2.0 evidence: {'VERIFIED' if rights_ok else 'NOT VERIFIED'}")
-    try:
+    rows=[
+      "# Season 1 Sequential Draft Factory Report","",
+      f"- Started UTC: {started}",
+      f"- Requested range: S1E{args.start_episode:02d} through S1E{args.end_episode:02d}",
+      "- Order: one episode at a time; the next episode starts only after the prior episode MP4 and SHA validate.",
+      "- Visual type: illustrative stills + Ken Burns + narration + subtitles; NOT genuine AI motion.",
+      "- Release rule: every episode remains HOLD until genuine motion, rights, watermark, disclosure, duration, and final human QC evidence pass.",
+      f"- MOSS Apache-2.0 evidence: {'VERIFIED' if moss_ok else 'NOT VERIFIED'}",""
+    ]
+    results=[]
+    failure=None
+    if not moss_ok:
+        failure="MOSS_APACHE2_RIGHTS_EVIDENCE_MISSING_OR_INVALID"
+    else:
         for ep in range(args.start_episode,args.end_episode+1):
-            rows += [f"## S1E{ep:02d}",""]
-            clips=[]
-            for clip in CLIPS:
-                t0=time.time()
-                try:
-                    r=process_clip(ep,clip,rights_ok,moss_cmd,args.align_python)
-                    clips.append(r); total_clip_pass+=1
-                    rows.append(f"- Clip {clip:02d}: TECHNICAL QC PASS (TEMP_STILLS; {r['spoken_word_count']} spoken words; {time.time()-t0:.1f}s)")
-                except Exception as exc:
-                    failure=f"S1E{ep:02d} Clip {clip:02d}: {type(exc).__name__}: {exc}"
-                    rows.append(f"- Clip {clip:02d}: **NEEDS FIX / HOLD** — {failure}")
-                    raise
-            ep_result=assemble_episode(ep,clips,rights_ok)
-            all_episodes.append(ep_result)
-            rows += [f"- Episode MP4: {'YES' if ep_result['exists'] else 'NO'}",
-                     f"- Episode SHA-256: {ep_result['sha256']}",
-                     f"- Episode duration: {ep_result['duration_seconds']:.3f}s",
-                     f"- Final QC: **{ep_result['final_qc']}**",
-                     "- Episode visual classification: TEMP_STILLS, not AI motion video",""]
-            if ep_result["final_qc"]!="PASS":
-                failure=f"S1E{ep:02d} Final QC HOLD; next episode stopped."
-                raise RuntimeError(failure)
-    except Exception as exc:
-        failure=failure or f"{type(exc).__name__}: {exc}"
-        rows += ["",f"## STOPPED — {failure}","- Later clips/episodes were not started."]
-    rows += ["","## Summary",f"- Clip technical QC PASS count: {total_clip_pass}",
-             f"- Episodes assembled: {len(all_episodes)}",
-             f"- Failure / HOLD: {failure or 'None'}",
-             "- Dropbox: permitted only after Final QC PASS; no upload on HOLD.",
-             "- GitHub Release fallback: permitted only after Final QC PASS and empty Dropbox token.",
-             "- No YouTube publishing approval is implied.",""]
+            episode=f"S1E{ep:02d}"
+            source_dir=Path("scripts")/episode.lower()
+            missing=[str(source_dir/f"clip-{clip:02d}-dialogue.txt") for clip in CLIPS
+                     if not (source_dir/f"clip-{clip:02d}-dialogue.txt").is_file()]
+            if missing:
+                failure=f"{episode} missing {len(missing)} dialogue source file(s): {', '.join(missing)}"
+                rows += [f"## {episode}","",f"- STATUS: BLOCKED — {failure}",""]
+                break
+            command=[
+              sys.executable,"-m","pipeline.factory_line","--episode",episode,
+              "--align-python",args.align_python,"--moss-python",args.moss_python,
+              "--resolution","720p"
+            ]
+            print(f"\n=== STARTING {episode} (sequential draft only) ===",flush=True)
+            completed=subprocess.run(command,check=False)
+            report_path=Path("output")/episode.lower()/"factory-line-run.json"
+            final_qc_path=Path("output")/episode.lower()/"final-qc.json"
+            if completed.returncode != 0 or not report_path.is_file():
+                failure=f"{episode} factory process failed (exit={completed.returncode}) or run report missing"
+                rows += [f"## {episode}","",f"- STATUS: HOLD — {failure}",""]
+                break
+            run_report=json.loads(report_path.read_text(encoding="utf-8"))
+            if run_report.get("assembled") is not True:
+                failure=f"{episode} assembled MP4/SHA verification did not PASS"
+                rows += [f"## {episode}","",f"- STATUS: HOLD — {failure}",""]
+                break
+            final_qc=json.loads(final_qc_path.read_text(encoding="utf-8")) if final_qc_path.is_file() else {}
+            duration=float(final_qc.get("duration_seconds",0) or 0)
+            duration_ok=900 <= duration <= 1200
+            result={
+              "episode":episode,"draft_assembly":"PASS_HASH_VERIFIED",
+              "final_qc":final_qc.get("final_qc","MISSING"),
+              "duration_seconds":duration,
+              "duration_15_to_20_minutes":"PASS" if duration_ok else "HOLD",
+              "video_type":"TEMP_ILLUSTRATIVE_STILLS_NOT_AI_MOTION",
+              "publish_approved":False
+            }
+            results.append(result)
+            rows += [
+              f"## {episode}","",
+              "- Draft assembly: **PASS — MP4 and SHA-256 verified**",
+              f"- Duration: {duration:.2f}s ({'15–20 minute window PASS' if duration_ok else '15–20 minute window HOLD'})",
+              f"- Final QC: **{result['final_qc']}**",
+              "- Visual classification: TEMP_STILLS; not genuine AI motion",
+              "- Publishing: BLOCKED",""
+            ]
+    rows += [
+      "## Summary","",
+      f"- Draft assembly candidates verified: {len(results)}",
+      f"- Requested episodes: {args.end_episode-args.start_episode+1}",
+      f"- Factory result: {'PASS' if len(results)==args.end_episode-args.start_episode+1 and not failure else 'HOLD'}",
+      f"- Failure: {failure or 'None'}",
+      "- Season completion: NOT CLAIMED",
+      "- Final QC: NOT CLAIMED PASS",
+      "- YouTube publishing: BLOCKED",""
+    ]
+    REPORT.parent.mkdir(parents=True,exist_ok=True)
     REPORT.write_text("\n".join(rows),encoding="utf-8")
-    print("\n".join(rows))
+    print("\n".join(rows),flush=True)
     return 1 if failure else 0
 
 if __name__=="__main__":

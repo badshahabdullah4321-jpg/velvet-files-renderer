@@ -1,4 +1,4 @@
-name: S1E01 Factory Line — isolated episode run
+name: Season 1 Sequential Draft Factory — isolated production branch
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: s1e01-factory-line
+  group: season1-sequential-factory
   cancel-in-progress: false
 
 jobs:
@@ -149,7 +149,7 @@ jobs:
           print("S1E01_WORD_COUNTS=" + str(counts))
           PY
 
-      - name: Run real threaded S1E01 queue factory only — no later episode may start
+      - name: Run reusable sequential Season 1 factory (S1E01 through S1E08)
         id: production
         if: steps.regression.outcome == 'success'
         shell: bash -el {0}
@@ -158,7 +158,8 @@ jobs:
           export PYTHONPATH="${GITHUB_WORKSPACE}${PYTHONPATH:+:$PYTHONPATH}"
           python -m py_compile pipeline/factory_line.py
           python -c "import pipeline.factory_line; print('PIPELINE_IMPORT_PASS')"
-          python -m pipeline.factory_line --episode S1E01 --align-python "conda run -n align python" --moss-python "conda run -n moss python" --resolution 720p
+          python -m py_compile pipeline/season1_factory.py pipeline/factory_line.py
+          python -m pipeline.season1_factory --start-episode 1 --end-episode 8 --align-python "conda run -n align python" --moss-python "conda run -n moss python"
 
       - name: Enforce genuine-motion and release-evidence gate (stills cannot pass)
         if: always() && steps.regression.outcome == 'success'
@@ -166,28 +167,33 @@ jobs:
         run: |
           set -euo pipefail
           python -m py_compile pipeline/cinematic_release_gate.py
-          python pipeline/cinematic_release_gate.py --seasons 1 --start-episode 1 --end-episode 1 --report docs/cinematic-release-gate-s1e01.json
+          python pipeline/cinematic_release_gate.py --seasons 1 --start-episode 1 --end-episode 8 --report docs/cinematic-release-gate-s1.json
 
-      - name: Build explicitly labelled 1080p interim slideshow draft (never final)
+      - name: Build explicitly labelled 1080p interim slideshow drafts for available episodes (never final)
         if: always() && steps.regression.outcome == 'success'
         shell: bash -el {0}
         run: |
           set -euo pipefail
           python -m py_compile pipeline/build_interim_draft.py
-          if [ -s output/s1e01/episode.mp4 ]; then
-            python pipeline/build_interim_draft.py --input output/s1e01/episode.mp4
-          else
-            echo "DRAFT_BLOCKED: no assembled S1E01 source MP4 exists; no slideshow fabricated."
-            mkdir -p draft-delivery/S1E01
-            printf '%s\\n' "S1E01 interim draft not produced: source episode.mp4 missing." > draft-delivery/S1E01/DRAFT-BLOCKED.txt
-          fi
+          for n in $(seq 1 8); do
+            episode=$(printf "S1E%02d" "$n")
+            source="output/${episode,,}/episode.mp4"
+            target="draft-delivery/$episode/INTERIM-DRAFT-$episode-1080p.mp4"
+            if [ -s "$source" ]; then
+              python pipeline/build_interim_draft.py --episode "$episode" --input "$source" --output "$target"
+            else
+              echo "DRAFT_BLOCKED: $episode assembled source MP4 missing; no slideshow fabricated."
+              mkdir -p "draft-delivery/$episode"
+              printf '%s\n' "$episode interim draft not produced: source episode.mp4 missing." > "draft-delivery/$episode/DRAFT-BLOCKED.txt"
+            fi
+          done
 
-      - name: Upload interim draft as a workflow artifact (independent of Final gate)
+      - name: Upload all available interim drafts as a workflow artifact (independent of Final gate)
         if: always() && steps.regression.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: S1E01-interim-draft-stills-voice-${{ github.run_number }}
-          path: draft-delivery/S1E01/
+          name: season1-interim-drafts-stills-voice-${{ github.run_number }}
+          path: draft-delivery/
           if-no-files-found: warn
           retention-days: 30
 
@@ -200,7 +206,7 @@ jobs:
           python - <<'PY'
           import json, shutil
           from pathlib import Path
-          for n in (1,):
+          for n in range(1, 9):
               d=Path(f"output/s1e{n:02d}")
               q=d/"final-qc.json"
               if not q.exists(): continue
@@ -240,8 +246,8 @@ jobs:
           files=(delivery/S1E*/episode.mp4)
           if [ ${#files[@]} -gt 0 ]; then
             gh release create "season1-final-qc-${GITHUB_RUN_NUMBER}" "${files[@]}" \
-              --title "S1E01 — Final QC approved episode" \
-              --notes "Only S1E01 Final-QC-PASS episode. Branch: production/s1e01-draft-clips."
+              --title "Season 1 — Final QC approved episodes" \
+              --notes "Only Final-QC-PASS episodes. Branch: production/s1e01-draft-clips."
           else
             echo "No episode passed Final QC; no release created."
           fi
@@ -254,7 +260,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout "$TARGET_BRANCH"
-          for f in docs/preflight-dialogue-repair.json docs/batch1-wordcount.md docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt docs/cinematic-release-gate-s1e01.json docs/three-season-cinematic-readiness.md; do
+          for f in docs/preflight-dialogue-repair.json docs/batch1-wordcount.md docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt docs/cinematic-release-gate-s1.json docs/three-season-cinematic-readiness.md; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -273,7 +279,7 @@ jobs:
             docs/rights-evidence.json
             docs/rights-evidence.md
             docs/licenses/MOSS-TTS-Nano-LICENSE.txt
-            docs/cinematic-release-gate-s1e01.json
+            docs/cinematic-release-gate-s1.json
             docs/three-season-cinematic-readiness.md
             docs/preflight-dialogue-repair.json
             docs/batch1-wordcount.md

@@ -74,10 +74,11 @@ def assembly_is_valid(assembly_records: list[dict[str, Any]]) -> bool:
 
 
 def clip_paths(number: int) -> dict[str, Path]:
-    root = Path(f"output/s1e01/clip-{number:02d}")
+    episode_slug = EPISODE_ID.lower()
+    root = Path("output") / episode_slug / f"clip-{number:02d}"
     return {
         "root": root,
-        "source": Path(f"scripts/s1e01/clip-{number:02d}-dialogue.txt"),
+        "source": Path("scripts") / episode_slug / f"clip-{number:02d}-dialogue.txt",
         "metadata": root / "metadata.json",
         "dialogue": root / "dialogue.txt",
         "alignment_source": root / "alignment-source.md",
@@ -89,6 +90,16 @@ def clip_paths(number: int) -> dict[str, Path]:
         "mp4": root / f"clip-{number:02d}-720p-enhanced.mp4",
         "clip_receipt": root / "clip-qc-receipt.json",
     }
+
+
+def episode_title() -> str:
+    if EPISODE_ID == "S1E01":
+        return EPISODE_TITLE
+    return f"The Velvet Files — Season 1 Episode {int(EPISODE_ID[-2:]):02d}"
+
+
+def clip_title(number: int) -> str:
+    return CLIPS[number] if EPISODE_ID == "S1E01" else f"Clip {number:02d}"
 
 
 def cast_from_source(source: Path) -> list[str]:
@@ -114,8 +125,8 @@ def write_metadata(number: int, *, qc_status: str = "NEEDS_FIX",
         "episode_id": EPISODE_ID,
         "clip_id": f"{EPISODE_ID}-Clip-{number:02d}",
         "clip_order": number,
-        "episode_title": EPISODE_TITLE,
-        "clip_title": CLIPS[number],
+        "episode_title": episode_title(),
+        "clip_title": clip_title(number),
         "story_arc": STORY_ARC,
         "characters_in_clip": cast_from_source(p["source"]),
         "continuity_keys": list(LOCKED),
@@ -349,9 +360,10 @@ class FactoryLine:
                         log["checks"].append("episode_id/story_arc/continuity/order/qc_status/SHA/duration: PASS")
                         log["order_corrections"] = getattr(self, "order_corrections", [])
                         files = [str(clip_paths(int(m["clip_order"]))["mp4"].resolve()) for m in records]
-                        episode = Path("output/s1e01/episode.mp4")
-                        episode.parent.mkdir(parents=True, exist_ok=True)
-                        listing = Path("output/s1e01/assembly-concat.txt")
+                        episode_root = Path("output") / EPISODE_ID.lower()
+                        episode_root.mkdir(parents=True, exist_ok=True)
+                        episode = episode_root / "episode.mp4"
+                        listing = episode_root / "assembly-concat.txt"
                         listing.write_text("".join(f"file '{f}'\n" for f in files), encoding="utf-8")
                         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                              "-f", "concat", "-safe", "0", "-i", listing,
@@ -372,7 +384,7 @@ class FactoryLine:
                             "hold_reasons": ["watermark scan not verified",
                                              "visuals are illustrative stills, not genuine AI motion footage"],
                         }
-                        Path("output/s1e01/final-qc.json").write_text(json.dumps(result, indent=2) + "\n")
+                        (episode_root / "final-qc.json").write_text(json.dumps(result, indent=2) + "\n")
                         log["episode_result"] = result
                         log["validation"] = "PASS_METADATA; FINAL_QC_HOLD"
                     except Exception as exc:
@@ -445,7 +457,7 @@ class FactoryLine:
             self.record_wait("fix", wait)
             try:
                 if item is STOP:
-                    Path("output/s1e01/fix-queue.json").write_text(
+                    (Path("output") / EPISODE_ID.lower() / "fix-queue.json").write_text(
                         json.dumps({"failed_items": self.errors, "repair_results": self.fix_log},
                                    indent=2) + "\n", encoding="utf-8")
                     self.fix_done.set()
@@ -543,24 +555,27 @@ class FactoryLine:
             "assembly": self.assembled,
             "no_idle_claim": "Not asserted; per-stage queue wait and busy time are measured.",
         }
-        Path("output/s1e01/factory-line-run.json").write_text(json.dumps(report, indent=2) + "\n")
+        (Path("output") / EPISODE_ID.lower() / "factory-line-run.json").write_text(json.dumps(report, indent=2) + "\n")
         return report
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--episode", default="S1E01", choices=["S1E01"])
+    parser.add_argument("--episode", default="S1E01", choices=[f"S1E{n:02d}" for n in range(1, 9)])
     parser.add_argument("--align-python", default="conda run -n align python")
     parser.add_argument("--moss-python", default="conda run -n moss python")
     parser.add_argument("--resolution", default="720p", choices=["720p"])
     args = parser.parse_args()
+    global EPISODE_ID
+    EPISODE_ID = args.episode
     align_cmd = args.align_python.split()
     moss_cmd = args.moss_python.split()
     # subprocess helper accepts argv arrays; wrappers are expanded into executable argv.
     line = FactoryLine(" ".join(align_cmd), " ".join(moss_cmd), args.resolution)
     result = line.run()
     print(json.dumps(result, indent=2))
-    return 0 if not result["errors"] and result["assembled"] else 1
+    unrepaired = any(item.get("status") == "HOLD" for item in result.get("fix_log", []))
+    return 0 if result["assembled"] and not unrepaired else 1
 
 
 if __name__ == "__main__":

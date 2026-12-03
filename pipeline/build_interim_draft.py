@@ -21,9 +21,12 @@ def probe(path: Path) -> dict:
 
 def main() -> int:
     p=argparse.ArgumentParser()
-    p.add_argument("--input",type=Path,default=Path("output/s1e01/episode.mp4"))
-    p.add_argument("--output",type=Path,default=Path("draft-delivery/S1E01/INTERIM-DRAFT-S1E01-1080p.mp4"))
+    p.add_argument("--episode",choices=[f"S1E{n:02d}" for n in range(1,9)],default="S1E01")
+    p.add_argument("--input",type=Path)
+    p.add_argument("--output",type=Path)
     a=p.parse_args()
+    a.input=a.input or (Path("output")/a.episode.lower()/"episode.mp4")
+    a.output=a.output or (Path("draft-delivery")/a.episode/f"INTERIM-DRAFT-{a.episode}-1080p.mp4")
     if not a.input.is_file():
         print(json.dumps({"status":"BLOCKED","reason":"assembled S1E01 source MP4 does not exist; no draft fabricated"}))
         return 2
@@ -47,7 +50,7 @@ def main() -> int:
             "nonempty_mp4":a.output.is_file() and a.output.stat().st_size>10000}
     if not all(checks.values()): raise RuntimeError(f"DRAFT_TECHNICAL_CHECK_FAILED:{checks}")
     receipt={"schema":"VELVET_INTERIM_DRAFT_RECEIPT_V1","status":"DRAFT_READY_FOR_REVIEW",
-      "episode":"S1E01","created_at_utc":datetime.now(timezone.utc).isoformat(),
+      "episode":a.episode,"created_at_utc":datetime.now(timezone.utc).isoformat(),
       "output":str(a.output),"sha256":sha(a.output),"source_sha256":sha(a.input),
       "video_type":"STILLS_PLUS_KEN_BURNS_PLUS_VOICE_PLUS_SUBTITLES",
       "genuine_ai_motion_video":False,"resolution":"1920x1080","frame_rate":"30/1",
@@ -58,7 +61,7 @@ def main() -> int:
       "warning":"Upscaling does not create genuine AI motion. Not cinematic-final and not approved for YouTube publication."}
     (a.output.parent/"draft-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     (a.output.parent/"README-DRAFT.txt").write_text(
-      "S1E01 INTERIM REVIEW DRAFT\n"
+      f"{a.episode} INTERIM REVIEW DRAFT\n"
       "Type: Stills + Ken Burns + voice + subtitles slideshow.\n"
       "1080p30 is an upscale/encode of existing source; it is NOT genuine AI motion footage.\n"
       "Watermark scan: NOT RUN. Human review: PENDING. Final release: BLOCKED pending cinematic gate PASS.\n",encoding="utf-8")
