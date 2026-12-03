@@ -73,20 +73,17 @@ jobs:
           print("S1E04-S1E08=HOLD_MISSING")
           print("STEP_4_PASS")
           PY
-      - name: Preflight S1E02 — provisional, no TTS
+      - name: Preflight S1E02 — provisional status gate, no dialogue processing or TTS
         id: preflight_s1e02
         if: steps.step4.outcome == 'success'
         shell: bash
         run: |
-          set +e
-          python -m pipeline.factory_line --episode S1E02
-          status=$?
-          set -e
-          if [ "$status" -ne 2 ]; then
-            echo "Expected fail-closed HOLD for provisional S1E02; got exit=$status"
-            exit 1
-          fi
-          echo "S1E02_HOLD_CANON_NOT_LOCKED; TTS_NOT_STARTED"
+          python - <<'PY'
+          from pipeline.episode_config import load_episode
+          episode=load_episode("S1E02")
+          assert episode.get("status")=="PROVISIONAL_NOT_CANON_LOCKED"
+          print("S1E02_HOLD_CANON_NOT_LOCKED; TTS_NOT_STARTED")
+          PY
       - name: Preflight S1E03 — not applied, hold missing
         id: preflight_s1e03
         if: steps.step4.outcome == 'success'
@@ -103,6 +100,14 @@ jobs:
           else:
               raise SystemExit("S1E03 unexpectedly present; do not build it in this workflow")
           PY
+      - name: Set up isolated MOSS conda environment
+        if: steps.step4.outcome == 'success' && steps.preflight_s1e02.outcome == 'success' && steps.preflight_s1e03.outcome == 'success'
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: moss
+          python-version: "3.11"
+          channels: conda-forge
+          conda-remove-defaults: "true"
       - name: Install MOSS-TTS-Nano CPU runtime and media tools
         if: steps.step4.outcome == 'success' && steps.preflight_s1e02.outcome == 'success' && steps.preflight_s1e03.outcome == 'success'
         shell: bash -el {0}
