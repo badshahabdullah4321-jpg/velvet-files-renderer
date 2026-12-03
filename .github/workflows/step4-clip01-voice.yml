@@ -1,0 +1,131 @@
+name: MOSS TTS Step 4 — Clip 01 Real Dialogue Voice
+
+on:
+  push:
+    branches:
+      - production/s1e01-step4-run
+    paths:
+      - 'output/s1e01/clip-01/script.md'
+
+jobs:
+  clip01-voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: moss
+          python-version: "3.11"
+          channels: conda-forge
+          conda-remove-defaults: "true"
+      - name: Install official MOSS dependencies and source
+        shell: bash -el {0}
+        run: |
+          conda install -y pynini=2.1.6.post1
+          python -m pip install --no-cache-dir -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
+          python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Download official MOSS ONNX models
+        shell: bash -el {0}
+        run: |
+          mkdir -p models output/s1e01/clip-01 docs
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download("OpenMOSS-Team/MOSS-TTS-Nano-100M-ONNX", local_dir="models/MOSS-TTS-Nano-100M-ONNX")
+          snapshot_download("OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX", local_dir="models/MOSS-Audio-Tokenizer-Nano-ONNX")
+          PY
+      - name: Generate real Clip 01 voice; fall back to four chunks only on long-text failure
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          lines = []
+          for line in Path("output/s1e01/clip-01/script.md").read_text(encoding="utf-8").splitlines():
+              m = re.match(r"^\*\*[^*]+:\*\*\s*(.*)$", line)
+              if m and m.group(1).strip():
+                  lines.append(m.group(1).strip())
+          if not lines:
+              raise SystemExit("No dialogue found in Clip 01 script")
+          text = " ".join(lines)
+          Path("/tmp/clip01-dialogue.txt").write_text(text, encoding="utf-8")
+          print("CLIP01_DIALOGUE_WORDS=" + str(len(text.split())))
+          PY
+          DIALOGUE="$(cat /tmp/clip01-dialogue.txt)"
+          if python pipeline/tts_moss.py --text "$DIALOGUE" --output output/s1e01/clip-01/clip01-voice.wav --receipt output/s1e01/clip01-tts-receipt.json 2>&1 | tee output/s1e01/clip-01/clip01-tts.log; then
+            echo "LONG_TEXT_TTS=PASS; FALLBACK=NOT_NEEDED" | tee -a output/s1e01/clip-01/clip01-tts.log
+          else
+            echo "LONG_TEXT_TTS=FAIL; FALLBACK=FOUR_CHUNKS" | tee -a output/s1e01/clip-01/clip01-stitch.log
+            rm -f output/s1e01/clip-01/clip01-voice.wav output/s1e01/clip01-tts-receipt.json
+            python - <<'PY'
+          from pathlib import Path
+          words = Path("/tmp/clip01-dialogue.txt").read_text(encoding="utf-8").split()
+          n = len(words)
+          for i in range(4):
+              chunk = words[(i*n)//4:((i+1)*n)//4]
+              Path(f"/tmp/clip01-chunk-{i+1}.txt").write_text(" ".join(chunk), encoding="utf-8")
+          PY
+            for i in 1 2 3 4; do
+              python pipeline/tts_moss.py --text "$(cat /tmp/clip01-chunk-$i.txt)" --output output/s1e01/clip-01/clip01-part-$i.wav --receipt output/s1e01/clip-01/clip01-part-$i-receipt.json 2>&1 | tee -a output/s1e01/clip-01/clip01-stitch.log
+            done
+            printf "file '%s'\n" "$PWD/output/s1e01/clip-01/clip01-part-1.wav" "$PWD/output/s1e01/clip-01/clip01-part-2.wav" "$PWD/output/s1e01/clip-01/clip01-part-3.wav" "$PWD/output/s1e01/clip-01/clip01-part-4.wav" > /tmp/clip01-concat.txt
+            ffmpeg -y -f concat -safe 0 -i /tmp/clip01-concat.txt -c:a pcm_s16le -ar 48000 -ac 2 output/s1e01/clip-01/clip01-voice.wav 2>&1 | tee -a output/s1e01/clip-01/clip01-stitch.log
+            python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          import soundfile as sf
+          wav = Path("output/s1e01/clip-01/clip01-voice.wav")
+          info = sf.info(str(wav))
+          receipt = {"status":"PASS","engine":"MOSS-TTS-Nano","output":str(wav),"format":info.format,"sample_rate":info.samplerate,"channels":info.channels,"frames":info.frames,"duration_seconds":info.duration,"sha256":hashlib.sha256(wav.read_bytes()).hexdigest(),"fallback":"4_chunks_ffmpeg_stitch"}
+          Path("output/s1e01/clip01-tts-receipt.json").write_text(json.dumps(receipt, indent=2)+"\n")
+          PY
+          fi
+      - name: Verify WAV, receipt and save Step 4 log
+        shell: bash -el {0}
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          import soundfile as sf
+          wav = Path("output/s1e01/clip-01/clip01-voice.wav")
+          receipt_path = Path("output/s1e01/clip01-tts-receipt.json")
+          if not wav.is_file() or not receipt_path.is_file():
+              raise SystemExit("REAL_CLIP01_WAV_OR_RECEIPT_MISSING")
+          info = sf.info(str(wav))
+          digest = hashlib.sha256(wav.read_bytes()).hexdigest()
+          receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+          if info.samplerate != 48000 or info.channels != 2 or receipt.get("status") != "PASS":
+              raise SystemExit(f"WAV_OR_RECEIPT_VERIFICATION_FAILED: {info}; {receipt}")
+          lines = [
+              "# Step 4 — Clip 01 Voice Generation Log", "",
+              "**Status:** PASS",
+              "**Script status:** PROPOSAL-BASED DRAFT — NOT CANON-LOCKED",
+              "**Source:** docs/s1e01-proposal-source.md (S01E01 Act I)",
+              "**Voice engine:** MOSS-TTS-Nano official ONNX CPU",
+              "**WAV exists:** YES",
+              f"**Format:** {info.format}",
+              f"**Sample rate:** {info.samplerate} Hz",
+              f"**Stereo:** YES ({info.channels} channels)",
+              f"**Duration:** {info.duration:.3f} seconds",
+              f"**SHA256:** {digest}",
+              "**Receipt JSON exists:** YES",
+              f"**Receipt status:** {receipt.get('status')}",
+              f"**Fallback:** {receipt.get('fallback', 'not needed')}",
+              "",
+              "This is the generated Clip 01 dialogue voice, not the Step 1 test WAV.", ""
+          ]
+          Path("docs/step4-clip01-voice-log.md").write_text("\n".join(lines), encoding="utf-8")
+          print("\n".join(lines))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: step4-clip01-real-voice
+          path: |
+            output/s1e01/clip-01/
+            output/s1e01/clip01-tts-receipt.json
+            docs/step4-clip01-voice-log.md
