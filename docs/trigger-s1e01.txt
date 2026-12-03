@@ -1,0 +1,3 @@
+Trigger S1E01 Factory Line - 3 Dec 2026
+Branch: production/s1e01-draft-clips
+Scope: S1E01 only; nine clips; 720p enhanced.
