@@ -1,34 +1,17 @@
-name: S1E01 draft delivery
+name: Retired legacy Dropbox uploader
 
 on:
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deliver-draft:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Upload output folder to Dropbox (when token is configured)
-        if: ${{ secrets.DROPBOX_ACCESS_TOKEN != '' }}
-        env:
-          DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
-        run: python pipeline/dropbox_upload.py --source output --remote-root "/AI Series Studio/Review Drafts"
-      - name: Skip Dropbox upload when token is not configured
-        if: ${{ secrets.DROPBOX_ACCESS_TOKEN == '' }}
-        run: echo "Dropbox upload skipped: add DROPBOX_ACCESS_TOKEN in repository Actions secrets."
-      - name: Create a GitHub draft release when a rendered clip exists
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Route delivery through Final QC gate
         run: |
-          shopt -s nullglob
-          files=(output/s1e01/clip-01/*.mp4)
-          if [ ${#files[@]} -gt 0 ]; then
-            gh release create "s1e01-clip-01-draft" "${files[@]}" --draft --title "S1E01 Clip 01 — DRAFT" --notes "Draft clip. Not approved for final publication."
-          else
-            echo "No rendered MP4 exists yet; no release created."
-          fi
+          echo "This legacy uploader is retired. It could upload unapproved drafts to the wrong folder."
+          echo "The Season 1 factory line uploads only Final-QC-PASS episodes to AI Series Studio/04_Episodes/Season 1."
+          exit 1
