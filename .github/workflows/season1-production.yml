@@ -98,13 +98,19 @@ jobs:
           for ep in 01 02 03 04 05 06 07 08; do
             EP_DIR="output/s1e$ep"; mkdir -p "$EP_DIR"
             echo "## S1E$ep" >> "$REPORT"
-            mapfile -t SCRIPTS < <(find "$EP_DIR" -mindepth 2 -maxdepth 2 -type f -name script.md | sort -V)
-            if [ ${#SCRIPTS[@]} -eq 0 ]; then
-              echo "- Episode: NEEDS FIX — no episode clip dialogue scripts are present." >> "$REPORT"
-              NEEDS=$((NEEDS+1)); echo ""; continue
-            fi
-            for SCRIPT in "${SCRIPTS[@]}"; do
-              D="$(dirname "$SCRIPT")"; C="$(basename "$D")"; ID="$(echo "$C" | sed -E 's/[^0-9]//g')"; [ -n "$ID" ] || ID=unknown
+            # Canonical dialogue source is scripts/s1eXX/clip-YY-dialogue.txt.
+            # Stage it at the legacy script.md path consumed by alignment/rendering.
+            for ID in 01 02 03 04 05 06 07 08 09; do
+              D="$EP_DIR/clip-$ID"; mkdir -p "$D"
+              SOURCE="scripts/s1e$ep/clip-$ID-dialogue.txt"
+              SCRIPT="$D/script.md"; C="clip-$ID"
+              if [ -f "$SOURCE" ]; then
+                cp "$SOURCE" "$SCRIPT"
+                echo "- Input map: $SOURCE -> $SCRIPT" >> "$REPORT"
+              elif [ ! -s "$SCRIPT" ]; then
+                echo "- $C: NEEDS FIX — source dialogue missing at $SOURCE" >> "$REPORT"
+                NEEDS=$((NEEDS+1)); continue
+              fi
               WAV="$D/clip-$ID.wav"; MIX="$D/clip-$ID-mixed.wav"; MP4="$D/clip$ID.mp4"; SRT="$D/clip$ID-aligned.srt"; ALIGN="$D/subtitle-alignment.json"; REC="$D/season1-production-receipt.json"
               T0=$(date +%s); STATUS="NEEDS FIX"; ERR=""; 
               if [ "$(cat /tmp/rights-ok 2>/dev/null || echo NO)" != YES ]; then ERR="Step 6 Apache-2.0 license/model hash proof unavailable"
