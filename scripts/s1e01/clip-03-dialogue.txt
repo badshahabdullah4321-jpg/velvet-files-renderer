@@ -1,54 +1,44 @@
 # S01E01 — Clip 03: The Courier's Second Receipt
-**Status:** POLISHED DRAFT — newly authored from the owner-approved proposal; not a recovered screenplay.
+**Status:** WORD-COUNT FIXED — 270 spoken words; dialogue remains a draft pending performance and continuity QA.
 **Scene:** INT. TRANSIT INTERCHANGE — SERVICE CONCOURSE — NIGHT
 **Cast:** Marco Venn, Elias Ward, Adrian Vale, Isabella Rourke (phone)
 
-Rainwater beads on the glass roof. Marco studies a printed route trace beside a ticket machine. Elias watches the crowd without staring at any one commuter. Adrian joins them carrying the sealed evidence envelope from the courier inquiry.
+Rainwater beads on the glass roof. Marco lays two separate receipts beside a printed route trace. Elias watches the concourse. Adrian arrives with the sealed evidence envelope from the courier inquiry.
 
-**MARCO VENN:** The first receipt says the courier left the depot at 20:14. The public camera puts the same coat at the east entrance six minutes later. That should be impossible if the route sheet is genuine.
+**MARCO VENN:** The first receipt puts the courier at the depot at 20:14. A camera shows the coat at the east entrance six minutes later. Both records cannot fit.
 
-**ELIAS WARD:** Or the camera clock is wrong. Don't turn a mismatch into a person.
+**ELIAS WARD:** Or one clock is wrong. A mismatch is a question, not a person. We do not accuse.
 
-**ADRIAN VALE:** What can we establish without guessing?
+**MARCO VENN:** The ticket machine issued a receipt at 20:19. Its clock follows the operator's daily sync. The camera is two minutes slow, not six.
 
-**MARCO:** The ticket machine issued a maintenance receipt at 20:19. Its clock is checked against the transit operator's daily sync. The image timestamp is two minutes slow, not six.
+**ELIAS WARD:** That narrows the gap. It does not prove the courier used the machine.
 
-**ELIAS:** Better. Still not proof that the courier used the machine.
+**MARCO VENN:** The paper was inside the sleeve. Its batch number matches the maintenance roll. Someone wanted the route noticed, but it cannot identify the traveller.
 
-**MARCO:** I know. The paper receipt was found folded inside the delivery sleeve. It carries the same batch number as the machine's public maintenance roll. Someone wanted us to notice the route, but not necessarily the traveller.
+**MARCO VENN:** The first ends at the depot. This records a transfer window, not a passenger.
 
-**ADRIAN:** Why leave a second receipt at all?
+**ELIAS WARD:** Preserve both separately. Photograph the fold, record handlers, and keep paper apart from the scan.
 
-**MARCO:** Because the first one ends at the depot. This one records a transfer window. It doesn't name a passenger, and it doesn't prove who carried the sleeve.
+**ISABELLA ROURKE (PHONE):** Do not ask station staff for a name. They have no reason to join this inquiry.
 
-**ELIAS:** Then we preserve both. Separate the physical paper from the digital scan, photograph the fold, and record who handled each copy.
+**ISABELLA ROURKE (PHONE):** First establish whether the route is authentic.
 
-**ISABELLA ROURKE (PHONE):** And do not ask the station staff for a name. They have no reason to become part of this.
+**MARCO VENN:** The transfer window overlaps the service corridor beside Archive Room H-06.
 
-**ADRIAN:** We need to know where the route points.
+**ELIAS WARD:** H-06 is a location, not permission. We have no authority to enter.
 
-**ISABELLA:** You need to know whether the route is authentic. Those are different jobs.
+**ADRIAN VALE:** Peter Hales controls the gate.
 
-**MARCO:** The transfer window overlaps the service corridor beside Archive Room H-06.
+**ISABELLA ROURKE (PHONE):** Contact him. Peter Hales is Senior Archivist and gatekeeper of the Velvet Files. He controls access to X-14; he does not open files.
 
-**ELIAS:** H-06 is a location, not an invitation. We have no access authority.
+**ADRIAN VALE:** X-14 stays sealed until proper authority is in place.
 
-**ADRIAN:** Peter Hales controls the gate.
+**ISABELLA ROURKE (PHONE):** Remember R-7: no sealed file opens without two authorized signatures. One request or one signature is not enough.
 
-**ISABELLA:** Then contact him through the formal channel. He is the Senior Archivist and gatekeeper of the Velvet Files. He controls access to X-14; he does not open files himself.
+**MARCO VENN:** The second receipt gets us to the door, not through it.
 
-**MARCO:** If he confirms the corridor was used, we have a direction.
+**ELIAS WARD:** Tonight we verify the route. Tomorrow we ask for the record to be preserved.
 
-**ELIAS:** A direction, not a culprit.
+**ADRIAN VALE:** No shortcuts. Real evidence can survive the proper process.
 
-**ADRIAN:** And X-14 stays sealed until the proper authority is in place.
-
-**ISABELLA:** Remember R-7: no sealed file can be opened without two authorized signatures. One request, one signature, or a persuasive story is not enough.
-
-**MARCO:** So the second receipt gets us to the door, not through it.
-
-**ELIAS:** Exactly. Tonight we verify the route. Tomorrow we ask for the record to be preserved.
-
-**ADRIAN:** No shortcuts. If the evidence is real, it can survive the proper process.
-
-The station announcement swallows the next train number. Marco folds neither receipt; he places each in a separate sleeve and seals both. Across the concourse, a service door closes before anyone reaches it.
+The station announcement swallows the next train number. Marco seals each receipt in its own sleeve. Across the concourse, a service door closes before anyone reaches it.
