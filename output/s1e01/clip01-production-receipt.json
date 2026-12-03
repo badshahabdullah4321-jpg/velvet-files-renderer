@@ -1,23 +1,23 @@
 {
   "receipt_type": "VELVET_CLIP01_PRODUCTION_RUN_V1",
   "status": "TEMP_VIDEO_RENDERED",
-  "started_utc": "2026-12-03T10:20:23.506221+00:00",
-  "finished_utc": "2026-12-03T10:20:42.002186+00:00",
-  "elapsed_seconds": 18.496,
-  "elapsed_minutes": 0.308,
-  "episode_time_estimate_minutes_x9": 2.774,
+  "started_utc": "2026-12-03T10:23:04.712413+00:00",
+  "finished_utc": "2026-12-03T10:23:20.260718+00:00",
+  "elapsed_seconds": 15.548,
+  "elapsed_minutes": 0.259,
+  "episode_time_estimate_minutes_x9": 2.332,
   "voice_preset": "Adam",
   "dialogue": "Adrian Vale. Signature required.",
   "media": {
     "wav": {
       "path": "output/s1e01/clip01.wav",
       "bytes": 522318,
-      "sha256": "0bbd1adfc369d42619763ca3ead3de8594c2aa715a4186b38fb40dfc22bb29ec"
+      "sha256": "a4798b3ecc110e9b1a51e9a04a28bc0c948ca823eaf05ccd1393f19eaddd3a38"
     },
     "mp4": {
       "path": "output/s1e01/clip01.mp4",
-      "bytes": 256438,
-      "sha256": "4793d2074ff962f1539df3921e0753feb97ed8683b8ea0fa54766319395f35ae"
+      "bytes": 256590,
+      "sha256": "dc473e1bb530e2296b60097cc521929ed46a3ab0efff9b491dd71a3fc9abb41e"
     }
   },
   "error": null,

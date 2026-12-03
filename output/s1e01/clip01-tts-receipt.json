@@ -1,9 +1,9 @@
 {
   "receipt_type": "VELVET_CLIP01_MOSS_TTS_RECEIPT_V1",
   "status": "PASS_AUDIO_GENERATION_ONLY_NOT_CHARACTER_APPROVED",
-  "started_utc": "2026-12-03T10:20:23.605641+00:00",
-  "finished_utc": "2026-12-03T10:20:32.694694+00:00",
-  "elapsed_seconds": 9.089,
+  "started_utc": "2026-12-03T10:23:04.744033+00:00",
+  "finished_utc": "2026-12-03T10:23:13.800411+00:00",
+  "elapsed_seconds": 9.056,
   "model": "OpenMOSS/MOSS-TTS-Nano ONNX CPU",
   "source_repository": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
   "source_commit": "dc75ef90620157bc73cd2950614c79b4eba3ee01",
@@ -26,6 +26,6 @@
   },
   "output": "/home/runner/work/velvet-files-renderer/velvet-files-renderer/output/s1e01/clip01.wav",
   "output_bytes": 522318,
-  "sha256": "0bbd1adfc369d42619763ca3ead3de8594c2aa715a4186b38fb40dfc22bb29ec",
+  "sha256": "a4798b3ecc110e9b1a51e9a04a28bc0c948ca823eaf05ccd1393f19eaddd3a38",
   "approval": "GENERIC_TTS_OUTPUT_ONLY; NOT_APPROVED_AS_A_LOCKED_CHARACTER_VOICE"
 }
