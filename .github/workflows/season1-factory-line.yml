@@ -89,7 +89,10 @@ jobs:
         shell: bash -el {0}
         run: |
           set -euo pipefail
-          python pipeline/factory_line.py --episode S1E01 --align-python "conda run -n align python" --moss-python "conda run -n moss python" --resolution 720p
+          export PYTHONPATH="${GITHUB_WORKSPACE}${PYTHONPATH:+:$PYTHONPATH}"
+          python -m py_compile pipeline/factory_line.py
+          python -c "import pipeline.factory_line; print('PIPELINE_IMPORT_PASS')"
+          python -m pipeline.factory_line --episode S1E01 --align-python "conda run -n align python" --moss-python "conda run -n moss python" --resolution 720p
 
       - name: Prepare approved episodes for Dropbox delivery
         if: success()

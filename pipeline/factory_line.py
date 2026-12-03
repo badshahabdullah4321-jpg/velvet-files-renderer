@@ -132,6 +132,8 @@ class FactoryLine:
         self.errors: list[dict[str, Any]] = []
         self.assembled: list[dict[str, Any]] = []
         self._lock = threading.Lock()
+        self.fix_done = threading.Event()
+        self.fix_log: list[dict[str, Any]] = []
 
     def record_busy(self, stage: str, started: float) -> None:
         with self._lock:
@@ -320,6 +322,7 @@ class FactoryLine:
             self.record_wait("assembly", wait)
             try:
                 if item is STOP:
+                    self.fix_done.wait()
                     started = time.monotonic()
                     log = {"episode_id": EPISODE_ID, "expected_clips": 9,
                            "received_clips": sorted(x["clip"] for x in completed),
@@ -366,6 +369,58 @@ class FactoryLine:
             finally:
                 self.assembly_queue.task_done()
 
+
+    def repair_clip(self, number: int) -> dict[str, Any]:
+        """Rebuild one failed clip end-to-end; raise on any failed verification."""
+        p = clip_paths(number)
+        if not p["source"].is_file():
+            raise FileNotFoundError(f"Missing dialogue: {p['source']}")
+        turns = spoken_turns(p["source"])
+        count = word_count(turns)
+        if not 250 <= count <= 300:
+            raise ValueError(f"spoken word count {count}; required 250-300")
+        p["root"].mkdir(parents=True, exist_ok=True)
+        p["dialogue"].write_text("\n".join(text for _, text in turns) + "\n", encoding="utf-8")
+        write_alignment_source(turns, p["alignment_source"])
+
+        run(self.moss_python.split() + ["pipeline/tts_moss.py",
+            "--text", p["dialogue"].read_text(encoding="utf-8"),
+            "--output", str(p["wav"]), "--receipt", str(p["tts_receipt"]),
+            "--voice", os.environ.get("MOSS_TTS_VOICE", "Junhao"),
+            "--model-dir", "models"])
+        tts_receipt = json.loads(p["tts_receipt"].read_text(encoding="utf-8"))
+        if (tts_receipt.get("status") != "REAL_WAV_VERIFIED"
+                or tts_receipt.get("sample_rate_hz") != 48000
+                or tts_receipt.get("channels") != 2):
+            raise RuntimeError("MOSS receipt did not verify real 48 kHz stereo WAV")
+
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", p["wav"],
+             "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000",
+             "-ar", "48000", "-ac", "2", p["mixed"]])
+        run(self.align_python.split() + ["pipeline/whisperx_forced_align.py",
+             "--audio", p["mixed"], "--script", p["alignment_source"],
+             "--output", p["srt"], "--receipt", p["alignment_receipt"]])
+        alignment = json.loads(p["alignment_receipt"].read_text(encoding="utf-8"))
+        if alignment.get("status") != "FORCED_ALIGNMENT_PASS":
+            raise RuntimeError("WhisperX forced alignment did not PASS")
+
+        stills = p["root"] / "stills"
+        make_stills(stills)
+        render(stills, p["mixed"], p["srt"], p["mp4"], 1280, 720, True)
+        technical = validate_video(p["mp4"], p["mixed"], p["srt"], (1280, 720))
+        receipt = {
+            "episode_id": EPISODE_ID, "clip_id": f"{EPISODE_ID}-Clip-{number:02d}",
+            "clip_order": number, "video_type": "ILLUSTRATIVE_STILLS_NOT_AI_MOTION",
+            "resolution": "1280x720", "enhanced": True,
+            "duration_seconds": technical["duration_seconds"],
+            "sha256": technical["sha256"], "technical_checks": technical["checks"],
+            "watermark_scan": "NOT_VERIFIED", "repaired_by_fix_worker": True,
+        }
+        p["clip_receipt"].write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        write_metadata(number, qc_status="PASS", duration=technical["duration_seconds"],
+                       file_sha=technical["sha256"])
+        return receipt
+
     def fix_worker(self) -> None:
         while True:
             wait = time.monotonic()
@@ -374,10 +429,54 @@ class FactoryLine:
             try:
                 if item is STOP:
                     Path("output/s1e01/fix-queue.json").write_text(
-                        json.dumps(self.errors, indent=2) + "\n", encoding="utf-8")
+                        json.dumps({"failed_items": self.errors, "repair_results": self.fix_log},
+                                   indent=2) + "\n", encoding="utf-8")
+                    self.fix_done.set()
                     return
-                # A failed clip is isolated here; it does not cancel later queue work.
-                pass
+
+                number = int(item["clip_order"])
+                record: dict[str, Any] = {
+                    "episode_id": item.get("episode_id"),
+                    "clip_id": item.get("clip_id"),
+                    "failed_stage": item.get("failed_stage"),
+                    "initial_error": item.get("error"),
+                    "initial_error_type": str(item.get("error", "UnknownError")).split(":", 1)[0],
+                    "retry_count": 0,
+                    "attempts": [],
+                    "status": "RETRYING",
+                }
+                for attempt in range(1, 4):
+                    record["retry_count"] = attempt
+                    try:
+                        receipt = self.repair_clip(number)
+                        record["attempts"].append({"retry": attempt, "status": "PASS"})
+                        record["status"] = "PASS"
+                        record["repaired_sha256"] = receipt["sha256"]
+                        record["duration_seconds"] = receipt["duration_seconds"]
+                        self.assembly_queue.put({"clip": number, "receipt": receipt,
+                                                 "repaired": True})
+                        break
+                    except Exception as repair_exc:
+                        error = f"{type(repair_exc).__name__}: {repair_exc}"
+                        record["attempts"].append({
+                            "retry": attempt, "status": "FAIL",
+                            "error_type": type(repair_exc).__name__, "error": str(repair_exc),
+                        })
+                if record["status"] != "PASS":
+                    hold_error = "FIX_RETRIES_EXHAUSTED: " + json.dumps(record["attempts"])
+                    metadata = write_metadata(number, qc_status="NEEDS_FIX", error=hold_error)
+                    metadata["fix_status"] = "HOLD"
+                    metadata["retry_count"] = 3
+                    clip_paths(number)["metadata"].write_text(
+                        json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+                    record["status"] = "HOLD"
+                self.fix_log.append(record)
+            except Exception as worker_exc:
+                # A malformed queue item is logged without terminating the worker.
+                self.fix_log.append({
+                    "clip_id": item.get("clip_id") if isinstance(item, dict) else None,
+                    "status": "HOLD", "worker_error": f"{type(worker_exc).__name__}: {worker_exc}",
+                })
             finally:
                 self.fix_queue.task_done()
 
@@ -401,9 +500,10 @@ class FactoryLine:
         self.audio_queue.join()
         self.qc_queue.join()
         self.enhance_queue.join()
-        self.assembly_queue.join()
+        # Drain and finish all three repair attempts before assembly validates clips.
         self.fix_queue.put(STOP)
         self.fix_queue.join()
+        self.assembly_queue.join()
         for worker in workers:
             worker.join()
 
@@ -415,7 +515,9 @@ class FactoryLine:
             "workers": ["DialogueWorker", "AudioWorker", "QCWorker",
                         "EnhanceWorker", "AssemblyWorker", "FixQueueWorker"],
             "clips_submitted": 9,
-            "clips_needs_fix": len(self.errors),
+            "clips_needs_fix": sum(1 for x in self.fix_log if x.get("status") == "HOLD"),
+            "clips_repaired": sum(1 for x in self.fix_log if x.get("status") == "PASS"),
+            "fix_log": self.fix_log,
             "clips_assembled_candidates": len(self.assembled[0].get("received_clips", [])) if self.assembled else 0,
             "errors": self.errors,
             "stage_metrics": self.metrics,
