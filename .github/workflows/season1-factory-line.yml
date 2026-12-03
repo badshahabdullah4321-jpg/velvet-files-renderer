@@ -125,21 +125,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Upload interim draft to Dropbox review folder when Dropbox token is configured
-        if: always()
-        env:
-          DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ -z "$DROPBOX_ACCESS_TOKEN" ]; then
-            echo "DRAFT_DROPBOX_BLOCKED: GitHub Actions Dropbox token is not configured; connected ChatGPT Dropbox plugin is separate."
-          elif [ -s draft-delivery/S1E01/INTERIM-DRAFT-S1E01-1080p.mp4 ]; then
-            python pipeline/dropbox_upload.py --source draft-delivery --remote-root "/AI Series Studio/Review Drafts"
-          else
-            echo "DRAFT_DROPBOX_SKIPPED: no interim MP4 was generated."
-          fi
-
       - name: Prepare approved episodes for Dropbox delivery
         if: success()
         shell: bash
