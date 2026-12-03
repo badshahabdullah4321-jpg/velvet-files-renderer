@@ -1,34 +1,58 @@
-# S01E06 — Clip 05: The Cost of Silence
+# S1E06 — THE FOURTH RECORD
+## Clip 05 — The Fourth Comparison
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** The team identifies a threatened witness and plans a lawful protective handoff.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+ELIAS: The search returned one line. One line, not a file.
 
-## Dialogue
+NADIA: Read the line exactly. Do not summarise it into a story.
 
-**Felix Cross:** The team identifies a threatened witness and plans a lawful protective handoff.
+ELIAS: The line says fourth reference code matches, no holder, no location, no date field.
 
-**Helena Cross:** We need to separate what we know from what we suspect.
+MARCO: So the catalogue and the note agree on the code?
 
-**Isabella Rourke:** Then show me the source, not the conclusion.
+PETER HALES: They agree on the code only. They do not agree on custody, holder, or location.
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+NADIA: The catalogue line does not list a custodian. It does not list a holder. It does not list a location.
 
-**Felix Cross:** A testable lead is not permission to put anyone at risk.
+ELIAS: Then what did we find?
 
-**Helena Cross:** Agreed. Preserve the original, record the time, and get independent confirmation.
+NADIA: We found a matching reference. We did not find the fourth record itself.
 
-**Isabella Rourke:** And if the record contradicts us?
+MARCO: A match is not a record.
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+PETER HALES: Correct. A match is a link. A record is a source.
 
-**Felix Cross:** There is one more consequence we have not dealt with yet.
+ELIAS: Can we compare the note line to the catalogue line?
 
-**Helena Cross:** Say it plainly.
+NADIA: The note line says fourth code. The catalogue line says fourth code. The codes match.
 
-**Isabella Rourke:** Someone has already reacted to the fact that we are asking questions.
+MARCO: Two sources, same code.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+PETER HALES: Two sources, same code, still no holder, no signature, no transfer proof.
+
+ELIAS: Could the code be copied from one to the other?
+
+NADIA: Possible. A copy, a filing repeat, or a shared template could explain the same code.
+
+MARCO: Three possibilities, none established.
+
+PETER HALES: We record the match, we leave the cause open.
+
+ELIAS: And the fourth record?
+
+NADIA: The fourth record is still a reference. We have a matching reference, not a produced record.
+
+MARCO: So we are one step closer, not done.
+
+PETER HALES: One step closer, with the same rule. Evidence first.
+
+ELIAS: And the other records?
+
+NADIA: The other records stay open until each one is verified one by one.
+
+MARCO: Can we preserve the catalogue line?
+
+PETER HALES: Preserve the line, preserve the queries, and preserve the earlier note. Three items, all sealed.
+
+ELIAS: And if a fourth source appears later?
+
+NADIA: Then we compare it one by one for now.
