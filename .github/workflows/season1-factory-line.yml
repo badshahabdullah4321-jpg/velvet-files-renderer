@@ -102,6 +102,44 @@ jobs:
           python -m py_compile pipeline/cinematic_release_gate.py
           python pipeline/cinematic_release_gate.py --seasons 1 --start-episode 1 --end-episode 1 --report docs/cinematic-release-gate-s1e01.json
 
+      - name: Build explicitly labelled 1080p interim slideshow draft (never final)
+        if: always()
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          python -m py_compile pipeline/build_interim_draft.py
+          if [ -s output/s1e01/episode.mp4 ]; then
+            python pipeline/build_interim_draft.py --input output/s1e01/episode.mp4
+          else
+            echo "DRAFT_BLOCKED: no assembled S1E01 source MP4 exists; no slideshow fabricated."
+            mkdir -p draft-delivery/S1E01
+            printf '%s\\n' "S1E01 interim draft not produced: source episode.mp4 missing." > draft-delivery/S1E01/DRAFT-BLOCKED.txt
+          fi
+
+      - name: Upload interim draft as a workflow artifact (independent of Final gate)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: S1E01-interim-draft-stills-voice-${{ github.run_number }}
+          path: draft-delivery/S1E01/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload interim draft to Dropbox review folder when Dropbox token is configured
+        if: always()
+        env:
+          DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$DROPBOX_ACCESS_TOKEN" ]; then
+            echo "DRAFT_DROPBOX_BLOCKED: GitHub Actions Dropbox token is not configured; connected ChatGPT Dropbox plugin is separate."
+          elif [ -s draft-delivery/S1E01/INTERIM-DRAFT-S1E01-1080p.mp4 ]; then
+            python pipeline/dropbox_upload.py --source draft-delivery --remote-root "/AI Series Studio/Review Drafts"
+          else
+            echo "DRAFT_DROPBOX_SKIPPED: no interim MP4 was generated."
+          fi
+
       - name: Prepare approved episodes for Dropbox delivery
         if: success()
         shell: bash
