@@ -17,7 +17,8 @@
 | Clip 09 — The Caller | 02:00 | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT MEASURED | NOT STARTED |
 
 ## Current measurements
-- Clip 01 production timer: **NOT STARTED**. The requested `pipeline/tts_moss.py` entry point is absent from the branch, and no Clip 01 media worker was available to execute. No elapsed time is fabricated.
+- Clip 01 production timer: **NOT STARTED**. The requested `pipeline/tts_moss.py` entry point is absent from the branch. A local Git checkout attempt was blocked by DNS resolution for github.com before the command could be executed.
+- Local checkout attempt (not a production stage): start `2026-12-03T10:11:22Z`; end `2026-12-03T10:11:22Z`; elapsed **0.080 seconds**; result `git clone` failed with `Could not resolve host: github.com`. This is not Clip 01 render time and must not be used in the episode estimate.
 - Actual Clip 01 production/render time: **NOT MEASURED**.
 - Episode production-time estimate: **UNKNOWN**. Required formula: actual Clip 01 elapsed time × 9, once a real Clip 01 run has completed.
 - Estimated finished episode runtime: **18:00** (9 × 2:00 narrative target); this is content runtime, not production time.
