@@ -1,34 +1,57 @@
-# S01E07 — Clip 06: The Circle
+MARCO: Who held the fifth record? Someone must have held it.
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Nadia verifies the order's signature and date against a separate custody record.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+NADIA: The record does not say who held it. The holder is still missing.
 
-## Dialogue
+ELIAS: Could the holder be Peter?
 
-**Nadia Chen:** Nadia verifies the order's signature and date against a separate custody record.
+PETER HALES: Do not give me a record I have not produced. My role is gatekeeper, not holder.
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+NADIA: The gatekeeper controls access. The holder holds the record. Those are two different roles.
 
-**Rhea Mercer:** Then show me the source, not the conclusion.
+MARCO: Could the holder be Nadia, Elias, or Marco?
 
-**Lucien Krell:** The source is incomplete, but it gives us a testable next step.
+PETER HALES: Do not give yourselves a record you have not produced. You are investigators, not holders.
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+ELIAS: Then who is the holder?
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+NADIA: Missing. No verified holder is attached to the fifth reference.
 
-**Rhea Mercer:** And if the record contradicts us?
+MARCO: So custody is a question, not a name.
 
-**Lucien Krell:** Then we correct our account. We do not bend evidence to fit the story.
+PETER HALES: Custody is a question until a custody record is produced and verified.
 
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
+ELIAS: What would a custody record need to prove?
 
-**Isabella Rourke:** Say it plainly.
+NADIA: It would need a holder name, a date, a signature, and a link to the fifth code. We have none of those four.
 
-**Rhea Mercer:** Someone has already reacted to the fact that we are asking questions.
+MARCO: Four items, zero confirmed.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+PETER HALES: Zero confirmed means zero names. Write no names.
+
+ELIAS: Could custody have changed hands?
+
+NADIA: Possible. A transfer, a filing move, or a reclassification could explain a change. None is established.
+
+MARCO: So we cannot say it moved, or stayed.
+
+PETER HALES: We cannot say either. We can only say the holder is missing.
+
+ELIAS: And the receipt?
+
+NADIA: The receipt shows a reference, not a holder. A reference is not custody.
+
+MARCO: Then the custody question stays open.
+
+PETER HALES: It stays open until a custody record is produced, one by one.
+
+ELIAS: One record at a time.
+
+NADIA: One verified record at a time. That is how the archive works.
+
+MARCO: And if the holder is never found today?
+
+PETER HALES: Then the holder stays missing. A missing holder is not a guilty holder.
+
+ELIAS: And if the holder appears?
+
+NADIA: Then we verify that holder one by one.
