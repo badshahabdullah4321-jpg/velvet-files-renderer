@@ -1,0 +1,205 @@
+name: STEP 6 — Clip 01 forced QC + Clip 02 production
+on:
+  push:
+    branches:
+      - production/s1e01-draft-clips
+    paths:
+      - "pipeline/step6-trigger.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: s1e01-step6-clip01-clip02
+  cancel-in-progress: false
+jobs:
+  step6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/s1e01-draft-clips
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Prepare CPU-only WhisperX forced-alignment environment
+        run: |
+          python -m venv /tmp/align-env
+          /tmp/align-env/bin/python -m pip install --upgrade pip
+          /tmp/align-env/bin/python -m pip install --no-cache-dir torch==2.7.0 torchaudio==2.7.0 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/align-env/bin/python -m pip install --no-cache-dir whisperx==3.3.4
+      - name: Download exact Step 4 Clip 01 REAL WAV
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/step4-voice output/s1e01/clip-01
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/badshahabdullah4321-jpg/velvet-files-renderer/actions/artifacts/15713854880/zip \
+            -o /tmp/step4-voice.zip
+          unzip -o /tmp/step4-voice.zip -d /tmp/step4-voice
+          WAV="$(find /tmp/step4-voice -type f -name 'clip-01.wav' -print -quit)"
+          test -n "$WAV"
+          echo "c260507be6b678c9eeed42d1a5ee101a9f5f376f31f283094ea7b49ee0161a11  $WAV" | sha256sum --check
+          cp "$WAV" output/s1e01/clip-01/clip-01.wav
+      - name: Install official MOSS dependencies and verify model rights
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: moss
+          python-version: "3.11"
+          channels: conda-forge
+          conda-remove-defaults: true
+          auto-activate: true
+      - name: Install MOSS source and hash Apache-2.0 assets
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          conda install -c conda-forge pynini=2.1.6.post1 -y
+          python -m pip install --no-cache-dir git+https://github.com/WhizZest/WeTextProcessing.git
+          git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
+          python -m pip install --no-cache-dir -r requirements.txt
+          python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
+          python pipeline/verify_moss_rights.py
+      - name: Forced-align Clip 01 dialogue to Step 4 WAV and re-render
+        id: clip1align
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          T1=$(date +%s)
+          /tmp/align-env/bin/python pipeline/whisperx_forced_align.py \
+            --audio output/s1e01/clip-01/clip-01.wav \
+            --script output/s1e01/clip-01/script.md \
+            --output output/s1e01/clip-01/clip01-aligned.srt \
+            --receipt output/s1e01/clip-01/subtitle-alignment.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("output/s1e01/clip-01/subtitle-alignment.json").read_text())
+          assert r["status"]=="FORCED_ALIGNMENT_PASS"
+          assert r["aligned_word_segments"] >= int(r["script_spoken_words"]*0.90)
+          print("Clip 01 forced alignment PASS",r["aligned_word_segments"],"word segments")
+          PY
+          python pipeline/video_gen.py \
+            --audio output/s1e01/clip-01/clip-01.wav \
+            --output output/s1e01/clip-01/clip01.mp4 \
+            --text "S1E01 Clip 01 — The Delivery" \
+            --stills-dir output/s1e01/clip-01/stills \
+            --duration 136.72 --exact-audio-duration \
+            --srt output/s1e01/clip-01/clip01-aligned.srt \
+            --receipt output/s1e01/clip-01/video-receipt.json
+          END=$(date +%s)
+          echo "elapsed_seconds=$((END-T1))" >> "$GITHUB_OUTPUT"
+      - name: Extract and validate exactly 277 Clip 02 dialogue words
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          mkdir -p output/s1e01/clip-02
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          p=Path("output/s1e01/clip-02/script.md")
+          text=p.read_text(encoding="utf-8")
+          block=text.split("## Dialogue",1)[1].split("## Production constraints",1)[0]
+          turns=[]
+          for line in block.splitlines():
+              m=re.match(r"^\*\*[^*]+:\*\*\s*(.+)$",line.strip())
+              if m: turns.append(m.group(1).strip())
+          dialogue="\n".join(turns)
+          count=len(re.findall(r"\b[\w’'-]+\b",dialogue))
+          Path("output/s1e01/clip-02/dialogue.txt").write_text(dialogue+"\n",encoding="utf-8")
+          receipt={"source":str(p),"spoken_word_count":count,"required_word_count":277,"status":"READY_FOR_TTS" if count==277 else "BLOCKED"}
+          Path("output/s1e01/clip-02/dialogue-validation.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps(receipt,indent=2))
+          if count!=277: raise SystemExit("CLIP02_WORD_COUNT_MISMATCH")
+          PY
+      - name: Generate Clip 02 REAL MOSS voice WAV
+        id: clip2tts
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          T2=$(date +%s)
+          echo "CLIP2_TTS_START=$T2" >> "$GITHUB_ENV"
+          python pipeline/tts_moss.py \
+            --text "$(cat output/s1e01/clip-02/dialogue.txt)" \
+            --output output/s1e01/clip-02/clip-02.wav \
+            --receipt output/s1e01/clip-02/moss-tts-receipt.json
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          import soundfile as sf
+          p=Path("output/s1e01/clip-02/clip-02.wav")
+          info=sf.info(str(p))
+          assert info.format=="WAV" and info.samplerate==48000 and info.channels==2, info
+          r=json.loads(Path("output/s1e01/clip-02/moss-tts-receipt.json").read_text())
+          r["sha256"]=hashlib.sha256(p.read_bytes()).hexdigest()
+          r["duration_seconds"]=info.duration
+          r["sample_rate_hz"]=info.samplerate
+          r["channels"]=info.channels
+          Path("output/s1e01/clip-02/moss-tts-receipt.json").write_text(json.dumps(r,indent=2)+"\n")
+          print(json.dumps(r,indent=2))
+          PY
+      - name: Forced-align Clip 02 and render 1080p temporary video
+        id: clip2render
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          /tmp/align-env/bin/python pipeline/whisperx_forced_align.py \
+            --audio output/s1e01/clip-02/clip-02.wav \
+            --script output/s1e01/clip-02/script.md \
+            --output output/s1e01/clip-02/clip02-aligned.srt \
+            --receipt output/s1e01/clip-02/subtitle-alignment.json
+          python pipeline/video_gen.py \
+            --audio output/s1e01/clip-02/clip-02.wav \
+            --output output/s1e01/clip-02/clip02.mp4 \
+            --text "S1E01 Clip 02 — The Missing Index" \
+            --stills-dir output/s1e01/clip-02/stills \
+            --duration 136.72 --exact-audio-duration \
+            --srt output/s1e01/clip-02/clip02-aligned.srt \
+            --receipt output/s1e01/clip-02/video-receipt.json
+          END=$(date +%s)
+          echo "elapsed_seconds=$((END-CLIP2_TTS_START))" >> "$GITHUB_OUTPUT"
+      - name: Finalize QC, rights receipt, and clip time log
+        if: always()
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          python pipeline/step6_finalize.py \
+            --clip1-elapsed "\${{ steps.clip1align.outputs.elapsed_seconds || '0' }}" \
+            --clip2-elapsed "\${{ steps.clip2render.outputs.elapsed_seconds || '0' }}" \
+            --clip2-wav-hash "$(sha256sum output/s1e01/clip-02/clip-02.wav 2>/dev/null | cut -d' ' -f1 || true)"
+      - name: Upload Step 6 videos and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s1e01-step6-clip01-qc-clip02-production
+          path: |
+            output/s1e01/clip-01/
+            output/s1e01/clip-02/
+            docs/rights-evidence.md
+            docs/rights-evidence.json
+            docs/licenses/
+            docs/step5-clip01-video-log.md
+            docs/s1e01-time-log.md
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit Step 6 outputs to production branch only
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/s1e01/clip-01 output/s1e01/clip-02 docs/rights-evidence.md docs/rights-evidence.json docs/licenses docs/step5-clip01-video-log.md docs/s1e01-time-log.md
+          if git diff --cached --quiet; then
+            echo "No Step 6 outputs to commit."
+          else
+            git commit -m "media: forced-align Clip 01 and produce Clip 02 [skip ci]"
+            git push origin HEAD:production/s1e01-draft-clips
+          fi
