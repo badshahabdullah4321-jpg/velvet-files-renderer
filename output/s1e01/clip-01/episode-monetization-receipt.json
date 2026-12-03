@@ -1,0 +1,46 @@
+{
+  "episode_id": "S1E01",
+  "clip_id": "S1E01-C01",
+  "status": "DRAFT-NEEDS-FIX",
+  "final_publish_authorized": false,
+  "source": {
+    "kind": "newly_authored_proposal_based_draft",
+    "proposal": "docs/story-revision/series-story-revision-v1.md",
+    "canonical_original_screenplay": "MISSING_NOT_RECOVERED"
+  },
+  "checks": {
+    "original_script": {
+      "status": "DRAFT_ONLY",
+      "evidence": "Newly authored script segment; not recovered or locked screenplay."
+    },
+    "ai_disclosure": {
+      "status": "YES",
+      "required_disclosure": "AI-generated voice and visuals; disclose synthetic/altered content on eventual YouTube upload."
+    },
+    "licensed_assets_only": {
+      "status": "NOT_VERIFIED",
+      "evidence": "No rendered assets or complete asset-rights receipts yet."
+    },
+    "no_real_person_clone": {
+      "status": "NOT_RUN",
+      "evidence": "No voice generated; no reference voice approved or supplied."
+    },
+    "no_sensitive_advice": {
+      "status": "PASS",
+      "evidence": "Clip contains fictional suspense drama and no sensitive advice."
+    }
+  },
+  "media": {
+    "video": "NOT_GENERATED",
+    "voice": "NOT_GENERATED",
+    "subtitles": "PROVISIONAL_TIMECODES_ONLY",
+    "mix": "NOT_GENERATED",
+    "qc": "NOT_RUN"
+  },
+  "publish_gate": "FAIL_CLOSED_UNTIL_ALL_CHECKS_PASS",
+  "notes": [
+    "Continue with next clip despite this clip's draft gate failure.",
+    "Do not publish this clip.",
+    "Do not mark PASS without actual media, hashes, QC and rights evidence."
+  ]
+}
