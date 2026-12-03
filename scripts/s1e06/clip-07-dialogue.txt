@@ -1,34 +1,61 @@
-# S01E06 — Clip 07: The Cost of Silence
+ELIAS: Can we close the fourth record now?
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Helena's preserved messages show the Circle monitored family links and timed its pressure deliberately.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+NADIA: Not yet. A matching reference is not a produced record.
 
-## Dialogue
+MARCO: What else do we need to close it?
 
-**Felix Cross:** Helena's preserved messages show the Circle monitored family links and timed its pressure deliberately.
+PETER HALES: A source record, a holder, and a verification. We have only a matching code.
 
-**Helena Cross:** We need to separate what we know from what we suspect.
+NADIA: The matching code is one fact. One fact does not close a record.
 
-**Isabella Rourke:** Then show me the source, not the conclusion.
+ELIAS: Then what is the status?
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+NADIA: The status is open, with a matching reference. That is the exact status.
 
-**Felix Cross:** A testable lead is not permission to put anyone at risk.
+MARCO: Open, with a match.
 
-**Helena Cross:** Agreed. Preserve the original, record the time, and get independent confirmation.
+PETER HALES: Open, with a match, no holder, no custody proof.
 
-**Isabella Rourke:** And if the record contradicts us?
+ELIAS: Can we write the status down?
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+NADIA: Yes. Fourth reference, open, matching code found in note and catalogue, holder missing, custody missing.
 
-**Felix Cross:** There is one more consequence we have not dealt with yet.
+MARCO: Two sources, one match.
 
-**Helena Cross:** Say it plainly.
+PETER HALES: Two sources, one match, same rule. Evidence first.
 
-**Isabella Rourke:** Someone has already reacted to the fact that we are asking questions.
+ELIAS: And the other records?
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+NADIA: The other records stay open. One open entry does not block the next search.
+
+MARCO: So we move on to the fifth?
+
+PETER HALES: Not yet. We finish the fourth entry first, then we list the fifth.
+
+ELIAS: What does finish mean here?
+
+NADIA: Finish means write the entry, seal the queries, and mark the fourth as open with a match.
+
+MARCO: Not closed, just recorded.
+
+PETER HALES: Recorded, not closed. A recorded entry is honest. A closed entry needs proof.
+
+ELIAS: Can we preserve the entry?
+
+NADIA: Preserved. The entry is sealed and dated, with the fourth code.
+
+MARCO: So the fourth is preserved.
+
+PETER HALES: The fourth is preserved as an open entry. That is the archive rule.
+
+ELIAS: And if a new source appears?
+
+NADIA: Then we compare it one by one to the fourth code, and update the entry if it matches.
+
+MARCO: One at a time.
+
+PETER HALES: One verified reference at a time.
+
+ELIAS: Can we check the audit copy now?
+
+NADIA: Yes. The audit copy is checked, the catalogue is checked, and the receipt is checked. Three sources.
