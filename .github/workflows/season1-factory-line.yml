@@ -2,17 +2,6 @@ name: S1E01 Factory Line — isolated episode run
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - production/s1e01-draft-clips
-    paths:
-      - "scripts/**"
-      - "pipeline/season1_factory.py"
-      - "pipeline/video_gen.py"
-      - "pipeline/tts_moss.py"
-      - "pipeline/whisperx_forced_align.py"
-      - "pipeline/verify_moss_rights.py"
-      - ".github/workflows/season1-factory-line.yml"
 
 permissions:
   contents: write
@@ -20,7 +9,7 @@ permissions:
 
 concurrency:
   group: s1e01-factory-line
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   factory-line:
@@ -85,12 +74,12 @@ jobs:
           print("MOSS rights evidence: VERIFIED")
           PY
 
-      - name: Run S1E01 only — no later episode may start
+      - name: Run real threaded S1E01 queue factory only — no later episode may start
         id: production
         shell: bash -el {0}
         run: |
           set -euo pipefail
-          python pipeline/season1_factory.py --start-episode 1 --end-episode 1 --align-python "$(conda run -n align which python | tail -n 1)"
+          python pipeline/factory_line.py --episode S1E01 --align-python "conda run -n align python" --moss-python "conda run -n moss python" --resolution 720p
 
       - name: Prepare approved episodes for Dropbox delivery
         if: success()
