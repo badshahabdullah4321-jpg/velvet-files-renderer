@@ -1,0 +1,14 @@
+{
+  "status": "NEEDS FIX",
+  "script": "output/s1e01/clip-02/script.md",
+  "voice_wav": "output/s1e01/clip-02/clip-02.wav",
+  "mixed_wav": "output/s1e01/clip-02/clip-02-mixed.wav",
+  "mp4": "output/s1e01/clip-02/clip02.mp4",
+  "srt": "output/s1e01/clip-02/clip02-aligned.srt",
+  "alignment_receipt": "output/s1e01/clip-02/subtitle-alignment.json",
+  "error": "Step 6 Apache-2.0 license/model hash proof unavailable",
+  "elapsed_seconds": 0,
+  "video_type": "TEMP stills + MOSS narration + FFmpeg; not AI-generated motion video",
+  "human_review": "PENDING",
+  "publish_approved": false
+}
