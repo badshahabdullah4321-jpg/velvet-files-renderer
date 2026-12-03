@@ -1,11 +1,11 @@
 {
   "receipt_type": "VELVET_CLIP01_PRODUCTION_RUN_V1",
-  "status": "TEMP_VIDEO_RENDERED",
-  "started_utc": "2026-12-03T10:23:04.712413+00:00",
-  "finished_utc": "2026-12-03T10:23:20.260718+00:00",
-  "elapsed_seconds": 15.548,
-  "elapsed_minutes": 0.259,
-  "episode_time_estimate_minutes_x9": 2.332,
+  "status": "FAILED",
+  "started_utc": "2026-12-03T11:12:34.023825+00:00",
+  "finished_utc": "2026-12-03T11:12:34.054609+00:00",
+  "elapsed_seconds": 0.031,
+  "elapsed_minutes": 0.001,
+  "episode_time_estimate_minutes_x9": null,
   "voice_preset": "Adam",
   "dialogue": "Adrian Vale. Signature required.",
   "media": {
@@ -20,8 +20,8 @@
       "sha256": "dc473e1bb530e2296b60097cc521929ed46a3ab0efff9b491dd71a3fc9abb41e"
     }
   },
-  "error": null,
-  "video_classification": "TEMP VIDEO - stills + audio",
+  "error": "CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'pipeline/tts_moss.py', '--text', 'Adrian Vale. Signature required.', '--output', 'output/s1e01/clip01.wav', '--voice', 'Adam', '--receipt', 'output/s1e01/clip01-tts-receipt.json']' returned non-zero exit status 2.",
+  "video_classification": "NOT_RENDERED",
   "ai_video_generated": false,
   "watermark_scan": "NOT_RUN",
   "human_review": "PENDING",
