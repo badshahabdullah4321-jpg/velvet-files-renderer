@@ -1,0 +1,48 @@
+name: MOSS TTS Step 1 Smoke Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - production/s1e01-draft-clips
+
+jobs:
+  moss-tts-step1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: moss
+          python-version: "3.11"
+          channels: conda-forge
+          conda-remove-defaults: "true"
+      - name: Install official dependencies and source
+        shell: bash -el {0}
+        run: |
+          conda install -y pynini=2.1.6.post1
+          python -m pip install --no-cache-dir -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
+          python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
+      - name: Download official Hugging Face ONNX weights and hash
+        shell: bash -el {0}
+        run: |
+          mkdir -p models output/test
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download("OpenMOSS-Team/MOSS-TTS-Nano-100M-ONNX", local_dir="models/MOSS-TTS-Nano-100M-ONNX")
+          snapshot_download("OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX", local_dir="models/MOSS-Audio-Tokenizer-Nano-ONNX")
+          PY
+          find models -type f ! -path '*/.cache/*' -print0 | sort -z | xargs -0 sha256sum | tee output/test/model-weights-sha256.txt
+      - name: Generate and verify exact test WAV
+        shell: bash -el {0}
+        run: |
+          set -o pipefail
+          python pipeline/tts_moss.py --text "This is a test for The Velvet Files, Clip One." --output output/test/test-moss.wav 2>&1 | tee output/test/tts-moss-ci.log
+          python -c "import soundfile as sf; i=sf.info('output/test/test-moss.wav'); assert i.samplerate==48000 and i.channels==2, i; print('WAV_VERIFIED=YES', i)"
+          sha256sum output/test/test-moss.wav | tee output/test/test-moss-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moss-tts-step1-evidence
+          path: output/test/
