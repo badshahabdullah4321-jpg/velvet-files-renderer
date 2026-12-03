@@ -1,34 +1,67 @@
-# S01E05 — Clip 07: The Human Key
+# S1E05 — Clip 07: The Third Record Verdict
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Felix tests the method against a harmless sample and discovers a discrepancy in the modern record.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+**Status:** User-supplied dialogue; spoken word count stated by user: 285.
 
 ## Dialogue
 
-**Isabella Rourke:** Felix tests the method against a harmless sample and discovers a discrepancy in the modern record.
+NADIA: Let us decide what the third record gave us.
 
-**Dr. Elara Saye:** We need to separate what we know from what we suspect.
+ELIAS: Did we produce the third record?
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+NADIA: No. We produced a matching reference, a preserved catalogue line, and preserved queries.
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+MARCO: Three items, not a record.
 
-**Isabella Rourke:** A testable lead is not permission to put anyone at risk.
+PETER HALES: Three verified items, zero invented names, zero tampering claims.
 
-**Dr. Elara Saye:** Agreed. Preserve the original, record the time, and get independent confirmation.
+ELIAS: Can we call the third record verified?
 
-**Adrian Vale:** And if the record contradicts us?
+NADIA: No. A verified reference is not a verified record. The record itself is still missing.
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+MARCO: So the third record stays open?
 
-**Isabella Rourke:** There is one more consequence we have not dealt with yet.
+PETER HALES: It stays open until the source record is produced and verified.
 
-**Dr. Elara Saye:** Say it plainly.
+ELIAS: What did we prove today?
 
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
+NADIA: We proved that a reference code matches across the note and the catalogue. We proved nothing about custody.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+MARCO: A match, not a transfer.
+
+PETER HALES: A match, not a transfer, not a forgery, not a mistake. The cause is still open.
+
+ELIAS: Could the third record be inside X-14?
+
+NADIA: The note does not say where it lives. The location is still missing.
+
+MARCO: And R-7?
+
+PETER HALES: R-7 still applies. Two authorized signatures are still required to open X-14.
+
+ELIAS: So we do not open X-14 today.
+
+NADIA: We do not open X-14 today. We search the permitted fields only.
+
+MARCO: And the witness?
+
+PETER HALES: The witness identity is missing. The ledger existence is still missing. The credential owner is still missing.
+
+ELIAS: Nothing closed, but nothing invented.
+
+NADIA: Nothing closed, nothing invented. That is a clean result.
+
+MARCO: One reference verified, one record still open.
+
+PETER HALES: One verified reference at a time. That is how the archive works.
+
+ELIAS: Can we write down the three items for the next team?
+
+NADIA: Item one, catalogue line preserved. Item two, queries preserved. Item three, earlier note preserved.
+
+MARCO: And what is missing for the record itself?
+
+PETER HALES: Source, holder, signature, and location. Four items, zero confirmed.
+
+ELIAS: Four items, zero confirmed, same rule.
+
+NADIA: Same rule. Evidence first, no names.
