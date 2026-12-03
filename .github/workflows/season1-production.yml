@@ -1,8 +1,5 @@
 name: Season 1 unattended production order
 on:
-  push:
-    branches: [production/s1e01-draft-clips]
-    paths: [.github/workflows/season1-production.yml]
   workflow_dispatch:
 permissions:
   contents: write
