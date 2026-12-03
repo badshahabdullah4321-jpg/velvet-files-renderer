@@ -1,86 +1,61 @@
-# S1E01 — Clip 01: The Delivery
+NADIA: This is the sealed file. We do not open it.
 
-**Status:** NEWLY AUTHORED DIALOGUE, INSPIRED BY PROPOSAL, NOT PROPOSAL TRANSCRIPT
-**Draft type:** Newly authored production draft; not canon-locked.
-**Target duration:** Approximately 02:00
-**Spoken dialogue word count:** 277 (pipeline counting rule: words matched by `\\b[\\w’'-]+\\b`)
+ELIAS: Why show us a file we cannot open?
 
-## Scene
+NADIA: Because the file exists, and the seal exists. That is the fact we start from.
 
-**INT. ADRIAN'S APARTMENT — NIGHT**
+MARCO: What is inside the file?
 
-Rain taps against the high windows. Adrian Vale stands at his desk with a compact burgundy box. A courier waits at the open doorway. Adrian keeps one hand on the door and studies the delivery device. After signing, he carries the box beneath the desk lamp and lifts its lid. The first interior reveal is reserved for this moment: six wells, one matte-black card in the first well, and five empty wells. Isabella speaks by phone; she is not shown.
+PETER HALES: I cannot tell you what is inside. My role is gatekeeper, not opener.
 
-## Dialogue
+NADIA: The file is X-14. X-14 is the central sealed case. The case is closed until the rule is met.
 
-**ADRIAN:** You said signature required. You didn't say the delivery would come without a sender.
+ELIAS: What is the rule?
 
-**COURIER:** The instruction was simple: deliver the box, obtain your signature, leave.
+NADIA: The rule is R-7. R-7 needs two authorized signatures to open X-14.
 
-**ADRIAN:** And if I refuse?
+MARCO: Two signatures? Who signs?
 
-**COURIER:** Then I record that you refused it. The decision stays yours.
+PETER HALES: Two authorized signatures, from the authorized list. No names are given.
 
-**ADRIAN:** You don't know what's inside.
+ELIAS: Where is X-14 kept?
 
-**COURIER:** I was told not to inspect it.
+NADIA: X-14 is kept in H-06. H-06 is the archive vault.
 
-**ADRIAN:** A stranger brings this package, knows my name, and makes it my problem without offering any explanation.
+MARCO: Can we see H-06?
 
-**COURIER:** I know the address and the name printed on the device. Nothing more.
+PETER HALES: You can see the vault door. You cannot see inside the vault.
 
-**ADRIAN:** Who entered the delivery?
+NADIA: The vault is closed. The file is sealed. The rule is clear.
 
-**COURIER:** That information isn't available to me.
+ELIAS: What do we know about the witness?
 
-**ADRIAN:** Is that an answer you practice, or is it the only one you're allowed to give?
+NADIA: Witness identity missing. We do not have a verified witness name.
 
-**COURIER:** It's the only answer I have.
+MARCO: What about the ledger?
 
-**ADRIAN:** Look at me. Have you delivered one of these before?
+PETER HALES: Ledger existence still missing. We have no verified ledger.
 
-**COURIER:** No.
+ELIAS: And the credential?
 
-**COURIER:** Please sign on the line.
+NADIA: Credential owner still missing. We have no verified owner.
 
-**ADRIAN:** There. Now tell whoever sent you that I want a name, not another message.
+MARCO: So three facts are missing?
 
-**COURIER:** I wasn't given a contact.
+PETER HALES: Three facts are missing, and six records identities are missing. Do not invent them.
 
-**ADRIAN:** Of course you weren't.
+ELIAS: What do we have then?
 
-**ADRIAN:** Six wells. One matte-black card. Five spaces remain empty.
+NADIA: We have a sealed file, a rule, a vault, and a gatekeeper. That is enough to start.
 
-**ISABELLA (PHONE):** Don't touch the card again.
+MARCO: One file, one rule, one vault.
 
-**ADRIAN:** I haven't touched it. I only lifted the lid.
+PETER HALES: One file, one rule, one vault, one gatekeeper. Evidence first.
 
-**ISABELLA (PHONE):** Then close it. Step away from the desk. Tell me exactly what was written on the outside.
+ELIAS: Can we preserve what we have?
 
-**ADRIAN:** Nothing. That's the point. It arrived with my name and no explanation.
+NADIA: Preserved. The seal, the rule, and the vault are recorded, and the missing facts are marked missing.
 
-**ISABELLA (PHONE):** That isn't an explanation. It's a warning.
+MARCO: Missing stays missing.
 
-**ADRIAN:** You sound as if you recognize it.
-
-**ISABELLA (PHONE):** I recognize the method. I don't know who is using it this time.
-
-**ADRIAN:** This time? Isabella, what aren't you telling me?
-
-**ISABELLA (PHONE):** I'm telling you not to make the next decision alone. Keep the box closed and wait for me.
-
-**ADRIAN:** You have ten minutes. After that, I'm finding out who sent it.
-
-**ISABELLA (PHONE):** Adrian, don't—
-
-**ADRIAN:** The line is already dead.
-
-## Production constraints
-
-- Box color: burgundy `#5A0E1B`; six wells; one matte-black card in well 1; five empty wells.
-- SH08 is the first interior reveal. Do not show the inside or card before SH08.
-- No yellow, brass, extra cards, readable card text, logos, or added insignia.
-- Victor Sable does not appear in Scene 1.
-- Isabella is heard by phone only; do not show her face.
-- Courier remains unidentified and non-distinctive.
-- This is newly authored dialogue inspired by proposal story beats, not a transcript from the proposal.
+PETER HALES: Missing stays missing until a source is produced.
