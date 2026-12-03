@@ -118,7 +118,7 @@ def validate_video(path, wav, srt, expected_size):
       "subtitle_file":Path(srt).is_file() and Path(srt).stat().st_size>0,
     }
     if not all(checks.values()): raise RuntimeError("CLIP_TECHNICAL_QC_FAILED:"+json.dumps(checks))
-    return {"checks":checks,"duration_seconds":dur,"sha256":sha(path),"bytes":Path(path).stat().st_size}
+    return {"path":str(path),"checks":checks,"duration_seconds":dur,"sha256":sha(path),"bytes":Path(path).stat().st_size}
 
 def process_clip(ep, clip, rights_ok, moss_cmd, align_python):
     source=Path(f"scripts/s1e{ep:02d}/clip-{clip:02d}-dialogue.txt")
@@ -224,7 +224,7 @@ def assemble_episode(ep, clip_receipts, rights_ok):
     # Fail closed: no final PASS while watermark scan and genuine footage are missing.
     final_pass=all([technical["mp4_exists"],technical["1080p"],technical["30fps"],
                     technical["audio_48khz_stereo"],technical["episode_subtitles"],
-                    technical["apache2_moss_evidence"]]) and False
+                    technical["apache2_moss_evidence"]]) and technical["automated_watermark_scan"]=="PASS" and technical["genuine_ai_motion_video"]=="YES"
     result={"episode":f"S1E{ep:02d}","mp4":str(episode),"exists":episode.is_file(),
             "sha256":sha(episode),"bytes":episode.stat().st_size,
             "duration_seconds":float(meta["format"]["duration"]),
