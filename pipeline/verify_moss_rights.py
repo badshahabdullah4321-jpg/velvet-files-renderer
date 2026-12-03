@@ -32,7 +32,7 @@ def main():
         license_id=card.get("license")
         if license_id!="apache-2.0":
             raise SystemExit(f"HF_MODEL_LICENSE_NOT_APACHE_2:{model_id}:{license_id}")
-        local=Path(snapshot_download(repo_id=model_id,revision=info.sha,local_dir=f"models/rights-{model_id.split('/')[-1]}"))
+        local=Path(snapshot_download(repo_id=model_id,revision=info.sha,local_dir=f"models/{model_id.split('/')[-1]}"))
         files=[]
         for p in sorted(local.rglob("*")):
             if p.is_file() and (p.suffix.lower() in {".onnx",".data",".safetensors",".bin",".pt",".pth"}):
