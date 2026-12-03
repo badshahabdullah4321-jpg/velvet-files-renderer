@@ -1,34 +1,59 @@
-# S01E07 — Clip 03: The Circle
+MARCO: How do we search for the fifth record?
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Rhea refuses the unlawful instruction and orders a safer perimeter without exposing the witness.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+NADIA: The same way we searched for the fourth. One query at a time, one result at a time.
 
-## Dialogue
+ELIAS: What is query one?
 
-**Nadia Chen:** Rhea refuses the unlawful instruction and orders a safer perimeter without exposing the witness.
+NADIA: Query one, fifth reference code only, in the permitted catalogue fields.
 
-**Isabella Rourke:** We need to separate what we know from what we suspect.
+MARCO: And query two?
 
-**Rhea Mercer:** Then show me the source, not the conclusion.
+PETER HALES: Query two, fifth reference code plus any date field, if a date field exists.
 
-**Lucien Krell:** The source is incomplete, but it gives us a testable next step.
+ELIAS: Does a date field exist for the fifth?
 
-**Nadia Chen:** A testable lead is not permission to put anyone at risk.
+NADIA: The note does not list a date field for the fifth. The date is still missing.
 
-**Isabella Rourke:** Agreed. Preserve the original, record the time, and get independent confirmation.
+MARCO: So query two cannot run?
 
-**Rhea Mercer:** And if the record contradicts us?
+PETER HALES: Query two waits until a date field is produced. We do not invent a date.
 
-**Lucien Krell:** Then we correct our account. We do not bend evidence to fit the story.
+ELIAS: And query three?
 
-**Nadia Chen:** There is one more consequence we have not dealt with yet.
+NADIA: Query three, audit reference field only, for any line that mentions the fifth code.
 
-**Isabella Rourke:** Say it plainly.
+MARCO: Three queries, one waiting.
 
-**Rhea Mercer:** Someone has already reacted to the fact that we are asking questions.
+PETER HALES: Three queries, one waiting, same rule. Evidence first.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+ELIAS: Can we preserve the queries?
+
+NADIA: Preserved. The queries are sealed and dated, with the fifth reference code.
+
+MARCO: So the search is honest.
+
+PETER HALES: The search is honest because it is limited. A limited search cannot invent a record.
+
+ELIAS: And if all queries return nothing?
+
+NADIA: Then we report no result in that catalogue, and the fifth reference stays open.
+
+MARCO: Silence is not proof.
+
+PETER HALES: Silence is not proof in either direction.
+
+ELIAS: And if one query returns a result?
+
+NADIA: Then we verify that one result against the fifth reference, one by one.
+
+MARCO: One at a time.
+
+PETER HALES: One verified reference at a time. That is how the archive works.
+
+ELIAS: Can we also check the receipt copy for the fifth code?
+
+NADIA: Yes. The receipt copy is checked, the catalogue is checked, and the audit copy is checked. Three sources, one code.
+
+MARCO: And if none of the three mention it?
+
+PETER HALES: Then we report no match, and the fifth reference stays open.
