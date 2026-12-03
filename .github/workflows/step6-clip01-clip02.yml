@@ -68,6 +68,7 @@ jobs:
           git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
           python -m pip install --no-cache-dir -r requirements.txt
           python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
+          python -m pip install --no-cache-dir Pillow
           python pipeline/verify_moss_rights.py
       - name: Forced-align Clip 01 dialogue to Step 4 WAV and re-render
         id: clip1align
@@ -205,5 +206,7 @@ jobs:
             echo "No Step 6 outputs to commit."
           else
             git commit -m "media: forced-align Clip 01 and produce Clip 02 [skip ci]"
+            git fetch origin production/s1e01-draft-clips
+            git rebase origin/production/s1e01-draft-clips
             git push origin HEAD:production/s1e01-draft-clips
           fi
