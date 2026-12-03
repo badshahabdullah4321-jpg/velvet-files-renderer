@@ -1,0 +1,93 @@
+name: S1E01 Clip 01 — MOSS + TEMP stills video
+on:
+  push:
+    branches:
+      - production/s1e01-draft-clips
+    paths:
+      - "pipeline/**"
+      - "output/s1e01/**"
+      - "docs/s1e01-proposal-source.md"
+      - ".github/workflows/clip01-production.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: s1e01-clip01-production
+  cancel-in-progress: false
+jobs:
+  clip01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/s1e01-draft-clips
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install MOSS ONNX CPU runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.0+cpu torchaudio==2.7.0+cpu
+          python -m pip install --no-cache-dir "numpy<2" sentencepiece "onnxruntime>=1.20,<2" "huggingface_hub==0.36.2" "Pillow>=10,<12"
+      - name: Fetch pinned official MOSS-TTS-Nano source
+        run: |
+          git clone https://github.com/OpenMOSS/MOSS-TTS-Nano.git MOSS-TTS-Nano
+          git -C MOSS-TTS-Nano checkout dc75ef90620157bc73cd2950614c79b4eba3ee01
+          test -f MOSS-TTS-Nano/onnx_tts_runtime.py
+      - name: Generate actual MOSS WAV and temporary stills/audio/subtitle MP4
+        id: render
+        run: |
+          python pipeline/clip01_runner.py --voice Adam --text "Adrian Vale. Signature required." --duration 10
+      - name: Upload generated media and receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s1e01-clip01-temp-video-and-receipts
+          path: |
+            output/s1e01/
+            docs/s1e01-time-log.md
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Save actual generated media and receipts to this production branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/s1e01 docs/s1e01-time-log.md
+          if git diff --cached --quiet; then
+            echo "No generated files or receipts to commit."
+          else
+            git commit -m "media: record Clip 01 TTS and temporary render attempt [skip ci]"
+            git push origin HEAD:production/s1e01-draft-clips
+          fi
+  wan21-split-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/s1e01-draft-clips
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe no-cost Wan2.1 1.3B split runtime availability
+        run: python pipeline/wan21_split_probe.py --report output/s1e01/wan21-split-probe.json
+      - name: Upload Wan2.1 probe receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wan21-split-probe
+          path: output/s1e01/wan21-split-probe.json
+          if-no-files-found: warn
+          retention-days: 30
