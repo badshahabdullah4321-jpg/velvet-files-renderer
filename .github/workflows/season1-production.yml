@@ -172,9 +172,13 @@ jobs:
             echo "- Dropbox: checked in optional upload step"
             echo "- No publish approval; no merge"
           } >> "$REPORT"
+          if [ "$NEEDS" -gt 0 ]; then
+            echo "Production incomplete: $NEEDS item(s) need fixes; signaling fallback."
+            exit 1
+          fi
 
       - name: Optional GitLab fallback dispatch
-        if: always()
+        if: always() && (steps.production.outcome == 'failure' || steps.setup.outcome == 'failure')
         continue-on-error: true
         env:
           GITLAB_TRIGGER_TOKEN: ${{ secrets.GITLAB_TRIGGER_TOKEN }}
