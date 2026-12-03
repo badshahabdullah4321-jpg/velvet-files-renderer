@@ -297,7 +297,7 @@ class FactoryLine:
                 corrected.append(meta["clip_id"])
                 clip_number = expected_order
                 clip_paths(clip_number)["metadata"].write_text(
-                    json.dumps(meta, indent=2) + "\\n", encoding="utf-8")
+                    json.dumps(meta, indent=2) + "\n", encoding="utf-8")
         if [m.get("clip_order") for m in records] != list(range(1, 10)):
             raise RuntimeError("ASSEMBLY_CLIP_ORDER_INVALID")
         for meta in records:
