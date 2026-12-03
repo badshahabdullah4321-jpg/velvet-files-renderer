@@ -84,17 +84,21 @@ def main()->int:
     p=argparse.ArgumentParser(description="Render a temporary stills+audio clip; not AI video")
     p.add_argument("--audio",required=True,type=Path); p.add_argument("--output",required=True,type=Path)
     p.add_argument("--text",required=True); p.add_argument("--stills-dir",required=True,type=Path)
-    p.add_argument("--duration",type=float,default=10.0); p.add_argument("--receipt",type=Path,default=None)
+    p.add_argument("--duration",type=float,default=10.0); p.add_argument("--receipt",type=Path,default=None); p.add_argument("--srt",type=Path,default=None); p.add_argument("--exact-audio-duration",action="store_true")
     a=p.parse_args()
     if not a.audio.is_file(): raise SystemExit(f"AUDIO_NOT_FOUND:{a.audio}")
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"): raise SystemExit("FFMPEG_OR_FFPROBE_MISSING")
     with wave.open(str(a.audio),"rb") as w: audio_duration=w.getnframes()/float(w.getframerate())
-    duration=max(float(a.duration),audio_duration+0.5)
+    duration=audio_duration if a.exact_audio_duration else max(float(a.duration),audio_duration+0.5)
     a.output.parent.mkdir(parents=True,exist_ok=True); a.stills_dir.mkdir(parents=True,exist_ok=True)
     make_stills(a.stills_dir)
     srt=a.output.with_suffix(".srt")
-    cue_end=min(duration,max(0.8,audio_duration))
-    srt.write_text("1\n"+stamp(0.25)+" --> "+stamp(cue_end)+"\n"+a.text.strip()+"\n",encoding="utf-8")
+    if a.srt is not None:
+        if not a.srt.is_file(): raise SystemExit(f"SUBTITLE_FILE_NOT_FOUND:{a.srt}")
+        shutil.copyfile(a.srt,srt)
+    else:
+        cue_end=min(duration,max(0.8,audio_duration))
+        srt.write_text("1\n"+stamp(0.25)+" --> "+stamp(cue_end)+"\n"+a.text.strip()+"\n",encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="clip01-slideshow-") as td:
         listing=Path(td)/"stills.txt"
         rows=[]
