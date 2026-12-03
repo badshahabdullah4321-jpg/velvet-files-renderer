@@ -1,6 +1,9 @@
 name: S1E01 Factory Line — isolated episode run
 
 on:
+  push:
+    branches:
+      - production/s1e01-draft-clips
   workflow_dispatch:
 
 permissions:
