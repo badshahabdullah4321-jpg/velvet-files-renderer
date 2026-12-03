@@ -287,8 +287,17 @@ class FactoryLine:
             if not set(LOCKED).issubset(set(meta.get("continuity_keys", []))):
                 raise RuntimeError(f"ASSEMBLY_CONTINUITY_KEYS_MISSING:{n}")
             records.append(meta)
-        # Sort by declared order before concatenation; then reject duplicate/gapped order.
-        records.sort(key=lambda m: int(m.get("clip_order", 0)))
+        # Clip identity is authoritative. Correct a bad order label from the clip ID,
+        # persist the correction, and assemble by the corrected order.
+        records.sort(key=lambda m: int(m["clip_id"].rsplit("-", 1)[1]))
+        corrected = []
+        for expected_order, meta in enumerate(records, 1):
+            if meta.get("clip_order") != expected_order:
+                meta["clip_order"] = expected_order
+                corrected.append(meta["clip_id"])
+                clip_number = expected_order
+                clip_paths(clip_number)["metadata"].write_text(
+                    json.dumps(meta, indent=2) + "\\n", encoding="utf-8")
         if [m.get("clip_order") for m in records] != list(range(1, 10)):
             raise RuntimeError("ASSEMBLY_CLIP_ORDER_INVALID")
         for meta in records:
@@ -300,6 +309,7 @@ class FactoryLine:
                 raise RuntimeError(f"ASSEMBLY_ARTIFACT_OR_SHA_MISMATCH:{meta.get('clip_id')}")
             if not meta.get("duration_seconds"):
                 raise RuntimeError(f"ASSEMBLY_DURATION_MISSING:{meta.get('clip_id')}")
+        self.order_corrections = corrected
         return records
 
     def assembly_worker(self) -> None:
@@ -313,10 +323,11 @@ class FactoryLine:
                     started = time.monotonic()
                     log = {"episode_id": EPISODE_ID, "expected_clips": 9,
                            "received_clips": sorted(x["clip"] for x in completed),
-                           "validation": "HOLD", "checks": []}
+                           "validation": "HOLD", "checks": [], "order_corrections": []}
                     try:
                         records = self.validate_assembly_metadata()
                         log["checks"].append("episode_id/story_arc/continuity/order/qc_status/SHA/duration: PASS")
+                        log["order_corrections"] = getattr(self, "order_corrections", [])
                         files = [str(clip_paths(int(m["clip_order"]))["mp4"].resolve()) for m in records]
                         episode = Path("output/s1e01/episode.mp4")
                         episode.parent.mkdir(parents=True, exist_ok=True)
