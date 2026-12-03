@@ -5,7 +5,7 @@
 **Status:** TEMP VIDEO PILOT GENERATED; full 2-minute clip and AI video remain outstanding.
 
 ## Blocker 1 — MOSS-TTS-Nano runtime
-<badge>RESOLVED FOR PILOT</badge>
+**RESOLVED FOR PILOT**
 - Created `pipeline/tts_moss.py` with `--text` and `--output` arguments.
 - Uses official OpenMOSS ONNX CPU runtime, pinned source commit `dc75ef90620157bc73cd2950614c79b4eba3ee01`.
 - Actual Clip 01 test line: “Adrian Vale. Signature required.”
@@ -15,14 +15,14 @@
 - Voice preset Adam is generic output only; NOT APPROVED AS A LOCKED CHARACTER VOICE.
 
 ## Blocker 2 — proposal recovery
-<badge>RESOLVED</badge>
+**RESOLVED**
 - Found `docs/story-revision/series-story-revision-v1.md` on GitLab `main`, `production/s1e01-draft-clips` and `fix/automation-16char-qwen48khz`.
 - Source commit: `2f3735a209d201ae8c524c726fa113a0b0a84bdb`.
 - Exact proposal body saved in `docs/s1e01-proposal-source.md`; reconciliation details in `docs/s1e01-proposal-reconciliation.md`.
 - Clip 01 script is newly authored from the proposal's S01E01 Act I; it is PROPOSAL-BASED DRAFT, NOT CANON-LOCKED, NOT RECOVERED. The missing original screenplay is still missing.
 
 ## Blocker 3 — video runtime
-<badge>RESOLVED FOR TEMP STILL-BASED PILOT ONLY</badge>
+**RESOLVED FOR TEMP STILL-BASED PILOT ONLY**
 - Created `pipeline/video_gen.py` using Pillow + FFmpeg.
 - Actual MP4: `output/s1e01/clip01.mp4`, 10.000 seconds, 1920×1080, 30 fps, H.264 video + AAC audio.
 - MP4 SHA-256: `4793d2074ff962f1539df3921e0753feb97ed8683b8ea0fa54766319395f35ae`.
