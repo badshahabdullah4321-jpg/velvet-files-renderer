@@ -1,34 +1,65 @@
-# S01E05 — Clip 08: The Human Key
+# S1E05 — Clip 08: The Open List
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Elara compares the sample with the founding safeguards and confirms that the discrepancy is meaningful.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+**Status:** User-supplied dialogue; spoken word count stated by user: 285.
 
 ## Dialogue
 
-**Isabella Rourke:** Elara compares the sample with the founding safeguards and confirms that the discrepancy is meaningful.
+MARCO: What about the other records? We only looked at the third one.
 
-**Dr. Elara Saye:** We need to separate what we know from what we suspect.
+NADIA: The other records stay open. We verify one, then the next, then the next.
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+ELIAS: Can we list them?
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+NADIA: We can list them as first, fourth, fifth, and sixth, plus second open. We cannot describe their contents yet.
 
-**Isabella Rourke:** A testable lead is not permission to put anyone at risk.
+MARCO: Why not?
 
-**Dr. Elara Saye:** Agreed. Preserve the original, record the time, and get independent confirmation.
+PETER HALES: Because we have not produced them. A list of numbers is not a list of records.
 
-**Adrian Vale:** And if the record contradicts us?
+ELIAS: What do we know about the first record?
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+NADIA: We know a reference to it exists in the earlier note. We have not verified its source.
 
-**Isabella Rourke:** There is one more consequence we have not dealt with yet.
+MARCO: And the fourth, fifth, sixth?
 
-**Dr. Elara Saye:** Say it plainly.
+PETER HALES: The same. References, not records. Each one needs its own source, its own link, its own check.
 
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
+ELIAS: Can we search for all of them at once?
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+NADIA: No. One query at a time, one result at a time, one verification at a time.
+
+MARCO: That will take time.
+
+PETER HALES: The archive takes time. A fast guess is not a verified record.
+
+ELIAS: And if one of them contradicts the third?
+
+NADIA: Then we record the difference. A difference is not proof of tampering, forgery, or lying.
+
+MARCO: Two versions, same rule.
+
+PETER HALES: Two versions, same rule. Evidence first.
+
+ELIAS: And if one of them is missing?
+
+NADIA: Then we report no result in that source. Silence is not proof.
+
+MARCO: So the open list stays open.
+
+PETER HALES: The open list stays open until each one is verified one by one.
+
+ELIAS: And the third reference?
+
+NADIA: The third reference stays preserved. The catalogue line stays preserved. The queries stay preserved.
+
+MARCO: Three preserved items.
+
+PETER HALES: Three preserved items, ready for the next verification.
+
+ELIAS: Can we preserve the open list?
+
+NADIA: Yes. The open list is preserved, open questions, no contents invented.
+
+MARCO: So the next episode starts here?
+
+PETER HALES: It starts here, with the same rule.
