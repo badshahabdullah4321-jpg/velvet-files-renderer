@@ -1,34 +1,59 @@
-# S01E06 — Clip 09: The Cost of Silence
+ELIAS: What happens next?
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Nadia traces the missing record to a private security archive associated with Rusk.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+NADIA: Next we verify the fifth and sixth references, one by one, the same way we verified the fourth.
 
-## Dialogue
+MARCO: Same queries?
 
-**Felix Cross:** Nadia traces the missing record to a private security archive associated with Rusk.
+PETER HALES: Same queries, one code at a time. Catalogue, audit field, and receipt copy.
 
-**Helena Cross:** We need to separate what we know from what we suspect.
+NADIA: Query one, fifth code only. Query two, fifth code only in the audit field. Query three, sixth code only.
 
-**Isabella Rourke:** Then show me the source, not the conclusion.
+ELIAS: And the receipt?
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+NADIA: The receipt copy is checked by eye, not by query. Three sources, one code at a time.
 
-**Felix Cross:** A testable lead is not permission to put anyone at risk.
+MARCO: So the method stays the same.
 
-**Helena Cross:** Agreed. Preserve the original, record the time, and get independent confirmation.
+PETER HALES: The method stays the same because it works. Evidence first.
 
-**Isabella Rourke:** And if the record contradicts us?
+ELIAS: And if the fifth returns a match?
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+NADIA: Then we record the match, preserve the line, and mark the fifth as open with a match.
 
-**Felix Cross:** There is one more consequence we have not dealt with yet.
+MARCO: And if the fifth returns nothing?
 
-**Helena Cross:** Say it plainly.
+PETER HALES: Then we report no result in those sources. Silence is not proof.
 
-**Isabella Rourke:** Someone has already reacted to the fact that we are asking questions.
+ELIAS: And the sixth?
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+NADIA: The sixth is checked the same way, one by one, after the fifth.
+
+MARCO: One at a time.
+
+PETER HALES: One verified reference at a time. That is how the archive works.
+
+ELIAS: Can we close the episode on the fourth?
+
+NADIA: Yes. The fourth is recorded as open with a match, the fifth and sixth are listed, the method is preserved.
+
+MARCO: So the episode ends open, not closed.
+
+PETER HALES: It ends open because the evidence is open. An open ending is honest.
+
+ELIAS: And the missing facts?
+
+NADIA: Witness identity missing. Ledger existence missing. Credential owner missing. Holder for the fourth missing.
+
+MARCO: Missing stays missing.
+
+PETER HALES: Missing stays missing until a source is produced. We do not invent a missing fact.
+
+ELIAS: And the next episode?
+
+NADIA: The next episode verifies the fifth reference, one by one.
+
+MARCO: One at a time.
+
+ELIAS: Can we preserve the method for the next episode?
+
+NADIA: Preserved. The method is sealed and dated for now.
