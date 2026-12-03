@@ -1,34 +1,67 @@
-# S01E05 — Clip 09: The Human Key
+# S1E05 — Clip 09: The Unclosed Entry Returns
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Elara authenticates a fragment showing the archive was altered after the Circle's founding.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+**Status:** User-supplied dialogue; spoken word count stated by user: 285.
 
 ## Dialogue
 
-**Isabella Rourke:** Elara authenticates a fragment showing the archive was altered after the Circle's founding.
+ELIAS: How do we close this episode?
 
-**Dr. Elara Saye:** We need to separate what we know from what we suspect.
+NADIA: We close it the way we opened it, with an unclosed entry.
 
-**Adrian Vale:** Then show me the source, not the conclusion.
+MARCO: Another unclosed entry?
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+PETER HALES: Yes. The third record reference is now verified as a reference, but the third record is still open.
 
-**Isabella Rourke:** A testable lead is not permission to put anyone at risk.
+NADIA: Write the entry exactly. Third record reference verified, third record not produced, holder missing, custody open, location missing, cause open.
 
-**Dr. Elara Saye:** Agreed. Preserve the original, record the time, and get independent confirmation.
+ELIAS: And the other records?
 
-**Adrian Vale:** And if the record contradicts us?
+NADIA: Other records still open, each one needs its own verification.
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+MARCO: And the witness, ledger, credential?
 
-**Isabella Rourke:** There is one more consequence we have not dealt with yet.
+PETER HALES: Witness identity still missing. Ledger existence still missing. Credential owner still missing.
 
-**Dr. Elara Saye:** Say it plainly.
+ELIAS: And R-7?
 
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
+NADIA: R-7 still applies. Two authorized signatures are still required to open X-14.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+MARCO: And X-14?
+
+PETER HALES: X-14 stays closed. We did not open it, we did not claim its contents.
+
+ELIAS: And the receipt?
+
+NADIA: The receipt copy stays preserved, sealed and dated, with the reference code visible.
+
+MARCO: And the catalogue?
+
+PETER HALES: The catalogue line stays preserved, with the queries, three items sealed.
+
+ELIAS: So what did S1E05 prove?
+
+NADIA: It proved that a reference can match without proving custody. A match is not a transfer.
+
+MARCO: And what is next?
+
+PETER HALES: Next is the fourth record. One verified reference at a time, one record at a time.
+
+ELIAS: One at a time.
+
+NADIA: One at a time. The archive does not rush, and we do not invent.
+
+MARCO: The entry stays unclosed.
+
+PETER HALES: The entry stays unclosed until the record is produced and verified.
+
+ELIAS: Can we read the entry back once more?
+
+NADIA: Third record reference verified, third record not produced, holder missing, custody open, location missing, cause open.
+
+MARCO: And the other records still open.
+
+PETER HALES: Five still open, one reference verified, zero names invented, zero tampering claims.
+
+ELIAS: That is the close.
+
+NADIA: That is the close. Unclosed entry, preserved evidence, same rule for the next episode today.
