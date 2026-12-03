@@ -1,12 +1,10 @@
-name: S1E01 Clip 01 — MOSS + TEMP stills video
+name: S1E01 Clip 01 — REAL WAV temporary stills render
 on:
   push:
     branches:
       - production/s1e01-draft-clips
     paths:
-      - "pipeline/**"
-      - "output/s1e01/**"
-      - "docs/s1e01-proposal-source.md"
+      - "pipeline/step5-trigger.txt"
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,13 +13,9 @@ concurrency:
   group: s1e01-clip01-production
   cancel-in-progress: false
 jobs:
-  clip01:
+  clip01-temp-render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      OMP_NUM_THREADS: "2"
-      MKL_NUM_THREADS: "2"
-      HF_HUB_DISABLE_TELEMETRY: "1"
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,68 +24,79 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg
+      - name: Install FFmpeg and font
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - name: Install MOSS ONNX CPU runtime dependencies
+      - name: Install Pillow
+        run: python -m pip install --no-cache-dir "Pillow>=10,<12"
+      - name: Download the exact Step 4 MOSS voice artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.0+cpu torchaudio==2.7.0+cpu
-          python -m pip install --no-cache-dir "numpy<2" sentencepiece "onnxruntime>=1.20,<2" "huggingface_hub==0.36.2" "Pillow>=10,<12"
-      - name: Fetch pinned official MOSS-TTS-Nano source
+          set -euo pipefail
+          mkdir -p /tmp/step4-voice
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/badshahabdullah4321-jpg/velvet-files-renderer/actions/artifacts/15713854880/zip \
+            -o /tmp/step4-voice.zip
+          unzip -o /tmp/step4-voice.zip -d /tmp/step4-voice
+          WAV="$(find /tmp/step4-voice -type f -name 'clip-01.wav' -print -quit)"
+          test -n "$WAV"
+          echo "WAV=$WAV" >> "$GITHUB_ENV"
+          echo "c260507be6b678c9eeed42d1a5ee101a9f5f376f31f283094ea7b49ee0161a11  $WAV" | sha256sum --check
+          mkdir -p output/s1e01/clip-01
+          cp "$WAV" output/s1e01/clip-01/clip-01.wav
+      - name: Create dialogue subtitles from the approved Clip 01 script
         run: |
-          git clone https://github.com/OpenMOSS/MOSS-TTS-Nano.git MOSS-TTS-Nano
-          git -C MOSS-TTS-Nano checkout dc75ef90620157bc73cd2950614c79b4eba3ee01
-          test -f MOSS-TTS-Nano/onnx_tts_runtime.py
-      - name: Install repository requirements
-        run: python -m pip install --no-cache-dir -r requirements.txt
-      - name: Install pinned MOSS-TTS-Nano package in editable mode
-        working-directory: MOSS-TTS-Nano
-        run: python -m pip install --no-cache-dir -e .
-      - name: Generate actual MOSS WAV and temporary stills/audio/subtitle MP4
+          python pipeline/build_clip_subtitles.py \
+            --script output/s1e01/clip-01/script.md \
+            --duration 136.72 \
+            --output output/s1e01/clip-01/clip-01.srt
+      - name: Render 1080p 30fps temporary stills + real dialogue audio
         id: render
         run: |
-          python pipeline/clip01_runner.py --voice Adam --text "Adrian Vale. Signature required." --duration 10
-      - name: Upload generated media and receipts
+          set -euo pipefail
+          START=$(date +%s)
+          python pipeline/video_gen.py \
+            --audio output/s1e01/clip-01/clip-01.wav \
+            --output output/s1e01/clip-01/clip01.mp4 \
+            --text "S1E01 Clip 01 — The Delivery" \
+            --stills-dir output/s1e01/clip-01/stills \
+            --duration 136.72 \
+            --exact-audio-duration \
+            --srt output/s1e01/clip-01/clip-01.srt \
+            --receipt output/s1e01/clip-01/video-receipt.json
+          END=$(date +%s)
+          echo "elapsed_seconds=$((END-START))" >> "$GITHUB_OUTPUT"
+      - name: Technical QC and monetization receipt
+        if: always()
+        run: |
+          python pipeline/step5_clip01_qc.py \
+            --video output/s1e01/clip-01/clip01.mp4 \
+            --audio output/s1e01/clip-01/clip-01.wav \
+            --script output/s1e01/clip-01/script.md \
+            --receipt output/s1e01/clip-01/step5-qc-receipt.json \
+            --elapsed "${{ steps.render.outputs.elapsed_seconds }}"
+      - name: Upload Clip 01 temporary video and QC evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: s1e01-clip01-temp-video-and-receipts
+          name: s1e01-clip01-temp-video-step5
           path: |
-            output/s1e01/
-            docs/s1e01-time-log.md
+            output/s1e01/clip-01/
           if-no-files-found: warn
           retention-days: 30
-      - name: Save actual generated media and receipts to this production branch
+      - name: Commit generated Clip 01 video and Step 5 log
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/s1e01 docs/s1e01-time-log.md
+          git add output/s1e01/clip-01 docs/step5-clip01-video-log.md
           if git diff --cached --quiet; then
-            echo "No generated files or receipts to commit."
+            echo "No Step 5 output to commit."
           else
-            git commit -m "media: record Clip 01 TTS and temporary render attempt [skip ci]"
+            git commit -m "media: render Clip 01 temporary stills video with real Step 4 WAV [skip ci]"
             git push origin HEAD:production/s1e01-draft-clips
           fi
-  wan21-split-probe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: production/s1e01-draft-clips
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Probe no-cost Wan2.1 1.3B split runtime availability
-        run: python pipeline/wan21_split_probe.py --report output/s1e01/wan21-split-probe.json
-      - name: Upload Wan2.1 probe receipt
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: wan21-split-probe
-          path: output/s1e01/wan21-split-probe.json
-          if-no-files-found: warn
-          retention-days: 30
