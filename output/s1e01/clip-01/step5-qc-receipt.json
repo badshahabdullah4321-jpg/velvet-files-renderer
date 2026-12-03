@@ -1,0 +1,45 @@
+{
+  "receipt_type": "VELVET_CLIP01_STEP5_TEMP_VIDEO_QC_V1",
+  "status": "NEEDS FIX",
+  "timestamp_utc": "2026-12-03T12:21:54.408164+00:00",
+  "video_type": "TEMP VIDEO \u2014 Pillow-generated stills + real Step 4 MOSS WAV + burned subtitles + FFmpeg; NOT AI-generated motion video",
+  "ai_video_generated": false,
+  "mp4_exists": true,
+  "video_path": "output/s1e01/clip-01/clip01.mp4",
+  "video_sha256": "26feda18edf8beaca23d61d80cd81ecd3ab76815a5ceab14d87d45edb1428c41",
+  "video_bytes": 5381118,
+  "mp4_duration_seconds": 136.733333,
+  "video_width": 1920,
+  "video_height": 1080,
+  "video_avg_frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_sample_rate_hz": "48000",
+  "audio_channels": 2,
+  "source_wav_sha256": "c260507be6b678c9eeed42d1a5ee101a9f5f376f31f283094ea7b49ee0161a11",
+  "source_wav_sha256_expected": "c260507be6b678c9eeed42d1a5ee101a9f5f376f31f283094ea7b49ee0161a11",
+  "time_taken_seconds": 27,
+  "technical_qc": {
+    "video_exists": "YES",
+    "real_step4_wav_sha256": "YES",
+    "audio_sync": "YES",
+    "subtitle_sync": "NO \u2014 estimated word-weighted timings; forced alignment/audio review not performed",
+    "resolution_1080p": "YES",
+    "fps_30": "YES",
+    "duration_2m16_72s": "YES"
+  },
+  "monetization_receipt": {
+    "original_script": "YES \u2014 newly authored Clip 01 dialogue, not a proposal transcript",
+    "ai_disclosure": "YES \u2014 MOSS-generated narration and generated illustrative stills must be disclosed",
+    "licensed_assets": "NO \u2014 commercial-use clearance for the MOSS voice/model remains unverified",
+    "no_real_person_clone": "YES \u2014 no real-person voice clone used",
+    "no_sensitive_advice": "YES \u2014 no sensitive advice in this dialogue"
+  },
+  "limitations": [
+    "Subtitle timing is provisional and not forced-aligned to the waveform.",
+    "Commercial-use clearance for the MOSS voice/model is not yet verified.",
+    "Stills-only temporary render; no AI-generated motion/video."
+  ],
+  "human_review": "PENDING",
+  "watermark_scan": "NOT_RUN"
+}
