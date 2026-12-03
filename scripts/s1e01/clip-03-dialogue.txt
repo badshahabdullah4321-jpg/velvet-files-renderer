@@ -1,46 +1,61 @@
-# S01E01 — Clip 03: The Courier's Second Receipt
-**Status:** WORD-COUNT FIXED — 270 spoken words; dialogue remains a draft pending performance and continuity QA.
-**Scene:** INT. TRANSIT INTERCHANGE — SERVICE CONCOURSE — NIGHT
-**Cast:** Marco Venn, Elias Ward, Adrian Vale, Isabella Rourke (phone)
+MARCO: Who is the custodian of X-14?
 
-Rainwater beads on the glass roof. Marco lays two separate receipts beside a printed route trace. Elias watches the concourse. Adrian arrives with the sealed evidence envelope from the courier inquiry.
+NADIA: No custodian name is given. Do not invent a custodian name.
 
-## Dialogue
+ELIAS: Could the custodian be Peter?
 
-**MARCO VENN:** The first receipt puts the courier at the depot at 20:14. A camera shows the coat at the east entrance six minutes later. Both records cannot fit.
+PETER HALES: Do not give me a record I have not produced. I am gatekeeper, not custodian.
 
-**ELIAS WARD:** Or one clock is wrong. A mismatch is a question, not a person. We do not accuse.
+NADIA: The gatekeeper controls access. The custodian holds the file. Those are two different roles.
 
-**MARCO VENN:** The ticket machine issued a receipt at 20:19. Its clock follows the operator's daily sync. The camera is two minutes slow, not six.
+MARCO: Could the custodian be someone else?
 
-**ELIAS WARD:** That narrows the gap. It does not prove the courier used the machine.
+PETER HALES: Do not give anyone a record they have not produced. No names until verified.
 
-**MARCO VENN:** The paper was inside the sleeve. Its batch number matches the maintenance roll. Someone wanted the route noticed, but it cannot identify the traveller.
+ELIAS: Then who holds X-14?
 
-**MARCO VENN:** The first ends at the depot. This records a transfer window, not a passenger.
+NADIA: The holder is missing. The vault holds the file, not a named person.
 
-**ELIAS WARD:** Preserve both separately. Photograph the fold, record handlers, and keep paper apart from the scan.
+MARCO: So the vault is the holder?
 
-**ISABELLA ROURKE (PHONE):** Do not ask station staff for a name. They have no reason to join this inquiry.
+PETER HALES: The vault is the location. A location is not a person.
 
-**ISABELLA ROURKE (PHONE):** First establish whether the route is authentic.
+ELIAS: What about Mara Voss?
 
-**MARCO VENN:** The transfer window overlaps the service corridor beside Archive Room H-06.
+NADIA: No Mara Voss in this file. Do not add a name that is not in the record.
 
-**ELIAS WARD:** H-06 is a location, not permission. We have no authority to enter.
+MARCO: No extra names.
 
-**ADRIAN VALE:** Peter Hales controls the gate.
+PETER HALES: No extra names, no invented holders. Evidence first.
 
-**ISABELLA ROURKE (PHONE):** Contact him. Peter Hales is Senior Archivist and gatekeeper of the Velvet Files. He controls access to X-14; he does not open files.
+ELIAS: What do we do with X-14?
 
-**ADRIAN VALE:** X-14 stays sealed until proper authority is in place.
+NADIA: Today we record the seal, the rule, and the vault. We do not open the file.
 
-**ISABELLA ROURKE (PHONE):** Remember R-7: no sealed file opens without two authorized signatures. One request or one signature is not enough.
+MARCO: Record, not open.
 
-**MARCO VENN:** The second receipt gets us to the door, not through it.
+PETER HALES: Record, not open. That is the gatekeeper rule.
 
-**ELIAS WARD:** Tonight we verify the route. Tomorrow we ask for the record to be preserved.
+ELIAS: Can we list what is missing?
 
-**ADRIAN VALE:** No shortcuts. Real evidence can survive the proper process.
+NADIA: Witness identity missing. Ledger existence missing. Credential owner missing. Six records identities missing.
 
-The station announcement swallows the next train number. Marco seals each receipt in its own sleeve. Across the concourse, a service door closes before anyone reaches it.
+MARCO: Four missing groups.
+
+PETER HALES: Four missing groups, same rule. Missing stays missing.
+
+ELIAS: And what is present?
+
+NADIA: X-14 is present. R-7 is present. H-06 is present. The seal is present. The gatekeeper is present.
+
+MARCO: Five present facts.
+
+PETER HALES: Five present facts, four missing groups. Write them exactly.
+
+ELIAS: Can we preserve the list?
+
+NADIA: Preserved. The present and the missing are sealed and dated for now.
+
+ELIAS: Can we check the vault door?
+
+NADIA: The vault door is checked, the seal is checked, and the log is checked.
