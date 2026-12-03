@@ -47,7 +47,7 @@ def main():
 
 **Clip 01 status:** TEMP VIDEO — stills + MOSS audio + subtitles; NOT AI-generated video.
 **Clip 01 elapsed production time:** {elapsed/60:.3f} minutes ({elapsed:.3f} seconds).
-**Episode production estimate:** {elapsed/60*9:.3f} minutes (Clip 01 elapsed × 9); early estimate only.
+**Episode production estimate:** {elapsed/60*9:.3f} minutes (Clip 01 elapsed × 9), formula recorded as requested. **Caution:** this Clip 01 run is a 10-second technical pilot, not the planned 2-minute segment; the ×9 result is not a valid 15–20-minute episode production forecast.
 **Clip 01 MP4 SHA-256:** {media['mp4']['sha256']}
 **Clip 01 WAV SHA-256:** {media['wav']['sha256']}
 **Run started (UTC):** {start.isoformat()}

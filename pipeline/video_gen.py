@@ -56,13 +56,13 @@ def make_stills(out:Path):
             d.rectangle((0,500,W,H),fill=(20,15,17))
             d.rounded_rectangle((250,120,1030,610),radius=24,fill=BURGUNDY,outline=(150,70,78),width=8)
             # Six wells; only well 1 contains one matte-black card.
-            left,top=310,180; cw,ch=330,185; gap=28
+            left,top=340,190; cw,ch=200,180; gap=18
             for row in range(2):
                 for col in range(3):
                     x=left+col*(cw+gap); y=top+row*(ch+gap)
                     d.rounded_rectangle((x,y,x+cw,y+ch),radius=12,fill=(35,9,16),outline=(125,49,60),width=5)
                     if row==0 and col==0:
-                        d.rounded_rectangle((x+78,y+34,x+250,y+150),radius=5,fill=(8,9,12),outline=(48,49,54),width=3)
+                        d.rounded_rectangle((x+38,y+34,x+162,y+146),radius=5,fill=(8,9,12),outline=(48,49,54),width=3)
         # restrained film grain
         for n in range(900):
             x=(n*127+i*31)%W; y=(n*71+i*19)%H
