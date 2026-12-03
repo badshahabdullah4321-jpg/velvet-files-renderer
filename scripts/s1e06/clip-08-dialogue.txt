@@ -1,34 +1,63 @@
-# S01E06 — Clip 08: The Cost of Silence
+MARCO: How many records are now open?
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Felix apologises for withholding the danger; Helena insists future decisions be shared.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+NADIA: The second, third, and fourth references are open. The first is closed as a reference only.
 
-## Dialogue
+ELIAS: Three open at once?
 
-**Felix Cross:** Felix apologises for withholding the danger; Helena insists future decisions be shared.
+PETER HALES: Three open entries, same rule. Evidence first, labels later.
 
-**Helena Cross:** We need to separate what we know from what we suspect.
+NADIA: The second, third, and fourth are all open with a matching code, no holder, no custody proof.
 
-**Isabella Rourke:** Then show me the source, not the conclusion.
+MARCO: And the fifth and sixth?
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+PETER HALES: The fifth and sixth are not yet listed. We list them one by one.
 
-**Felix Cross:** A testable lead is not permission to put anyone at risk.
+ELIAS: Can we list the fifth now?
 
-**Helena Cross:** Agreed. Preserve the original, record the time, and get independent confirmation.
+NADIA: Yes. Fifth record reference, fifth of six independent records, source missing, holder missing, location missing.
 
-**Isabella Rourke:** And if the record contradicts us?
+MARCO: So the fifth is listed, not verified.
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+PETER HALES: Listed, not verified. Listing is not proof.
 
-**Felix Cross:** There is one more consequence we have not dealt with yet.
+ELIAS: And the sixth?
 
-**Helena Cross:** Say it plainly.
+NADIA: Sixth record reference, sixth of six independent records, source missing, holder missing, location missing.
 
-**Isabella Rourke:** Someone has already reacted to the fact that we are asking questions.
+MARCO: All six listed now.
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+PETER HALES: All six listed, three open with a match, three listed only, none closed as a produced record.
+
+ELIAS: What about the witness, ledger, credential?
+
+NADIA: Witness identity missing. Ledger existence still missing. Credential owner still missing.
+
+MARCO: Nothing closed yet.
+
+PETER HALES: Nothing closed, nothing invented. We verify one record at a time.
+
+ELIAS: Can we preserve the list?
+
+NADIA: Preserved. Six references, six entries, all sealed and dated.
+
+MARCO: So the list is honest.
+
+PETER HALES: The list is honest because it is limited. A limited list cannot invent a record.
+
+ELIAS: And R-7?
+
+NADIA: R-7 still applies. Two authorized signatures are still required to open X-14.
+
+MARCO: And X-14?
+
+PETER HALES: X-14 stays closed. We search the permitted fields only.
+
+ELIAS: Can we check the fifth code in the catalogue?
+
+NADIA: Yes. The fifth code is checked in the catalogue, the audit copy, and the receipt copy. Three sources.
+
+MARCO: And the sixth code?
+
+PETER HALES: The sixth code is checked the same way, one by one, after the fifth.
+
+ELIAS: One at a time, same rule.
