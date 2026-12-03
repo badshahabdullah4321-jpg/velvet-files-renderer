@@ -1,1 +1,1 @@
-STEP 6 ONLY — trigger after workflow expression correction. No Clip 3.
+STEP 6 retry — Pillow dependency and rebase-before-push fix. No Clip 3. No merge.
