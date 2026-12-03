@@ -1,15 +1,7 @@
 name: S1E01 draft delivery
 
 on:
-  push:
-    branches:
-      - production/s1e01-draft-clips
-    paths:
-      - "output/**"
-      - "pipeline/dropbox_upload.py"
-      - ".github/workflows/dropbox-upload.yml"
   workflow_dispatch:
-
 permissions:
   contents: write
 
