@@ -1,0 +1,29 @@
+{
+  "receipt_type": "VELVET_CLIP01_PRODUCTION_RUN_V1",
+  "status": "TEMP_VIDEO_RENDERED",
+  "started_utc": "2026-12-03T10:17:33.535128+00:00",
+  "finished_utc": "2026-12-03T10:17:52.735977+00:00",
+  "elapsed_seconds": 19.201,
+  "elapsed_minutes": 0.32,
+  "episode_time_estimate_minutes_x9": 2.88,
+  "voice_preset": "Adam",
+  "dialogue": "Adrian Vale. Signature required.",
+  "media": {
+    "wav": {
+      "path": "output/s1e01/clip01.wav",
+      "bytes": 522318,
+      "sha256": "0bbd1adfc369d42619763ca3ead3de8594c2aa715a4186b38fb40dfc22bb29ec"
+    },
+    "mp4": {
+      "path": "output/s1e01/clip01.mp4",
+      "bytes": 255638,
+      "sha256": "0e0eaa012e367410da89372394bd519ddb62e3051fbda5c620dd973f176614d1"
+    }
+  },
+  "error": null,
+  "video_classification": "TEMP VIDEO - stills + audio",
+  "ai_video_generated": false,
+  "watermark_scan": "NOT_RUN",
+  "human_review": "PENDING",
+  "monetization_status": "NOT_ASSESSED"
+}

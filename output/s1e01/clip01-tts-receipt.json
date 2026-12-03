@@ -1,0 +1,31 @@
+{
+  "receipt_type": "VELVET_CLIP01_MOSS_TTS_RECEIPT_V1",
+  "status": "PASS_AUDIO_GENERATION_ONLY_NOT_CHARACTER_APPROVED",
+  "started_utc": "2026-12-03T10:17:33.581406+00:00",
+  "finished_utc": "2026-12-03T10:17:43.102622+00:00",
+  "elapsed_seconds": 9.521,
+  "model": "OpenMOSS/MOSS-TTS-Nano ONNX CPU",
+  "source_repository": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
+  "source_commit": "dc75ef90620157bc73cd2950614c79b4eba3ee01",
+  "backend": "ONNX Runtime CPU",
+  "voice_preset": "Adam",
+  "text": "Adrian Vale. Signature required.",
+  "native_audio": {
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "sample_width_bytes": 2,
+    "frames": 130560,
+    "duration_seconds": 2.72
+  },
+  "final_audio": {
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "sample_width_bytes": 2,
+    "frames": 130560,
+    "duration_seconds": 2.72
+  },
+  "output": "/home/runner/work/velvet-files-renderer/velvet-files-renderer/output/s1e01/clip01.wav",
+  "output_bytes": 522318,
+  "sha256": "0bbd1adfc369d42619763ca3ead3de8594c2aa715a4186b38fb40dfc22bb29ec",
+  "approval": "GENERIC_TTS_OUTPUT_ONLY; NOT_APPROVED_AS_A_LOCKED_CHARACTER_VOICE"
+}
