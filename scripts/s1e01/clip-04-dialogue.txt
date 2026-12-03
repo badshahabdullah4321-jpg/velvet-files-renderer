@@ -1,34 +1,8 @@
-# S01E01 — Clip 04: The Intake Ledger
+# S1E01 — Clip 04: The Vault Door
 
-**Status:** NEEDS POLISH — title corrected; story-specific dialogue and performance polish remain. Not canon-locked.
-**Scene beat:** Felix reconstructs the route break from public cameras; the team finds a legitimate delivery corridor.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+**Status:** USER-SUPPLIED EXACT DIALOGUE — word-count verified; production draft.
+**Canon:** X-14 remains sealed until two signatures satisfy Rule Seven. Peter Hales is Senior Archivist and gatekeeper of Archive Room H-06. Peter enforces R-7 and does not open files himself.
 
 ## Dialogue
 
-**Marco Venn:** Felix reconstructs the route break from public cameras; the team finds a legitimate delivery corridor.
-
-**Elias Ward:** We need to separate what we know from what we suspect.
-
-**Adrian Vale:** Then show me the source, not the conclusion.
-
-**Isabella Rourke:** The source is incomplete, but it gives us a testable next step.
-
-**Marco Venn:** A testable lead is not permission to put anyone at risk.
-
-**Elias Ward:** Agreed. Preserve the original, record the time, and get independent confirmation.
-
-**Adrian Vale:** And if the record contradicts us?
-
-**Isabella Rourke:** Then we correct our account. We do not bend evidence to fit the story.
-
-**Marco Venn:** There is one more consequence we have not dealt with yet.
-
-**Elias Ward:** Say it plainly.
-
-**Adrian Vale:** Someone has already reacted to the fact that we are asking questions.
-
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+**ADRIAN VALE (V.O.):** Peter Hales stood in front of the vault door of Archive Room H-06, his hands behind his back, his eyes fixed on the two of us like we were the problem, not the file. The steel was cold, the lock was old, and the sign above it said in plain letters, sealed files require Rule Seven. I held the X-14 folder against my chest, but I did not open it. I knew the rule. No one opens a sealed file alone. Not me. Not anyone. Peter spoke slowly, like he had said this a hundred times before. You have one signature. Rule Seven needs two. Come back when you have the second, or do not come back at all. I tried to argue that time was running out, that the case was already moving, that someone else would get to X-14 first. He did not move. He did not raise his voice. He only pointed to the logbook on the desk. Sign the log. Write the time. Write the reason. Leave the file sealed. That is the rule, and the rule is what keeps this archive alive. I signed. I wrote the time. I left the file sealed, and I walked out knowing I had to find the second signature before the door would ever open. Outside, the corridor felt longer than before. I kept thinking about X-14, about what was inside, and about why Peter trusted the rule more than any person. The rule had protected this archive for years, and I had to respect it if I ever wanted to see what was inside.
