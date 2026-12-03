@@ -1,0 +1,10 @@
+clip_id,show,season,episode,duration_seconds,method,provider_or_platform,model_route,status,native_resolution,final_resolution,watermark_scan,commercial_rights_review,output_path,sha256,human_review,notes
+S1E01-C01,THE BLACK INDEX,1,1,5,GPU_MAIN,Kaggle,LTX->Wan2.2-Q4->Wan2.1-1.3B-480p,NOT RUN,,,NOT RUN,NOT ASSESSED,,,PENDING,"First POC; genuine motion required; upscale with Real-ESRGAN; no still/Ken Burns"
+S1E01-C02,THE BLACK INDEX,1,1,5,GPU_MAIN,Kaggle,LTX->Wan2.2-Q4->Wan2.1-1.3B-480p,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"Prompt MISSING until approved source shot is provided"
+S1E01-C03,THE BLACK INDEX,1,1,5,GPU_MAIN,Kaggle,LTX->Wan2.2-Q4->Wan2.1-1.3B-480p,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"Prompt MISSING until approved source shot is provided"
+S1E01-C04,THE BLACK INDEX,1,1,5,GPU_MAIN,Colab,LTX->Wan2.2-Q4->Wan2.1-1.3B-480p,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"Manual provider launch; manual checkpoint/artifact handoff only"
+S1E01-C05,THE BLACK INDEX,1,1,5,GPU_MAIN,Colab,LTX->Wan2.2-Q4->Wan2.1-1.3B-480p,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"Manual provider launch; manual checkpoint/artifact handoff only"
+S1E01-C06,THE BLACK INDEX,1,1,5,GPU_MAIN,Colab,LTX->Wan2.2-Q4->Wan2.1-1.3B-480p,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"Manual provider launch; manual checkpoint/artifact handoff only"
+S1E01-C07,THE BLACK INDEX,1,1,5,WEBSITE_BACKUP,Kling,Single account / platform-native free credits,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"One Kling account only; check watermark and rights"
+S1E01-C08,THE BLACK INDEX,1,1,5,WEBSITE_BACKUP,Hailuo,Single account / platform-native free credits,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"One Hailuo account only; check watermark and rights"
+S1E01-C09,THE BLACK INDEX,1,1,5,WEBSITE_BACKUP,Vidu or Luma,Single account / platform-native free credits,NOT STARTED,,,NOT RUN,NOT ASSESSED,,,PENDING,"Choose one platform; one account only; check watermark and rights"
