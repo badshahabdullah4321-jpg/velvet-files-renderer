@@ -29,8 +29,8 @@ jobs:
     env:
       MOSS_TTS_VOICE: Junhao
       TARGET_BRANCH: production/s1e01-draft-clips
-      GH_TOKEN: \${{ github.token }}
-      GH_REPO: \${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Checkout the approved production branch only
         uses: actions/checkout@v4
@@ -112,28 +112,35 @@ jobs:
               shutil.copy2(d/"episode.mp4",dest/"episode.mp4")
           PY
 
-      - name: Upload final-QC-PASS episodes to Dropbox
-        if: success() && secrets.DROPBOX_ACCESS_TOKEN != ''
+      - name: Upload final-QC-PASS episodes to Dropbox, if token is configured
+        if: success()
         env:
-          DROPBOX_ACCESS_TOKEN: \${{ secrets.DROPBOX_ACCESS_TOKEN }}
+          DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
         run: |
           set -euo pipefail
-          if find delivery -type f -name episode.mp4 -size +10k | grep -q .; then
+          if [ -z "$DROPBOX_ACCESS_TOKEN" ]; then
+            echo "DROPBOX_ACCESS_TOKEN is empty; Dropbox upload skipped."
+          elif find delivery -type f -name episode.mp4 -size +10k | grep -q .; then
             python pipeline/dropbox_upload.py --source delivery --remote-root "/AI Series Studio/04_Episodes/Season 1"
           else
             echo "No episode passed Final QC; Dropbox upload correctly skipped."
           fi
 
       - name: Create GitHub Release fallback when Dropbox token is empty
-        if: success() && secrets.DROPBOX_ACCESS_TOKEN == ''
+        if: success()
         env:
-          GH_TOKEN: \${{ github.token }}
+          DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          if [ -n "$DROPBOX_ACCESS_TOKEN" ]; then
+            echo "Dropbox token configured; Release fallback not needed."
+            exit 0
+          fi
           shopt -s nullglob
           files=(delivery/S1E*/episode.mp4)
-          if [ \${#files[@]} -gt 0 ]; then
-            gh release create "season1-final-qc-\${GITHUB_RUN_NUMBER}" "\${files[@]}" \
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release create "season1-final-qc-${GITHUB_RUN_NUMBER}" "${files[@]}" \
               --title "Season 1 — Final QC approved episodes" \
               --notes "Only Final-QC-PASS episodes. Branch: production/s1e01-draft-clips."
           else
@@ -160,7 +167,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: season1-factory-line-run-\${{ github.run_number }}
+          name: season1-factory-line-run-${{ github.run_number }}
           path: |
             output/
             docs/season1-factory-line-report.md
