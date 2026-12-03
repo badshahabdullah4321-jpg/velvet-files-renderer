@@ -1,6 +1,9 @@
 name: S1E01 Factory Line — isolated episode run
 
 on:
+  push:
+    branches:
+      - production/s1e01-draft-clips
   workflow_dispatch:
 
 permissions:
@@ -212,7 +215,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout "$TARGET_BRANCH"
-          for f in docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt docs/cinematic-release-gate-s1e01.json docs/three-season-cinematic-readiness.md; do
+          for f in docs/batch1-wordcount.md docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt docs/cinematic-release-gate-s1e01.json docs/three-season-cinematic-readiness.md; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -233,6 +236,7 @@ jobs:
             docs/licenses/MOSS-TTS-Nano-LICENSE.txt
             docs/cinematic-release-gate-s1e01.json
             docs/three-season-cinematic-readiness.md
+            docs/batch1-wordcount.md
             docs/batch-1-report.md
             scripts/s1e01/clip-04-dialogue.txt
             scripts/s1e01/clip-05-dialogue.txt
