@@ -7,26 +7,26 @@
 
 ## Completion register
 
-Batch 1 (S1E01 Clips 03–09 and S1E02 Clips 01–09): 16 files verified; all marked NEEDS POLISH, not POLISHED. Remaining 54 entries are PENDING.
+Batch 1 (S1E01 Clips 03–09 and S1E02 Clips 01–09): 16 files present. Clip 03 has 270 spoken words (WORD COUNT FIXED; NOT POLISHED). The other 15 headings match their locked titles; all 15 remain NEEDS POLISH because story-specific dialogue/performance QA is incomplete. Remaining 54 entries are PENDING.
 
 - [x] S1E01 Clip 01 — EXISTING DRAFT (pre-existing)
 - [x] S1E01 Clip 02 — EXISTING DRAFT (pre-existing)
-- [ ] S1E01 Clip 03 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E01 Clip 04 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E01 Clip 05 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E01 Clip 06 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E01 Clip 07 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E01 Clip 08 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E01 Clip 09 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 01 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 02 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 03 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 04 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 05 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 06 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 07 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 08 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
-- [ ] S1E02 Clip 09 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
+- [ ] S1E01 Clip 03 — WORD COUNT FIXED (270 spoken words); NOT POLISHED
+- [ ] S1E01 Clip 04 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E01 Clip 05 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E01 Clip 06 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E01 Clip 07 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E01 Clip 08 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E01 Clip 09 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 01 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 02 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 03 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 04 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 05 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 06 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 07 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 08 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
+- [ ] S1E02 Clip 09 — NEEDS POLISH (locked title heading corrected; dialogue still requires polish)
 - [ ] S1E03 Clip 01 — PENDING
 - [ ] S1E03 Clip 02 — PENDING
 - [ ] S1E03 Clip 03 — PENDING
