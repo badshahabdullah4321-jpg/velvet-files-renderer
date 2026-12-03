@@ -1,34 +1,62 @@
-# S01E06 — Clip 04: The Cost of Silence
+# S1E06 — THE FOURTH RECORD
+## Clip 04 — The Fourth Search
 
-**Status:** Newly authored dialogue draft based on the owner-approved Season 1 episode map. Not a recovered screenplay and not canon-locked.
-**Scene beat:** Helena chooses to preserve the contact evidence and sets clear boundaries for her involvement.
-**Draft scope:** Dialogue continuity pass; later timing and performance polish required.
+NADIA: The fourth search is running. Three sources, one code.
 
-## Dialogue
+ELIAS: Which three sources?
 
-**Felix Cross:** Helena chooses to preserve the contact evidence and sets clear boundaries for her involvement.
+NADIA: The receipt copy, the catalogue, and the audit copy.
 
-**Helena Cross:** We need to separate what we know from what we suspect.
+MARCO: And what are we looking for?
 
-**Isabella Rourke:** Then show me the source, not the conclusion.
+PETER HALES: A line that mentions the fourth reference code. Nothing more, nothing less.
 
-**Nadia Chen:** The source is incomplete, but it gives us a testable next step.
+NADIA: Query one, catalogue, fourth code only. Query two, audit field, fourth code only.
 
-**Felix Cross:** A testable lead is not permission to put anyone at risk.
+ELIAS: Query two was waiting for a date field?
 
-**Helena Cross:** Agreed. Preserve the original, record the time, and get independent confirmation.
+NADIA: Query two now runs without a date field, code only. We do not invent a date.
 
-**Isabella Rourke:** And if the record contradicts us?
+MARCO: So two queries, both code only.
 
-**Nadia Chen:** Then we correct our account. We do not bend evidence to fit the story.
+PETER HALES: Two queries, both code only, same rule. Evidence first.
 
-**Felix Cross:** There is one more consequence we have not dealt with yet.
+ELIAS: And the receipt copy?
 
-**Helena Cross:** Say it plainly.
+NADIA: The receipt copy is checked by eye, not by query. Three sources, one code.
 
-**Isabella Rourke:** Someone has already reacted to the fact that we are asking questions.
+MARCO: And if all three return nothing?
 
-## Continuity notes
-- Preserve Season 1 cause-and-effect and character motivations.
-- No omniscient database, unexplained access, uncorroborated confession, or exposure of protected witness identities.
-- Carry consequences into the next clip. This is a draft dialogue pass, not final episode screenplay approval.
+PETER HALES: Then we report no result in those sources. Silence is not proof.
+
+ELIAS: And if one returns a result?
+
+NADIA: Then we verify that one result against the fourth reference, one by one.
+
+MARCO: What does verify mean here?
+
+PETER HALES: It means compare the code, and nothing else, without adding a name or a motive.
+
+ELIAS: Can we preserve the search?
+
+NADIA: Already preserved. The queries are sealed and dated, with the fourth code.
+
+MARCO: So the search is honest.
+
+PETER HALES: The search is honest because it is limited. A limited search cannot invent a record.
+
+ELIAS: And the fourth record?
+
+NADIA: The fourth record is a reference until a source is produced.
+
+MARCO: Then we wait.
+
+PETER HALES: We wait for the search, we do not wait for a guess.
+
+ELIAS: Can we also check the earlier note again?
+
+NADIA: Yes. The earlier note is checked, the receipt is checked, and the catalogue is checked. Three sources, one code.
+
+MARCO: And if the note and the catalogue both list the code?
+
+NADIA: Two sources, same code, same rule. Evidence first, labels later, no names until verified.
