@@ -192,7 +192,7 @@ class FactoryLine:
                 started = time.monotonic()
                 n = item["clip"]
                 p = clip_paths(n)
-                cmd = [self.moss_python, "pipeline/tts_moss.py",
+                cmd = self.moss_python.split() + ["pipeline/tts_moss.py",
                        "--text", p["dialogue"].read_text(encoding="utf-8"),
                        "--output", str(p["wav"]), "--receipt", str(p["tts_receipt"]),
                        "--voice", os.environ.get("MOSS_TTS_VOICE", "Junhao"),
@@ -223,7 +223,7 @@ class FactoryLine:
                 started = time.monotonic()
                 n = item["clip"]
                 p = clip_paths(n)
-                run([self.align_python, "pipeline/whisperx_forced_align.py",
+                run(self.align_python.split() + ["pipeline/whisperx_forced_align.py",
                      "--audio", p["mixed"], "--script", p["alignment_source"],
                      "--output", p["srt"], "--receipt", p["alignment_receipt"]])
                 receipt = json.loads(p["alignment_receipt"].read_text())
