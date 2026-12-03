@@ -1,4 +1,4 @@
-name: MOSS TTS Step 1 Smoke Test
+name: MOSS TTS Clip 01 Production Voice
 
 on:
   workflow_dispatch:
@@ -7,10 +7,41 @@ on:
       - production/s1e01-draft-clips
 
 jobs:
-  moss-tts-step1:
+  clip01-voice:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract Clip 01 dialogue and enforce 277-word target
+        shell: bash
+        run: |
+          mkdir -p output/s1e01/clip-01
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          source = Path("output/s1e01/clip-01/script.md")
+          text = source.read_text(encoding="utf-8")
+          speaker_lines = []
+          for line in text.splitlines():
+              match = re.match(r'^\*\*[A-Z][A-Z ]*(?:\(PHONE\))?:\*\*\s*(.+?)\s*$', line)
+              if match:
+                  speaker_lines.append(match.group(1).strip())
+          dialogue = "\n".join(speaker_lines).strip()
+          words = re.findall(r"\b[\w’'-]+\b", dialogue)
+          Path("output/s1e01/clip-01/dialogue.txt").write_text(dialogue + "\n", encoding="utf-8")
+          receipt = {
+              "source": str(source),
+              "speaker_lines": len(speaker_lines),
+              "spoken_word_count": len(words),
+              "required_word_count": 277,
+              "word_count_pass": len(words) == 277,
+              "dialogue_extracted": bool(dialogue),
+              "status": "READY_FOR_TTS" if len(words) == 277 else "BLOCKED_WORD_COUNT_MISMATCH"
+          }
+          Path("output/s1e01/clip-01/dialogue-validation.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(receipt, indent=2))
+          if len(words) != 277:
+              raise SystemExit(f"Expected exactly 277 spoken words; found {len(words)}. Refusing to generate production audio.")
+          PY
       - uses: conda-incubator/setup-miniconda@v3
         with:
           activate-environment: moss
@@ -24,25 +55,44 @@ jobs:
           python -m pip install --no-cache-dir -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
           git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
           python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
-      - name: Download official Hugging Face ONNX weights and hash
+      - name: Download official Hugging Face ONNX weights
         shell: bash -el {0}
         run: |
-          mkdir -p models output/test
+          mkdir -p models
           python - <<'PY'
           from huggingface_hub import snapshot_download
           snapshot_download("OpenMOSS-Team/MOSS-TTS-Nano-100M-ONNX", local_dir="models/MOSS-TTS-Nano-100M-ONNX")
           snapshot_download("OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX", local_dir="models/MOSS-Audio-Tokenizer-Nano-ONNX")
           PY
-          find models -type f ! -path '*/.cache/*' -print0 | sort -z | xargs -0 sha256sum | tee output/test/model-weights-sha256.txt
-      - name: Generate and verify exact test WAV
+      - name: Generate real Clip 01 MOSS WAV and receipt
         shell: bash -el {0}
         run: |
           set -o pipefail
-          python pipeline/tts_moss.py --text "This is a test for The Velvet Files, Clip One." --output output/test/test-moss.wav 2>&1 | tee output/test/tts-moss-ci.log
-          python -c "import soundfile as sf; i=sf.info('output/test/test-moss.wav'); assert i.samplerate==48000 and i.channels==2, i; print('WAV_VERIFIED=YES', i)"
-          sha256sum output/test/test-moss.wav | tee output/test/test-moss-sha256.txt
+          python pipeline/tts_moss.py --text "$(cat output/s1e01/clip-01/dialogue.txt)" --output output/s1e01/clip-01/clip-01.wav 2>&1 | tee output/s1e01/clip-01/moss-tts.log
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          import soundfile as sf
+          wav = Path("output/s1e01/clip-01/clip-01.wav")
+          info = sf.info(str(wav))
+          assert info.format == "WAV" and info.samplerate == 48000 and info.channels == 2, info
+          receipt = {
+              "status": "REAL_WAV_VERIFIED",
+              "generator": "GitHub Actions / MOSS-TTS-Nano ONNX CPU",
+              "wav": str(wav),
+              "sample_rate_hz": info.samplerate,
+              "channels": info.channels,
+              "frames": info.frames,
+              "duration_seconds": info.duration,
+              "sha256": hashlib.sha256(wav.read_bytes()).hexdigest(),
+              "dialogue_validation": json.loads(Path("output/s1e01/clip-01/dialogue-validation.json").read_text())
+          }
+          Path("output/s1e01/clip-01/receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: moss-tts-step1-evidence
-          path: output/test/
+          name: s1e01-clip01-real-voice-evidence
+          path: output/s1e01/clip-01/
+          if-no-files-found: warn
