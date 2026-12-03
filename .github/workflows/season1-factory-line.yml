@@ -132,7 +132,7 @@ jobs:
         if: steps.step4.outcome == 'success' && steps.preflight_s1e02.outcome == 'success' && steps.preflight_s1e03.outcome == 'success'
         shell: bash
         run: |
-          python3.11 -m venv .venv-whisperx
+          "$CONDA/envs/moss/bin/python" -m venv .venv-whisperx
           .venv-whisperx/bin/python -m pip install --upgrade pip
           .venv-whisperx/bin/python -m pip install "whisperx==3.4.2" soundfile
       - name: Build S1E01 test episode only — MOSS + WhisperX + Pillow/Ken Burns + watermark
