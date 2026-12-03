@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -17,6 +18,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Generate verified 48 kHz stereo speech with MOSS-TTS-Nano.")
     parser.add_argument("--text", required=True, help="Text to synthesize.")
     parser.add_argument("--output", required=True, help="Destination WAV path.")
+    parser.add_argument("--receipt", help="Optional path for the verified WAV receipt JSON.")
     parser.add_argument("--voice", default=os.environ.get("MOSS_TTS_VOICE", "Junhao"))
     parser.add_argument("--model-dir", default=os.environ.get("MOSS_TTS_ONNX_MODEL_DIR", "models"))
     args = parser.parse_args()
@@ -54,6 +56,24 @@ def main() -> int:
             raise RuntimeError(f"Expected stereo (2 channels), received {info.channels} channel(s)")
 
         digest = hashlib.sha256(output.read_bytes()).hexdigest()
+        receipt = {
+            "status": "PASS",
+            "engine": "MOSS-TTS-Nano",
+            "output": str(output),
+            "format": info.format,
+            "sample_rate": info.samplerate,
+            "channels": info.channels,
+            "frames": info.frames,
+            "duration_seconds": info.duration,
+            "sha256": digest,
+            "voice": args.voice,
+            "model_dir": str(model_dir),
+        }
+        if args.receipt:
+            receipt_path = Path(args.receipt).expanduser()
+            receipt_path.parent.mkdir(parents=True, exist_ok=True)
+            receipt_path.write_text(json.dumps(receipt, indent=2) + "\\n", encoding="utf-8")
+            print(f"MOSS_TTS_RECEIPT={receipt_path}")
         print(f"MOSS_TTS_OUTPUT={output}")
         print(f"MOSS_TTS_SAMPLE_RATE={info.samplerate}")
         print(f"MOSS_TTS_CHANNELS={info.channels}")
