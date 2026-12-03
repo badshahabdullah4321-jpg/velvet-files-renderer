@@ -1,9 +1,9 @@
 # S1E01 — Clip 01: The Delivery
 
-**Status:** DRAFT — newly authored from the owner-approved story proposal  
-**Target duration:** 02:00  
-**Source authority:** `docs/story-revision/series-story-revision-v1.md`  
-**Canon warning:** The missing original E01 screenplay has not been recovered. This is a replacement-proposal draft, not a recovered or locked screenplay.
+**Status:** **PROPOSAL-BASED DRAFT — NOT CANON-LOCKED — NOT RECOVERED**
+**Source authority:** Owner-approved revised story proposal, as identified by the owner. The proposal source document referenced by the earlier draft (`docs/story-revision/series-story-revision-v1.md`) is not present in the current production branch, so this text has not been reconciled line-by-line against that source.
+**Target duration:** 02:00
+**Canon warning:** The original S1E01 screenplay is MISSING. This is not the original screenplay and is not a recovered screenplay. Do not treat this draft as locked canon.
 
 ## Scene
 
@@ -62,4 +62,4 @@ Adrian ends the call. He looks at the box, then at the unanswered number on his 
 - Victor Sable must not appear in Scene 1.
 - Isabella is heard by phone only in this clip; do not show her face.
 - Courier remains unidentified and non-distinctive; no extra named character is created.
-- Dialogue and beats are provisional; continuity review required before lock.
+- Dialogue and beats remain provisional. Reconcile against the owner-approved proposal before canon lock.
