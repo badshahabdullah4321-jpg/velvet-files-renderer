@@ -141,7 +141,7 @@ jobs:
         shell: bash -el {0}
         run: |
           set -euo pipefail
-          python pipeline/build_s1e01_test.py --output-dir output/s1e01/test-build --whisperx-python .venv-whisperx/bin/python
+          python -m pipeline.build_s1e01_test --output-dir output/s1e01/test-build --whisperx-python .venv-whisperx/bin/python
       - name: Upload S1E01 test MP4 and evidence
         if: always()
         uses: actions/upload-artifact@v4
