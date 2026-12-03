@@ -174,7 +174,7 @@ jobs:
           } >> "$REPORT"
 
       - name: Optional GitLab fallback dispatch
-        if: failure() || steps.production.outcome == 'failure'
+        if: always()
         continue-on-error: true
         env:
           GITLAB_TRIGGER_TOKEN: ${{ secrets.GITLAB_TRIGGER_TOKEN }}
@@ -225,10 +225,14 @@ jobs:
           git rebase "origin/$TARGET_BRANCH" || { git rebase --abort; git reset --hard "origin/$TARGET_BRANCH"; }
           git add output/s1e01 output/s1e02 output/s1e03 output/s1e04 output/s1e05 output/s1e06 output/s1e07 output/s1e08 docs/season1-time-log.md
           if ! git diff --cached --quiet; then git commit -m "production: Season 1 unattended draft run [skip ci]"; git push origin HEAD:"$TARGET_BRANCH"; fi
-          mkdir -p /tmp/s1-release
-          find output/s1e01 output/s1e02 output/s1e03 output/s1e04 output/s1e05 output/s1e06 output/s1e07 output/s1e08 -type f -name '*.mp4' -size +10k -exec cp --parents {} /tmp/s1-release/ \; 2>/dev/null
-          mapfile -t MP4S < <(find /tmp/s1-release -type f -name '*.mp4')
-          if [ ${#MP4S[@]} -gt 0 ]; then gh release create "season1-draft-run-${GITHUB_RUN_NUMBER}" "${MP4S[@]}" --repo "$GH_REPO" --title "Season 1 draft run ${GITHUB_RUN_NUMBER}" --notes "Temporary draft videos only; not approved for publishing. See docs/season1-time-log.md."; fi
+          TAG="season1-draft-run-${GITHUB_RUN_NUMBER}"
+          TITLE="Season 1 draft run ${GITHUB_RUN_NUMBER}"
+          NOTES="Temporary draft videos only; not approved for publishing. Video artifacts are stored with this workflow run. See docs/season1-time-log.md."
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$GH_REPO" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" --repo "$GH_REPO" --title "$TITLE" --notes "$NOTES"
+          fi
 
       - name: Upload run evidence
         if: always()
