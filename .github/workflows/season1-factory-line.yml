@@ -94,6 +94,14 @@ jobs:
           python -c "import pipeline.factory_line; print('PIPELINE_IMPORT_PASS')"
           python -m pipeline.factory_line --episode S1E01 --align-python "conda run -n align python" --moss-python "conda run -n moss python" --resolution 720p
 
+      - name: Enforce genuine-motion and release-evidence gate (stills cannot pass)
+        if: always()
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          python -m py_compile pipeline/cinematic_release_gate.py
+          python pipeline/cinematic_release_gate.py --seasons 1 --start-episode 1 --end-episode 1 --report docs/cinematic-release-gate-s1e01.json
+
       - name: Prepare approved episodes for Dropbox delivery
         if: success()
         shell: bash
@@ -159,7 +167,7 @@ jobs:
           git fetch origin "$TARGET_BRANCH"
           git checkout "$TARGET_BRANCH"
           git pull --rebase origin "$TARGET_BRANCH"
-          git add docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt
+          git add docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt docs/cinematic-release-gate-s1e01.json docs/three-season-cinematic-readiness.md
           if ! git diff --cached --quiet; then
             git commit -m "production: record Season 1 factory line evidence [skip ci]"
             git push origin HEAD:"$TARGET_BRANCH"
@@ -176,5 +184,7 @@ jobs:
             docs/rights-evidence.json
             docs/rights-evidence.md
             docs/licenses/MOSS-TTS-Nano-LICENSE.txt
+            docs/cinematic-release-gate-s1e01.json
+            docs/three-season-cinematic-readiness.md
           if-no-files-found: warn
           retention-days: 90
