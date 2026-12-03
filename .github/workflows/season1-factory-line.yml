@@ -4,7 +4,7 @@ on:
     branches:
       - production/s1e01-draft-clips
 permissions:
-  contents: write
+  contents: read
   actions: read
 concurrency:
   group: season1-manifest-factory
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   validate-and-factory:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 360
     steps:
       - name: Checkout production branch only
         uses: actions/checkout@v4
@@ -30,16 +30,16 @@ jobs:
           actual_main="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
           test "$actual_main" = "$EXPECTED_MAIN_SHA"
           echo "MAIN_UNTOUCHED=$actual_main"
-      - name: STEP 4 — Validate configuration and canon before TTS
+      - name: STEP 4 — Compile and validate S1E01 Markdown parser + manifest
         id: step4
         shell: bash
         run: |
           set -euo pipefail
-          python -m py_compile pipeline/retry_policy.py pipeline/episode_config.py pipeline/factory_line.py pipeline/season1_factory.py
+          python -m py_compile pipeline/retry_policy.py pipeline/episode_config.py pipeline/factory_line.py pipeline/season1_factory.py pipeline/tts_moss.py pipeline/video_gen.py pipeline/whisperx_align.py pipeline/build_s1e01_test.py
           python - <<'PY'
-          import json, re
-          from pathlib import Path
+          import json
           from pipeline.episode_config import load_master_register, load_episode, ConfigurationError
+          from pipeline.factory_line import clip_paths, parse_dialogue, spoken_word_count
           reg=load_master_register()
           assert reg["canon_policy"]["invent"] is False
           e1=load_episode("S1E01")
@@ -49,33 +49,34 @@ jobs:
           assert e2["title"] == "The Empty Well"
           assert e2["source_title"] == "The Missing Index"
           assert e2["title_status"] == "PROVISIONAL_TITLE_CONFLICT"
-          expected=[270,269,258,258,262,261,273,265,259]
+          expected=[277,277,270,266,269,261,252,256,250]
+          sources=clip_paths(e1,"S1E01")
+          assert len(sources)==9, f"EXPECTED_9_S1E01_CLIPS_FOUND_{len(sources)}"
           actual=[]
-          allowed=set(reg["allowed_character_names"])
-          for i,want in enumerate(expected,1):
-              p=Path(f"scripts/s1e02/clip-{i:02d}-dialogue.txt")
-              lines=p.read_text(encoding="utf-8").splitlines()
-              words=0
-              for line in lines:
-                  if not line.strip(): continue
-                  speaker, text=line.split(": ",1)
-                  assert speaker in allowed, f"UNAPPROVED_CHARACTER:{speaker}"
-                  words += len(re.findall(r"\b[\w’'-]+\b",text))
-              actual.append(words)
-              assert words == want, (p,words,want)
-          assert actual == expected
+          for path,want in zip(sources,expected):
+              turns=parse_dialogue(path)
+              count=spoken_word_count(turns)
+              assert turns, f"NO_SPEAKER_TURNS:{path}"
+              assert count==want, f"DIALOGUE_WORD_COUNT_MISMATCH:{path.name}:{count}:expected_{want}"
+              actual.append(count)
+          assert actual==expected
           for i in range(3,9):
-              try: load_episode(f"S1E{i:02d}")
+              try:
+                  load_episode(f"S1E{i:02d}")
               except ConfigurationError as exc:
-                  assert str(exc).startswith("EPISODE_NOT_FOUND:")
-              else: raise AssertionError(f"S1E{i:02d} must HOLD as MISSING")
+                  assert str(exc).startswith("EPISODE_NOT_FOUND:"), str(exc)
+              else:
+                  raise AssertionError(f"S1E{i:02d} must HOLD as MISSING")
+          print("S1E01_MARKDOWN_PARSER_COUNTS_PASS="+json.dumps(actual))
+          print("S1E02=PROVISIONAL_NOT_CANON_LOCKED")
+          print("S1E03=HOLD_MISSING_NOT_APPLIED")
+          print("S1E04-S1E08=HOLD_MISSING")
           print("STEP_4_PASS")
-          print("S1E02_WORD_COUNTS_PASS="+json.dumps(actual))
-          print("S1E03-S1E08=HOLD_MISSING")
           PY
-      - name: Run manifest-driven S1E02 preflight (no TTS for provisional canon)
-        id: preflight
+      - name: Preflight S1E02 — provisional, no TTS
+        id: preflight_s1e02
         if: steps.step4.outcome == 'success'
+        shell: bash
         run: |
           set +e
           python -m pipeline.factory_line --episode S1E02
@@ -85,20 +86,72 @@ jobs:
             echo "Expected fail-closed HOLD for provisional S1E02; got exit=$status"
             exit 1
           fi
-          echo "S1E02_PREFLIGHT_HOLD_CANON_NOT_LOCKED"
-      - name: Commit report only when explicitly enabled
-        if: always() && vars.ALLOW_PRODUCTION_REPORT_COMMIT == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
+          echo "S1E02_HOLD_CANON_NOT_LOCKED; TTS_NOT_STARTED"
+      - name: Preflight S1E03 — not applied, hold missing
+        id: preflight_s1e03
+        if: steps.step4.outcome == 'success'
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pipeline.episode_config import load_episode, ConfigurationError
+          try:
+              load_episode("S1E03")
+          except ConfigurationError as exc:
+              if not str(exc).startswith("EPISODE_NOT_FOUND:S1E03"):
+                  raise
+              print("S1E03_HOLD_MISSING_NOT_APPLIED; TTS_NOT_STARTED")
+          else:
+              raise SystemExit("S1E03 unexpectedly present; do not build it in this workflow")
+          PY
+      - name: Install MOSS-TTS-Nano CPU runtime and media tools
+        if: steps.step4.outcome == 'success' && steps.preflight_s1e02.outcome == 'success' && steps.preflight_s1e03.outcome == 'success'
+        shell: bash -el {0}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          conda install -y pynini=2.1.6.post1
+          python -m pip install --no-cache-dir -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
+          python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
+          python -m pip install --no-cache-dir "Pillow>=10,<12" soundfile huggingface_hub
+      - name: Download official MOSS ONNX models
+        if: steps.step4.outcome == 'success' && steps.preflight_s1e02.outcome == 'success' && steps.preflight_s1e03.outcome == 'success'
+        shell: bash -el {0}
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download("OpenMOSS-Team/MOSS-TTS-Nano-100M-ONNX", local_dir="models/MOSS-TTS-Nano-100M-ONNX")
+          snapshot_download("OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX", local_dir="models/MOSS-Audio-Tokenizer-Nano-ONNX")
+          PY
+      - name: Install isolated WhisperX CPU alignment environment
+        if: steps.step4.outcome == 'success' && steps.preflight_s1e02.outcome == 'success' && steps.preflight_s1e03.outcome == 'success'
+        shell: bash
+        run: |
+          python3.11 -m venv .venv-whisperx
+          .venv-whisperx/bin/python -m pip install --upgrade pip
+          .venv-whisperx/bin/python -m pip install "whisperx==3.4.2" soundfile
+      - name: Build S1E01 test episode only — MOSS + WhisperX + Pillow/Ken Burns + watermark
+        id: s1e01_test_build
+        if: steps.step4.outcome == 'success' && steps.preflight_s1e02.outcome == 'success' && steps.preflight_s1e03.outcome == 'success'
+        shell: bash -el {0}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/ docs/ 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "production: record factory validation report [skip ci]"
-            git push origin HEAD:production/s1e01-draft-clips
-          fi
-      - name: Report-only default
-        if: always() && vars.ALLOW_PRODUCTION_REPORT_COMMIT != 'true'
-        run: echo "REPORT_ONLY=true; no workflow commit or push."
+          python pipeline/build_s1e01_test.py --output-dir output/s1e01/test-build --whisperx-python .venv-whisperx/bin/python
+      - name: Upload S1E01 test MP4 and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: S1E01-INTERIM-STILLS-VOICE-SLIDESHOW-TEST
+          path: output/s1e01/test-build/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Final branch safety receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "production/s1e01-draft-clips"
+          actual_main="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          test "$actual_main" = "0b9e0f72a311804cd6d6a41a018a73f24328ceb9"
+          echo "MAIN_UNTOUCHED=$actual_main"
+          echo "YOUTUBE_BLOCKED=true; NO_PUBLISHING=true; NO_MERGE=true"

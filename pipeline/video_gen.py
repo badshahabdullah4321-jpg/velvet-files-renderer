@@ -101,6 +101,7 @@ def main() -> int:
     p.add_argument("--srt",type=Path,default=None); p.add_argument("--exact-audio-duration",action="store_true")
     p.add_argument("--resolution",choices=("720p","1080p","1440p","4k"),default="1080p")
     p.add_argument("--fps",type=int,choices=(24,30,60),default=30)
+    p.add_argument("--watermark",default="",help="Persistent draft watermark burned into every rendered frame.")
     a=p.parse_args()
     if not a.audio.is_file(): raise SystemExit(f"AUDIO_NOT_FOUND:{a.audio}")
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"): raise SystemExit("FFMPEG_OR_FFPROBE_MISSING")
@@ -147,6 +148,9 @@ def main() -> int:
              "-c","copy",str(silent)])
         subtitle_path=str(srt.resolve()).replace("\\","\\\\").replace(":","\\:")
         vf=f"fps={a.fps},scale={width}:{height},setsar=1,subtitles='{subtitle_path}':force_style='FontName=DejaVu Sans,FontSize=28,Outline=2,Shadow=1,Alignment=2,MarginV=60'"
+        if a.watermark:
+            watermark=a.watermark.replace("\\","\\\\").replace(":","\\:")
+            vf += f",drawtext=text='{watermark}':fontcolor=white@0.96:fontsize=22:box=1:boxcolor=black@0.68:boxborderw=10:x=(w-text_w)/2:y=18"
         af=f"aresample=48000,apad=pad_dur={duration:.3f},atrim=duration={duration:.3f}"
         run(["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(silent),"-i",str(a.audio),
              "-vf",vf,"-af",af,"-map","0:v:0","-map","1:a:0","-t",f"{duration:.3f}",

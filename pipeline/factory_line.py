@@ -11,13 +11,41 @@ def clip_paths(episode: dict, episode_id: str) -> list[Path]:
     count=int(episode.get("clip_count",9))
     return sorted((ROOT/"scripts"/episode_id.lower()).glob("clip-*-dialogue.txt"))[:count]
 def parse_dialogue(path: Path):
+    """Read only speaker turns from plain-text or Markdown-formatted dialogue files."""
     turns=[]
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip(): continue
-        m=re.match(r"^([^:]+):\s+(.+)$",line)
-        if not m: raise ValueError(f"INVALID_DIALOGUE_LINE:{path}:{line[:80]}")
-        turns.append((m.group(1).strip(),m.group(2).strip()))
+    lines=path.read_text(encoding="utf-8").splitlines()
+    has_dialogue_heading=any(re.match(r"^\s*#{1,6}\s+Dialogue\s*$",line,re.I) for line in lines)
+    in_dialogue=not has_dialogue_heading
+    for line in lines:
+        stripped=line.strip()
+        if not stripped:
+            continue
+        if re.match(r"^#{1,6}\s+Dialogue\s*$",stripped,re.I):
+            in_dialogue=True
+            continue
+        if re.match(r"^#{1,6}\s+",stripped):
+            if in_dialogue:
+                break
+            continue
+        if not in_dialogue:
+            continue
+        # Markdown bold speaker labels (e.g. **ADRIAN VALE (V.O.):** text).
+        match=re.match(r"^\*\*([^*]+):\*\*\s*(.*?)\s*$",stripped)
+        # Also accept unformatted SPEAKER: text lines.
+        if match is None:
+            match=re.match(r"^([A-Z][A-Z0-9 .()'’/-]*):\s+(.+?)\s*$",stripped)
+        if match is None:
+            # Scene descriptions, production notes, bullets and other Markdown
+            # are intentionally ignored; only speaker-turn lines are dialogue.
+            continue
+        speaker=match.group(1).strip()
+        spoken=match.group(2).strip()
+        if not spoken:
+            continue
+        turns.append((speaker,spoken))
     return turns
+
+# Counting contract: ONLY parsed speaker-turn spoken text counts; speaker labels + headings DO NOT count; hyphenated compounds = 1 word; contractions = 1 word.
 def spoken_word_count(turns):
     return sum(len(re.findall(r"\b[\w’'-]+\b",text)) for _,text in turns)
 def write_metadata(episode_id: str, episode: dict, number: int, source: Path, turns: list):
