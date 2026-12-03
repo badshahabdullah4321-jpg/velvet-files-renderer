@@ -1,1 +1,1 @@
-STEP 6 ONLY: force-align Clip 01 using Step 4 artifact 15713854880; verify MOSS Apache-2.0 rights; re-render Clip 01; produce exactly one Clip 02. No Clip 3.
+STEP 6 ONLY — trigger after workflow expression correction. No Clip 3.
