@@ -31,13 +31,19 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
-          python -m pip install --no-cache-dir Pillow
 
       - name: Prepare MOSS-TTS-Nano environment
         uses: conda-incubator/setup-miniconda@v3
         with:
           python-version: "3.11"
           auto-activate-base: true
+
+      - name: Install Pillow into Python 3.11 base environment
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          python --version
+          python -m pip install --no-cache-dir Pillow
 
       - name: Install MOSS-TTS-Nano and model verification dependencies
         shell: bash -el {0}
