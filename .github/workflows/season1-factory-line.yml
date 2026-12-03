@@ -1,0 +1,171 @@
+name: Season 1 Factory Line — sequential clips and episodes
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - production/s1e01-draft-clips
+    paths:
+      - "scripts/**"
+      - "pipeline/season1_factory.py"
+      - "pipeline/video_gen.py"
+      - "pipeline/tts_moss.py"
+      - "pipeline/whisperx_forced_align.py"
+      - "pipeline/verify_moss_rights.py"
+      - ".github/workflows/season1-factory-line.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: season1-factory-line
+  cancel-in-progress: false
+
+jobs:
+  factory-line:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      MOSS_TTS_VOICE: Junhao
+      TARGET_BRANCH: production/s1e01-draft-clips
+      GH_TOKEN: \${{ github.token }}
+      GH_REPO: \${{ github.repository }}
+    steps:
+      - name: Checkout the approved production branch only
+        uses: actions/checkout@v4
+        with:
+          ref: production/s1e01-draft-clips
+          fetch-depth: 0
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Prepare MOSS-TTS-Nano environment
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          python-version: "3.11"
+          auto-activate-base: true
+
+      - name: Install MOSS-TTS-Nano and model verification dependencies
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          conda create -y -n moss python=3.11 -c conda-forge
+          conda install -y -n moss -c conda-forge pynini=2.1.6.post1
+          git clone --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano.git /tmp/MOSS-TTS-Nano
+          conda run -n moss python -m pip install --no-cache-dir git+https://github.com/WhizZest/WeTextProcessing.git
+          conda run -n moss python -m pip install --no-cache-dir -r /tmp/MOSS-TTS-Nano/requirements.txt
+          conda run -n moss python -m pip install --no-cache-dir -e /tmp/MOSS-TTS-Nano
+          conda run -n moss python -m pip install --no-cache-dir huggingface_hub requests soundfile
+
+      - name: Prepare CPU WhisperX forced alignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/align-env
+          /tmp/align-env/bin/python -m pip install --upgrade pip
+          /tmp/align-env/bin/python -m pip install --no-cache-dir torch==2.7.0 torchaudio==2.7.0 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/align-env/bin/python -m pip install --no-cache-dir whisperx==3.3.4
+
+      - name: Verify Apache-2.0 evidence and pin/hash official MOSS model weights
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          conda run -n moss python pipeline/verify_moss_rights.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("docs/rights-evidence.json").read_text())
+          assert r.get("status") == "APACHE_2_LICENSE_AND_WEIGHTS_HASHED"
+          assert len(r.get("models", [])) == 2
+          assert all(m.get("license") == "apache-2.0" and m.get("weight_files") for m in r["models"])
+          print("MOSS rights evidence: VERIFIED")
+          PY
+
+      - name: Run Season 1 factory line — S1E01 to S1E08, clip-by-clip, fail-closed
+        id: production
+        shell: bash -el {0}
+        run: |
+          set -euo pipefail
+          python pipeline/season1_factory.py --start-episode 1 --end-episode 8 --align-python /tmp/align-env/bin/python
+
+      - name: Prepare approved episodes for Dropbox delivery
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p delivery
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          for n in range(1,9):
+              d=Path(f"output/s1e{n:02d}")
+              q=d/"final-qc.json"
+              if not q.exists(): continue
+              r=json.loads(q.read_text())
+              if r.get("final_qc") != "PASS": continue
+              dest=Path("delivery")/f"S1E{n:02d}"
+              dest.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(d/"episode.mp4",dest/"episode.mp4")
+          PY
+
+      - name: Upload final-QC-PASS episodes to Dropbox
+        if: success() && secrets.DROPBOX_ACCESS_TOKEN != ''
+        env:
+          DROPBOX_ACCESS_TOKEN: \${{ secrets.DROPBOX_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if find delivery -type f -name episode.mp4 -size +10k | grep -q .; then
+            python pipeline/dropbox_upload.py --source delivery --remote-root "/AI Series Studio/04_Episodes/Season 1"
+          else
+            echo "No episode passed Final QC; Dropbox upload correctly skipped."
+          fi
+
+      - name: Create GitHub Release fallback when Dropbox token is empty
+        if: success() && secrets.DROPBOX_ACCESS_TOKEN == ''
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(delivery/S1E*/episode.mp4)
+          if [ \${#files[@]} -gt 0 ]; then
+            gh release create "season1-final-qc-\${GITHUB_RUN_NUMBER}" "\${files[@]}" \
+              --title "Season 1 — Final QC approved episodes" \
+              --notes "Only Final-QC-PASS episodes. Branch: production/s1e01-draft-clips."
+          else
+            echo "No episode passed Final QC; no release created."
+          fi
+
+      - name: Commit production report to the production branch only
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$TARGET_BRANCH"
+          git checkout "$TARGET_BRANCH"
+          git pull --rebase origin "$TARGET_BRANCH"
+          git add docs/season1-factory-line-report.md docs/rights-evidence.json docs/rights-evidence.md docs/licenses/MOSS-TTS-Nano-LICENSE.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "production: record Season 1 factory line evidence [skip ci]"
+            git push origin HEAD:"$TARGET_BRANCH"
+          fi
+
+      - name: Upload full factory evidence and media artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: season1-factory-line-run-\${{ github.run_number }}
+          path: |
+            output/
+            docs/season1-factory-line-report.md
+            docs/rights-evidence.json
+            docs/rights-evidence.md
+            docs/licenses/MOSS-TTS-Nano-LICENSE.txt
+          if-no-files-found: warn
+          retention-days: 90
