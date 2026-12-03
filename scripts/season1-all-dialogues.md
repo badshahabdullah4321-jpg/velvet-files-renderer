@@ -9,8 +9,8 @@
 
 Batch 1 (S1E01 Clips 03–09 and S1E02 Clips 01–09): 16 files verified; all marked NEEDS POLISH, not POLISHED. Remaining 54 entries are PENDING.
 
-- [ ] S1E01 Clip 01 — PENDING
-- [ ] S1E01 Clip 02 — PENDING
+- [x] S1E01 Clip 01 — EXISTING DRAFT (pre-existing)
+- [x] S1E01 Clip 02 — EXISTING DRAFT (pre-existing)
 - [ ] S1E01 Clip 03 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
 - [ ] S1E01 Clip 04 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
 - [ ] S1E01 Clip 05 — NEEDS POLISH (verified existing draft; see docs/batch1-wordcount.md)
