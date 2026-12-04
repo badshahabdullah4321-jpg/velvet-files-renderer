@@ -53,7 +53,7 @@
 **Approved facts:** Peter Hales stands before the H-06 vault door; Adrian holds the closed X-14 folder; the sign says “sealed files require Rule Seven”; Adrian has one signature and must obtain a second; Peter points to the logbook; Adrian signs and leaves the file sealed.
 
 1. **H-06 threshold — establishing move.** Slow dolly toward the steel vault door and the sign reading exactly “sealed files require Rule Seven”. The corridor is quiet, practical and institutional.
-2. **Peter at the door — medium rear three-quarter.** An older? **Do not specify age or appearance.** Show only Peter's back/shoulders, hands held behind him, facing the visitor. No face or costume identifiers.
+2. **Peter at the door — medium rear three-quarter.** Show only Peter's back/shoulders, hands held behind him, facing the visitor. Do not specify age, face or costume identifiers.
 3. **One signature — desk insert.** X-14 remains closed against Adrian's chest in the foreground; the logbook on the desk shows one existing signature line completed and the second authorization line still empty. Do not invent signature text or a time.
 4. **The instruction — controlled gesture.** Peter's hand points toward the logbook. Adrian's hand writes only in the appropriate log field; keep handwriting unreadable and do not invent a date or reason.
 5. **Leave it sealed — corridor retreat.** Rear tracking shot as Adrian walks away carrying the still-closed X-14 folder. The vault door remains shut behind him.
