@@ -1,0 +1,91 @@
+name: Kaggle GPU POC
+
+on:
+  workflow_dispatch:
+    inputs:
+      kaggle_username:
+        description: "Your Kaggle username (not email)"
+        required: true
+        type: string
+      run_gpu:
+        description: "Actually start the GPU notebook (uses Kaggle quota)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-s1e01-gpu-poc
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade kaggle
+
+      - name: Prepare Kaggle kernel folder
+        env:
+          KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
+          RUN_GPU: ${{ inputs.run_gpu }}
+        run: |
+          set -euo pipefail
+          mkdir -p .kaggle-submit
+          cp notebooks/s1e01_gpu_autoswitch_poc.ipynb .kaggle-submit/notebook.ipynb
+          python - <<'PY'
+          import json, os
+          username = os.environ["KAGGLE_USERNAME"].strip()
+          if not username or "/" in username or " " in username:
+              raise SystemExit("Invalid Kaggle username input.")
+          meta = {
+              "id": f"{username}/the-black-index-s1e01-gpu-poc",
+              "title": "The Black Index S1E01 GPU POC",
+              "code_file": "notebook.ipynb",
+              "language": "python",
+              "kernel_type": "notebook",
+              "is_private": "true",
+              "enable_gpu": "true" if os.environ["RUN_GPU"].lower() == "true" else "false",
+              "enable_internet": "true",
+              "machine_shape": "NvidiaTeslaT4" if os.environ["RUN_GPU"].lower() == "true" else ""
+          }
+          with open(".kaggle-submit/kernel-metadata.json", "w", encoding="utf-8") as f:
+              json.dump(meta, f, indent=2)
+          PY
+
+      - name: Validate Kaggle credentials
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KAGGLE_API_TOKEN:-}" ]; then
+            echo "Missing repository secret KAGGLE_API_TOKEN."
+            exit 1
+          fi
+
+      - name: Submit without running (safe default)
+        if: inputs.run_gpu == false
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: kaggle kernels push -p .kaggle-submit --no-run
+
+      - name: Submit and run on Kaggle GPU
+        if: inputs.run_gpu == true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: kaggle kernels push -p .kaggle-submit --accelerator NvidiaTeslaT4 --timeout 21600
+
+      - name: Show submitted kernel handle
+        if: always()
+        run: echo "Kernel handle: see the Kaggle username and slug entered when this workflow was dispatched."
