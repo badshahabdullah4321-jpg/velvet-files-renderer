@@ -14,7 +14,8 @@
       "duration_seconds": 5,
       "prompt_status": "READY",
       "prompt": "A restrained live-action cinematic shot of a sealed file, kept closed, in a secure archive-vault setting. The camera makes a slow, physically coherent push-in toward the sealed file; subtle environmental motion only, natural lens depth, realistic material response, controlled practical low-key lighting, fine film texture, photorealistic live-action cinematography. No person or face is visible. The seal remains intact and the case never opens. No readable text, no invented labels, no logos, no extra props, no new story information.",
-      "visual_source_status": "SOURCE_PRESENT"
+      "visual_source_status": "SOURCE_PRESENT",
+      "queue_action": "RUN"
     },
     {
       "clip_id": "S1E01-C02",
@@ -23,7 +24,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E01-C03",
@@ -32,7 +34,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E01-C04",
@@ -41,7 +44,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E01-C05",
@@ -50,7 +54,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E01-C06",
@@ -59,7 +64,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E01-C07",
@@ -68,7 +74,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E01-C08",
@@ -77,7 +84,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E01-C09",
@@ -86,7 +94,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C01",
@@ -95,7 +104,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C02",
@@ -104,7 +114,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C03",
@@ -113,7 +124,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C04",
@@ -122,7 +134,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C05",
@@ -131,7 +144,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C06",
@@ -140,7 +154,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C07",
@@ -149,7 +164,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C08",
@@ -158,7 +174,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E02-C09",
@@ -167,7 +184,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C01",
@@ -176,7 +194,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C02",
@@ -185,7 +204,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C03",
@@ -194,7 +214,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C04",
@@ -203,7 +224,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C05",
@@ -212,7 +234,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C06",
@@ -221,7 +244,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C07",
@@ -230,7 +254,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C08",
@@ -239,7 +264,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E03-C09",
@@ -248,7 +274,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C01",
@@ -257,7 +284,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C02",
@@ -266,7 +294,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C03",
@@ -275,7 +304,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C04",
@@ -284,7 +314,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C05",
@@ -293,7 +324,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C06",
@@ -302,7 +334,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C07",
@@ -311,7 +344,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C08",
@@ -320,7 +354,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E04-C09",
@@ -329,7 +364,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C01",
@@ -338,7 +374,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C02",
@@ -347,7 +384,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C03",
@@ -356,7 +394,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C04",
@@ -365,7 +404,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C05",
@@ -374,7 +414,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C06",
@@ -383,7 +424,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C07",
@@ -392,7 +434,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C08",
@@ -401,7 +444,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E05-C09",
@@ -410,7 +454,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C01",
@@ -419,7 +464,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C02",
@@ -428,7 +474,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C03",
@@ -437,7 +484,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C04",
@@ -446,7 +494,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C05",
@@ -455,7 +504,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C06",
@@ -464,7 +514,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C07",
@@ -473,7 +524,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C08",
@@ -482,7 +534,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E06-C09",
@@ -491,7 +544,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C01",
@@ -500,7 +554,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C02",
@@ -509,7 +564,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C03",
@@ -518,7 +574,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C04",
@@ -527,7 +584,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C05",
@@ -536,7 +594,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C06",
@@ -545,7 +604,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C07",
@@ -554,7 +614,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C08",
@@ -563,7 +624,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E07-C09",
@@ -572,7 +634,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C01",
@@ -581,7 +644,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C02",
@@ -590,7 +654,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C03",
@@ -599,7 +664,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C04",
@@ -608,7 +674,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C05",
@@ -617,7 +684,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C06",
@@ -626,7 +694,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C07",
@@ -635,7 +704,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C08",
@@ -644,7 +714,8 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     },
     {
       "clip_id": "S1E08-C09",
@@ -653,7 +724,14 @@
       "duration_seconds": 5,
       "prompt_status": "MISSING",
       "prompt": null,
-      "visual_source_status": "MISSING"
+      "visual_source_status": "MISSING",
+      "queue_action": "SKIP"
     }
-  ]
+  ],
+  "queue_policy": {
+    "execution": "RUN_ALL",
+    "ready_clip_action": "RUN",
+    "missing_prompt_action": "SKIP",
+    "dropbox": "OPTIONAL"
+  }
 }
