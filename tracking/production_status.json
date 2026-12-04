@@ -1,0 +1,31 @@
+{
+  "project": "THE VELVET FILES",
+  "show": "THE BLACK INDEX",
+  "episode": "S1E01",
+  "status_schema": "production-status-v1",
+  "production_started_definition": "Code + Tracker + Notebook structural verification passes in GitHub Actions. This status does not mean GPU rendering has started or completed.",
+  "code_phase": {
+    "status": "PENDING_GITHUB_ACTIONS",
+    "checks": [
+      "Notebook JSON structural validation",
+      "Nine unique tracker clip slots and required columns",
+      "Prompt sections and approved/missing/test-only slot rules",
+      "S1E01 episode configuration"
+    ],
+    "runner": "GitHub Actions"
+  },
+  "gpu_phase": {
+    "status": "NOT_STARTED",
+    "trigger": "Separate GPU execution phase; requires an actually available external GPU runtime and its authorized credentials/quota.",
+    "colab_browser_dependency": false,
+    "automatic_execution_claim": false
+  },
+  "dropbox": {
+    "status": "OPTIONAL",
+    "required_for_code_phase": false,
+    "required_for_gpu_phase": false
+  },
+  "publishing": {
+    "status": "BLOCKED_PENDING_EXPLICIT_USER_APPROVAL"
+  }
+}
