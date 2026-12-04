@@ -125,7 +125,7 @@ def main() -> int:
         raise RuntimeError("Final MP4 is unexpectedly small; refusing Dropbox delivery.")
     folder = os.environ.get(
         "DROPBOX_DESTINATION_FOLDER",
-        "/AI Series Studio/04_Episodes/Season 1/S1E01",
+        "/AI Series Studio/07_Final_Masters/S1E01",
     ).rstrip("/")
     token = get_access_token()
     # Create the episode folder; an existing-folder conflict is expected and safe.
