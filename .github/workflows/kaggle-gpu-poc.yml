@@ -152,5 +152,5 @@ jobs:
           DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
           DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
           DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
-          DROPBOX_DESTINATION_FOLDER: "/AI Series Studio/04_Episodes/Season 1/S1E01"
+          DROPBOX_DESTINATION_FOLDER: "/AI Series Studio/07_Final_Masters/S1E01"
         run: python scripts/dropbox_upload_episode.py kaggle-output
