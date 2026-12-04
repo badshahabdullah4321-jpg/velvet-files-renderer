@@ -54,12 +54,8 @@ try:
     for n in range(7,10):
         if not re.search(rf"(?im)^### Clip 0{n}\b", prompt):
             fail(f"Clip {n:02d} heading is missing.")
-    for n in range(7,10):
-        section_start = prompt.find(f"### Clip {n:02d}")
-        section_end = prompt.find("### Clip ", section_start + 1)
-        section = prompt[section_start: section_end if section_end >= 0 else len(prompt)]
-        if "TEST ONLY" not in section and "NOT FOR PUBLISH" not in section:
-            fail(f"Clip {n:02d} must be marked TEST ONLY / NOT FOR PUBLISH.")
+    if "Website free tiers" not in prompt or "TEST ONLY / NOT FOR PUBLISH" not in prompt:
+        fail("Website fallback outputs must be globally locked as TEST ONLY / NOT FOR PUBLISH.")
 except Exception as exc: fail(f"Prompt pack validation failed: {exc}")
 
 # Episode source-of-truth check.
