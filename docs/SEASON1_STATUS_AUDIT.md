@@ -39,8 +39,10 @@ Updated: 2026-12-04
 - Kaggle Actions run #4 failed before confirmed Kaggle notebook upload because the supplied display name `The Dominions` is not a valid username/handle.
 - The workflow now accepts an exact Kaggle handle or public Kaggle profile URL. The exact handle is never inferred from a display name.
 - The Kaggle secret is a user-managed Actions secret; never paste it into chat.
-- The notebook now fails closed before loading model weights while the configured model route is 480p and the approved POC requires 720p-native motion.
-- The notebook has a 30 fps final-export path with motion interpolation, but this code has not been runtime-tested on Kaggle. Interpolation artifacts require visual review.
+- The user has approved a revised POC route: Wan 2.1 T2V-1.3B at 832×480 / 81 frames / 16 fps, Real-ESRGAN x2plus to 1664×960, RIFE 2x interpolation, then FFmpeg 30 fps / 1920×1080 / 5.00-second export.
+- RIFE doubles 16 fps to 32 fps; the final conversion resamples 32 to 30 fps while trimming the clip. RIFE frames are interpolated estimates, not newly generated Wan motion.
+- Notebook code now stops if RIFE pretrained weights are missing. Exact RIFE weight provenance/licensing is not yet verified.
+- The pipeline has not been runtime-tested on Kaggle. No GPU generation or final MP4 is claimed.
 - No GPU generation has been run by the failed upload-only workflow.
 - No verified Google Drive review upload or Dropbox upload is recorded.
 - TinyFish browser automation is blocked by its negative wallet balance and is not part of the free workflow.
