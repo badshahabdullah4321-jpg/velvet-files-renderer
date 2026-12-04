@@ -2,6 +2,8 @@
 
 Updated: 2026-12-04
 
+**Runtime correction:** Wan 2.1 480p scheduler shift is set to `3.0` in the notebook, matching the current Diffusers Wan guidance. The T4 generation test is still pending.
+
 ## Locked test pipeline
 
 1. **Genuine motion generation:** Wan 2.1 T2V-1.3B Diffusers at 832×480, 81 frames, encoded at 16 fps. The Wan 2.1 model card identifies T2V-1.3B as the 480p model; do not describe it as native 720p or native 1080p.
