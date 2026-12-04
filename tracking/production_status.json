@@ -5,7 +5,7 @@
   "status_schema": "production-status-v1",
   "production_started_definition": "Code + Tracker + Notebook structural verification passes in GitHub Actions. This status does not mean GPU rendering has started or completed.",
   "code_phase": {
-    "status": "PENDING_GITHUB_ACTIONS",
+    "status": "PENDING_FINAL_CI",
     "checks": [
       "Notebook JSON structural validation",
       "Nine unique tracker clip slots and required columns",
