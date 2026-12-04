@@ -133,7 +133,7 @@ def main() -> int:
         request_json(API + "/files/create_folder_v2", {"path": folder, "autorename": False}, token)
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", "replace")
-        if "path/conflict/folder" not in body and "folder" not in body.lower():
+        if "path/conflict/folder" not in body:
             raise
     result = api_upload(token, source, folder + "/S1E01_FINAL.mp4")
     print(json.dumps({
