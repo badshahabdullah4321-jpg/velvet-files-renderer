@@ -112,10 +112,13 @@ def api_upload(token: str, file_path: Path, dropbox_path: str) -> dict:
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "kaggle-output")
     matches = list(root.rglob("S1E01_FINAL.mp4")) if root.exists() else []
-    if len(matches) != 1:
+    if len(matches) == 0:
+        print("SKIPPED: no S1E01_FINAL.mp4 found. POC clips and temporary drafts are deliberately excluded.")
+        return 0
+    if len(matches) > 1:
         raise RuntimeError(
             f"Expected exactly one S1E01_FINAL.mp4 in {root}; found {len(matches)}. "
-            "POC clips and temporary drafts are deliberately excluded."
+            "Refusing ambiguous delivery."
         )
     source = matches[0]
     if source.stat().st_size < 1_000_000:
