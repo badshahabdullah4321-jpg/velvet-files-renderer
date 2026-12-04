@@ -14,16 +14,32 @@
     ],
     "runner": "GitHub Actions"
   },
+  "storage": {
+    "primary": "Dropbox",
+    "connector_status": "ACTIVE",
+    "connector_verified": true,
+    "account_identity_verified": true,
+    "drive_plugin": "DISABLED_FOR_THIS_WORKFLOW",
+    "paths": {
+      "final_masters": "/AI Series Studio/07_Final_Masters",
+      "qc_and_rights": "/AI Series Studio/06_QC_and_Rights",
+      "production_working_files": "/AI Series Studio",
+      "story_bibles": "/AI Series Studio/01_Story_Bibles",
+      "scripts": "/AI Series Studio/02_Scripts",
+      "assets": "/AI Series Studio/03_Assets",
+      "episodes": "/AI Series Studio/04_Episodes",
+      "teasers": "/AI Series Studio/05_Teasers",
+      "backups": "/AI Series Studio/08_Backups"
+    },
+    "folder_paths_verified": true,
+    "github_actions_upload_status": "NOT_YET_VERIFIED",
+    "no_google_drive_dependency": true
+  },
   "gpu_phase": {
     "status": "NOT_STARTED",
     "trigger": "Separate GPU execution phase; requires an actually available external GPU runtime and its authorized credentials/quota.",
     "colab_browser_dependency": false,
     "automatic_execution_claim": false
-  },
-  "dropbox": {
-    "status": "OPTIONAL",
-    "required_for_code_phase": false,
-    "required_for_gpu_phase": false
   },
   "publishing": {
     "status": "BLOCKED_PENDING_EXPLICIT_USER_APPROVAL"
