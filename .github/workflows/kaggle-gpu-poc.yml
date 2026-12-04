@@ -23,7 +23,7 @@ concurrency:
 jobs:
   submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 360
     steps:
       - name: Checkout selected branch
         uses: actions/checkout@v4
@@ -95,3 +95,56 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: kaggle kernels push -p .kaggle-submit --accelerator NvidiaTeslaT4 --timeout 21600
+
+
+  deliver-to-dropbox:
+    needs: submit
+    if: inputs.run_gpu == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout delivery uploader
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade kaggle
+      - name: Wait for Kaggle render to finish
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
+        run: |
+          set -euo pipefail
+          KERNEL="${KAGGLE_USERNAME}/the-black-index-s1e01-gpu-poc"
+          for attempt in $(seq 1 2160); do
+            STATUS="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
+            echo "$STATUS"
+            if echo "$STATUS" | grep -Eiq 'COMPLETE|SUCCEEDED|SUCCESS'; then
+              echo "KAGGLE_RENDER_STATUS=complete" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            if echo "$STATUS" | grep -Eiq 'ERROR|FAILED|CANCELLED'; then
+              echo "Kaggle render failed; Dropbox upload blocked."
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "Timed out waiting for Kaggle render; Dropbox upload blocked."
+          exit 1
+      - name: Download Kaggle outputs
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
+        run: |
+          set -euo pipefail
+          mkdir -p kaggle-output
+          kaggle kernels output "${KAGGLE_USERNAME}/the-black-index-s1e01-gpu-poc" -p kaggle-output --force
+      - name: Deliver final episode to Dropbox
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+          DROPBOX_DESTINATION_FOLDER: "/AI Series Studio/04_Episodes/Season 1/S1E01"
+        run: python scripts/dropbox_upload_episode.py kaggle-output
