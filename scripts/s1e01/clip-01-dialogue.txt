@@ -1,0 +1,61 @@
+NADIA: This is the sealed file. We do not open it.
+
+ELIAS: Why show us a file we cannot open?
+
+NADIA: Because the file exists, and the seal exists. That is the fact we start from.
+
+MARCO: What is inside the file?
+
+PETER HALES: I cannot tell you what is inside. My role is gatekeeper, not opener.
+
+NADIA: The file is X-14. X-14 is the central sealed case. The case is closed until the rule is met.
+
+ELIAS: What is the rule?
+
+NADIA: The rule is R-7. R-7 needs two authorized signatures to open X-14.
+
+MARCO: Two signatures? Who signs?
+
+PETER HALES: Two authorized signatures, from the authorized list. No names are given.
+
+ELIAS: Where is X-14 kept?
+
+NADIA: X-14 is kept in H-06. H-06 is the archive vault.
+
+MARCO: Can we see H-06?
+
+PETER HALES: You can see the vault door. You cannot see inside the vault.
+
+NADIA: The vault is closed. The file is sealed. The rule is clear.
+
+ELIAS: What do we know about the witness?
+
+NADIA: Witness identity missing. We do not have a verified witness name.
+
+MARCO: What about the ledger?
+
+PETER HALES: Ledger existence still missing. We have no verified ledger.
+
+ELIAS: And the credential?
+
+NADIA: Credential owner still missing. We have no verified owner.
+
+MARCO: So three facts are missing?
+
+PETER HALES: Three facts are missing, and six records identities are missing. Do not invent them.
+
+ELIAS: What do we have then?
+
+NADIA: We have a sealed file, a rule, a vault, and a gatekeeper. That is enough to start.
+
+MARCO: One file, one rule, one vault.
+
+PETER HALES: One file, one rule, one vault, one gatekeeper. Evidence first.
+
+ELIAS: Can we preserve what we have?
+
+NADIA: Preserved. The seal, the rule, and the vault are recorded, and the missing facts are marked missing.
+
+MARCO: Missing stays missing.
+
+PETER HALES: Missing stays missing until a source is produced.
