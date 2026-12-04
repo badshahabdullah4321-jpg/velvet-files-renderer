@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       kaggle_username:
-        description: "Your Kaggle username (not email)"
+        description: "Exact Kaggle username or public Kaggle profile URL (not display name)"
         required: true
         type: string
       run_gpu:
