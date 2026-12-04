@@ -1,55 +1,28 @@
-# S1E01 GPU POC — Audit and next actions
+# S1E01 Clip 01 — approved 480p to 1080p POC route
 
 Updated: 2026-12-04
 
-## Verified GitHub Actions state
+## Locked test pipeline
 
-- Workflow run #4 (ID 47238093070) completed with failure.
-- The submitted input was the display name `The Dominions`, which contains spaces and is not accepted as a Kaggle username/handle.
-- The failure occurred before a successful Kaggle notebook submission. No Kaggle upload is confirmed.
-- `run_gpu=false`; no Kaggle GPU execution was requested by this run.
-- The GitHub workflow now accepts either the exact Kaggle handle or a public profile URL such as `https://www.kaggle.com/<handle>`; it extracts and validates the handle before creating metadata.
-- Never infer a Kaggle handle from a display name.
+1. **Genuine motion generation:** Wan 2.1 T2V-1.3B Diffusers at 832×480, 81 frames, encoded at 16 fps. The Wan 2.1 model card identifies T2V-1.3B as the 480p model; do not describe it as native 720p or native 1080p.
+2. **Spatial upscale:** Real-ESRGAN x2plus, producing 1664×960 frames.
+3. **Frame interpolation:** RIFE ECCV2022, 2x interpolation. At 16 fps input, the RIFE output cadence is 32 fps by default. This is estimated/interpolated motion, not new Wan-generated motion.
+4. **Delivery conversion:** FFmpeg converts 32 fps to 30 fps, scales proportionally to fill 1920×1080, crops the small vertical excess (no stretching), and trims to exactly 5.00 seconds / 150 frames.
 
-## Model / resolution verification
+The 81-frame Wan sequence is a 4k+1 temporal frame count. At 16 fps its encoded duration is approximately 5.0625 seconds; the final 5.00-second export is trimmed after interpolation. The source aspect ratio 832:480 is 1.7333, slightly narrower than 16:9; fill-and-crop preserves geometry.
 
-The official Wan 2.1 documentation lists T2V-1.3B as a 480p model and marks its 1.3B task as unsupported for 720p in the task-resolution table. It notes that 1.3B may produce 720p but with less stable results; its recommended operating point is 480p. Sources:
-- https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers
-- https://github.com/Wan-Video/Wan2.1
+## Important limits / gates
 
-The approved project POC requires genuine 720p motion followed by 1080p upscale and 30 fps delivery. Therefore the currently coded 832x480 Wan 2.1 1.3B route is not an acceptable silent substitute.
+- RIFE interpolation is not native generated motion and may introduce warping, ghosting or temporal artifacts. Human review is mandatory.
+- The notebook clones the RIFE code repository but intentionally stops if pretrained `.pkl` weights are absent from `rife/train_log/`. The RIFE repository code is MIT licensed; exact pretrained-weight provenance and licensing must be verified separately before release.
+- The pipeline has been edited but not runtime-tested on Kaggle. No model weights were downloaded, no GPU generation was run, and no MP4 was produced by this commit.
+- Wan model loading, dependency compatibility, T4 VRAM behavior, Real-ESRGAN x2 runtime, RIFE weight availability and final visual quality remain unverified.
+- Final QC must include 1920×1080, 30 fps, exactly 5 seconds, 150 frames, SHA-256, watermark scan and human visual approval.
+- Publishing remains blocked until user approval.
 
-## Notebook changes committed
+## Official technical references
 
-- Final delivery target is explicitly 1920x1080 at 30 fps.
-- Native generation cadence is separated from final delivery fps.
-- The 30 fps export uses FFmpeg motion interpolation; interpolation artifacts still require visual review.
-- The current 832x480 model configuration now fails closed before model weights are loaded. This prevents accidental GPU quota use on an unapproved lower-resolution route.
-- Wan 2.2 Q4 remains unavailable until an exact checkpoint, loader compatibility, license notice, model size and T4 memory behavior are independently verified.
-- Notebook remains a scaffold; it has not been runtime-tested on Kaggle.
-
-## QC tool added
-
-`tools/clip01_qc.py` checks a generated MP4 for:
-- 1920x1080 dimensions
-- 30 fps
-- 5-second duration (±0.10 seconds)
-- non-empty file
-- actual SHA-256
-
-Watermark, motion quality, canon, commercial rights and human review remain separate manual gates.
-
-## Remaining blockers
-
-1. Exact Kaggle public profile URL or handle is needed to retry upload-only.
-2. A verified 720p-native Wan route and T4-compatible loader are needed before GPU generation.
-3. User must explicitly authorize GPU quota use before any generation run.
-4. Actual MP4, metadata, SHA-256, watermark review and human visual approval are still missing.
-
-## Locked constraints
-
-- Free routes only; no paid top-ups or subscriptions.
-- No multi-account quota evasion, VRAM pooling or hidden quota bypass.
-- No GPU run without explicit user approval.
-- No claim of completion without verifiable output artifacts.
-- YouTube publishing remains blocked until user approval.
+- Wan 2.1 model/resolution documentation: https://github.com/Wan-Video/Wan2.1
+- Real-ESRGAN model names and x2plus support: https://github.com/xinntao/Real-ESRGAN
+- RIFE ECCV2022 README and CLI: https://github.com/hzwer/ECCV2022-RIFE
+- RIFE license: https://github.com/hzwer/ECCV2022-RIFE/blob/main/LICENSE
