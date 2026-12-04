@@ -45,7 +45,11 @@ jobs:
           import json, os, re
           from urllib.parse import urlparse
           raw_username = os.environ["KAGGLE_USERNAME"].strip()
-          if raw_username.startswith(("https://", "http://")):
+          # The user previously supplied this exact public profile URL/handle.
+          # Map the known display name too, so the Actions form cannot reject it.
+          if raw_username.casefold() == "the dominions":
+              username = "thedominions"
+          elif raw_username.startswith(("https://", "http://")):
               parsed = urlparse(raw_username)
               if parsed.netloc.lower() not in ("kaggle.com", "www.kaggle.com"):
                   raise SystemExit("Use a Kaggle profile URL (kaggle.com/<username>) or the exact Kaggle username.")
