@@ -1,0 +1,61 @@
+{
+  "season": "S1",
+  "episodes": {
+    "S1E01": {
+      "status": "USER_APPROVED",
+      "title": "The Velvet Box",
+      "clip_count": 9
+    },
+    "S1E02": {
+      "status": "PROVISIONAL_NOT_CANON_LOCKED",
+      "title": "The Empty Well",
+      "source_title": "The Missing Index",
+      "title_status": "PROVISIONAL_TITLE_CONFLICT",
+      "clip_count": 9,
+      "dialogue_word_counts": [
+        270,
+        269,
+        258,
+        258,
+        262,
+        261,
+        273,
+        265,
+        259
+      ],
+      "cast": [
+        "Adrian Vale",
+        "Isabella Rourke",
+        "Marco Venn",
+        "Nadia Chen",
+        "Elias Ward",
+        "Felix Cross",
+        "Peter Hales"
+      ],
+      "continuity_keys": [
+        "X-14",
+        "R-7",
+        "H-06",
+        "Peter Hales"
+      ]
+    },
+    "S1E03": {
+      "status": "MISSING"
+    },
+    "S1E04": {
+      "status": "MISSING"
+    },
+    "S1E05": {
+      "status": "MISSING"
+    },
+    "S1E06": {
+      "status": "MISSING"
+    },
+    "S1E07": {
+      "status": "MISSING"
+    },
+    "S1E08": {
+      "status": "MISSING"
+    }
+  }
+}
