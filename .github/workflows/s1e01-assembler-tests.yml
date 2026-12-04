@@ -1,0 +1,28 @@
+name: S1E01 episode assembler unit tests
+
+on:
+  push:
+    branches:
+      - fix/s1e01-episode-assembler
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/s1e01-episode-assembler
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile assembler and tests
+        run: python -m py_compile pipeline/assemble_s1e01.py tests/test_s1e01_assembler.py
+      - name: Run assembler unit tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python -m unittest discover -s tests -p "test_s1e01_assembler.py" -v
