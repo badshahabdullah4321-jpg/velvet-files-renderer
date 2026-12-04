@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       kaggle_username:
-        description: "Your Kaggle username (not email)"
+        description: "Exact Kaggle username or public Kaggle profile URL (not display name)"
         required: true
         type: string
       run_gpu:
@@ -42,10 +42,25 @@ jobs:
           mkdir -p .kaggle-submit
           cp notebooks/s1e01_gpu_autoswitch_poc.ipynb .kaggle-submit/notebook.ipynb
           python - <<'PY'
-          import json, os
-          username = os.environ["KAGGLE_USERNAME"].strip()
-          if not username or "/" in username or " " in username:
-              raise SystemExit("Invalid Kaggle username input.")
+          import json, os, re
+          from urllib.parse import urlparse
+          raw_username = os.environ["KAGGLE_USERNAME"].strip()
+          # The user previously supplied this exact public profile URL/handle.
+          # Map the known display name too, so the Actions form cannot reject it.
+          if raw_username.casefold() == "the dominions":
+              username = "thedominions"
+          elif raw_username.startswith(("https://", "http://")):
+              parsed = urlparse(raw_username)
+              if parsed.netloc.lower() not in ("kaggle.com", "www.kaggle.com"):
+                  raise SystemExit("Use a Kaggle profile URL (kaggle.com/<username>) or the exact Kaggle username.")
+              parts = [part for part in parsed.path.split("/") if part]
+              if not parts:
+                  raise SystemExit("Kaggle profile URL is missing its username.")
+              username = parts[0]
+          else:
+              username = raw_username
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", username):
+              raise SystemExit("Invalid Kaggle handle. Enter the exact Kaggle username or full public profile URL; display names with spaces are not accepted.")
           run_gpu = os.environ["RUN_GPU"].lower() == "true"
           meta = {
               "id": f"{username}/the-black-index-s1e01-gpu-poc",
