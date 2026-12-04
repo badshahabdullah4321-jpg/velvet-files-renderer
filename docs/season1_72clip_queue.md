@@ -8,7 +8,7 @@
 - Final method: Wan 2.2 Q4 → Wan 2.1 T2V-1.3B 480p fallback → Real-ESRGAN upscale to 1920×1080. 480p is native Wan fallback; upscaled output must not be described as native 1080p.
 - Method 2: TEST ONLY. No Method 2 output may enter the final master.
 - LTX: diagnostic/test-only route pending separate license/runtime clearance; excluded from final master.
-- Provider order requested: Kaggle → Colab → Saturn → Paperspace. Only Kaggle notebook upload and Colab link are verified; automatic provider switching/checkpoint transfer to all four is NOT configured or verified. Handoff is manual until implemented.
+- Provider order requested: Colab (primary) → Kaggle → Saturn → Paperspace. Only Kaggle notebook upload and Colab link are verified; automatic provider switching/checkpoint transfer to all four is NOT configured or verified. Handoff is manual until implemented.
 - No multiple accounts, no VRAM pooling, no quota bypass, no fabricated SHA. Missing data remains `MISSING`.
 - YouTube publishing: BLOCKED pending final QC and explicit user approval.
 - Important duration note: this requested 9 × 5-second structure makes each episode 45 seconds. Season 1 totals 360 seconds (6 minutes), not the earlier 15–20 minutes per episode requirement.
