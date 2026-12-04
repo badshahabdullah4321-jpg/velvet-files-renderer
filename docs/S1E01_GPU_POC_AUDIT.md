@@ -2,39 +2,54 @@
 
 Updated: 2026-12-04
 
-## Verified state
+## Verified GitHub Actions state
 
-- GitHub Actions workflow run 47238093070 completed with failure.
-- The failure occurred before the Kaggle CLI submission: the input `The Dominions` was rejected because it is a display name containing spaces, not a valid Kaggle handle.
-- `KAGGLE_API_TOKEN` was present as a configured Actions secret according to the run log (the value was masked).
+- Workflow run #4 (ID 47238093070) completed with failure.
+- The submitted input was the display name `The Dominions`, which contains spaces and is not accepted as a Kaggle username/handle.
+- The failure occurred before a successful Kaggle notebook submission. No Kaggle upload is confirmed.
 - `run_gpu=false`; no Kaggle GPU execution was requested by this run.
-- Therefore, no notebook upload and no GPU generation are confirmed by this run.
-- The S1E01 Clip 01 genuine-motion MP4 remains NOT GENERATED.
+- The GitHub workflow now accepts either the exact Kaggle handle or a public profile URL such as `https://www.kaggle.com/<handle>`; it extracts and validates the handle before creating metadata.
+- Never infer a Kaggle handle from a display name.
 
-## Notebook audit findings
+## Model / resolution verification
 
-The current notebook is a scaffold, not runtime-validated production automation.
+The official Wan 2.1 documentation lists T2V-1.3B as a 480p model and marks its 1.3B task as unsupported for 720p in the task-resolution table. It notes that 1.3B may produce 720p but with less stable results; its recommended operating point is 480p. Sources:
+- https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers
+- https://github.com/Wan-Video/Wan2.1
 
-1. Its Wan 2.1 T2V-1.3B fallback generates at 832×480, not the approved 720p genuine-motion POC target.
-2. It sets `FPS=24`, while the project delivery target is 30 FPS.
-3. Its current Real-ESRGAN stage upscales 480p frames directly to 1920×1080; this does not meet the agreed 720p-motion-then-1080p-upscale route.
-4. The Wan 2.2 TI2V-5B route is explicitly skipped on the reported 16 GB T4; no verified compatible quantized loader is configured.
-5. The notebook must not be launched for GPU generation until a 720p-capable, T4-compatible Wan route is verified and the frame-rate/output path is corrected.
-6. No still-image or Ken Burns fallback is allowed.
+The approved project POC requires genuine 720p motion followed by 1080p upscale and 30 fps delivery. Therefore the currently coded 832x480 Wan 2.1 1.3B route is not an acceptable silent substitute.
 
-## Safe next steps
+## Notebook changes committed
 
-1. Obtain the exact public Kaggle profile URL or handle. Do not infer a handle from the display name.
-2. Re-run the workflow with `run_gpu=false` to validate authentication and upload only.
-3. Independently validate a T4-compatible 720p genuine-motion model route, its exact checkpoint/license, memory use, and loader compatibility.
-4. Correct the notebook to 30 FPS and the approved 720p → 1080p output route before any GPU execution.
-5. Run the 5-second Clip 01 POC only after the user explicitly authorizes GPU quota use.
-6. Require actual MP4, ffprobe metadata, SHA-256, watermark scan, and human visual review. Publishing remains blocked pending explicit user approval.
+- Final delivery target is explicitly 1920x1080 at 30 fps.
+- Native generation cadence is separated from final delivery fps.
+- The 30 fps export uses FFmpeg motion interpolation; interpolation artifacts still require visual review.
+- The current 832x480 model configuration now fails closed before model weights are loaded. This prevents accidental GPU quota use on an unapproved lower-resolution route.
+- Wan 2.2 Q4 remains unavailable until an exact checkpoint, loader compatibility, license notice, model size and T4 memory behavior are independently verified.
+- Notebook remains a scaffold; it has not been runtime-tested on Kaggle.
+
+## QC tool added
+
+`tools/clip01_qc.py` checks a generated MP4 for:
+- 1920x1080 dimensions
+- 30 fps
+- 5-second duration (±0.10 seconds)
+- non-empty file
+- actual SHA-256
+
+Watermark, motion quality, canon, commercial rights and human review remain separate manual gates.
+
+## Remaining blockers
+
+1. Exact Kaggle public profile URL or handle is needed to retry upload-only.
+2. A verified 720p-native Wan route and T4-compatible loader are needed before GPU generation.
+3. User must explicitly authorize GPU quota use before any generation run.
+4. Actual MP4, metadata, SHA-256, watermark review and human visual approval are still missing.
 
 ## Locked constraints
 
 - Free routes only; no paid top-ups or subscriptions.
-- No multi-account quota evasion, VRAM pooling, or hidden quota bypass.
+- No multi-account quota evasion, VRAM pooling or hidden quota bypass.
 - No GPU run without explicit user approval.
 - No claim of completion without verifiable output artifacts.
 - YouTube publishing remains blocked until user approval.
