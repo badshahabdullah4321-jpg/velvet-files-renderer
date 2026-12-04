@@ -191,7 +191,7 @@ def validate_clip(root: Path, number: int, ffprobe: str) -> dict:
     audio_duration = float(audio_info.get("format", {}).get("duration", 0))
     if video_duration <= 0 or audio_duration <= 0:
         raise AssemblyError(f"INVALID_CLIP_DURATION:clip-{number:02d}")
-    if abs(video_duration - audio_duration) > 1.0:
+    if video_duration < audio_duration - 0.1 or video_duration > audio_duration + 1.0:
         raise AssemblyError(
             f"VIDEO_AUDIO_DURATION_MISMATCH:clip-{number:02d}:"
             f"{video_duration:.3f}:{audio_duration:.3f}")
