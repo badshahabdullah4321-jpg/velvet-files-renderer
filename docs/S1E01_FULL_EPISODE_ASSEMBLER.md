@@ -15,6 +15,18 @@ For each `output/s1e01/clip-01` through `clip-09`:
 
 The motion and voice durations must agree within one second. Subtitle cues must remain within their clip. The nine voice durations together must total 900–1200 seconds.
 
+## Verified repository state at implementation
+
+The production-branch file inventory was checked before this assembler was added:
+
+- Genuine-motion `motion.mp4` inputs: **0**.
+- Per-clip `voice.wav` inputs in the required layout: **0**.
+- Per-clip `captions.srt` inputs in the required layout: **0**.
+- Existing still-image files under clip folders: **16**.
+- Existing Clip 01/02 video receipts are not evidence of genuine AI motion; the recorded Clip 01 receipt explicitly identifies a temporary stills render.
+
+Therefore this change delivers the missing final episode assembly code and its input contract, but **does not claim that S1E01 has been rendered or that the assembler has passed an end-to-end media run**. Unit tests are committed; a CI run has not been observed yet. The code must be runtime-tested once the genuine-motion clip inputs exist.
+
 ## Run
 
 ```bash
