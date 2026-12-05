@@ -1,0 +1,58 @@
+name: FFmpeg 1080p Render
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/render_stills_episode.py"
+      - ".github/workflows/ffmpeg-render.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run a 60-second smoke render or render a full episode manifest"
+        type: choice
+        options: [smoke, episode]
+        default: smoke
+      manifest:
+        description: "Episode manifest path (episode mode only)"
+        required: false
+        default: "production/episode-01/manifest.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ffmpeg-render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    # Standard ubuntu-latest on this PUBLIC repository is free and unlimited.
+    # Fail closed if the repository is made private; never use larger runners.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --no-cache-dir "Pillow>=10,<13"
+      - name: 1080p smoke render
+        if: github.event_name == 'push' || inputs.mode == 'smoke' || inputs.mode == ''
+        run: |
+          python scripts/render_stills_episode.py --smoke-seconds 60 --output artifacts/ffmpeg-smoke-1080p.mp4
+      - name: Full episode render
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'episode'
+        run: |
+          python scripts/render_stills_episode.py --manifest "${{ inputs.manifest }}" --require-episode-duration --output artifacts/episode-1080p.mp4
+      - name: Upload render and receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-render-output
+          path: artifacts/
+          retention-days: 3
