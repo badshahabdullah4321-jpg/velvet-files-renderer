@@ -28,7 +28,7 @@ concurrency:
 jobs:
   render:
     # Standard ubuntu-latest on this PUBLIC repository is free and unlimited.
-    # Fail closed if the repository is made private; never use larger runners.
+    # Fail closed if the repository becomes private; never use larger runners.
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -56,3 +56,50 @@ jobs:
           name: ffmpeg-render-output
           path: artifacts/
           retention-days: 3
+
+  fallback_gitlab:
+    needs: [render]
+    if: always() && needs.render.result == 'failure' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check GitLab free quota and trigger isolated fallback
+        env:
+          GITLAB_API_TOKEN: ${{ secrets.GITLAB_API_TOKEN }}
+          RENDER_MODE: ${{ inputs.mode || 'smoke' }}
+          RENDER_MANIFEST: ${{ inputs.manifest || 'production/episode-01/manifest.json' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GITLAB_API_TOKEN:-}" ]; then
+            echo "FALLBACK BLOCKED: add GITLAB_API_TOKEN as a repository Actions secret; no GitLab job was started."
+            exit 1
+          fi
+          curl --fail --silent --show-error \
+            --header "PRIVATE-TOKEN: ${GITLAB_API_TOKEN}" \
+            "https://gitlab.com/api/v4/namespaces/149105087" -o gitlab-usage.json
+          python - <<'PY'
+          import json, sys
+          d=json.load(open("gitlab-usage.json", encoding="utf-8"))
+          u=d.get("ci_minutes_usage")
+          if not isinstance(u, dict):
+              sys.exit("FALLBACK BLOCKED: GitLab did not expose namespace usage; refusing to risk paid minutes.")
+          limit=int(d.get("shared_runners_minutes_limit") or 0)
+          used=int(u.get("monthly_minutes_used") or 0)
+          purchased=int(u.get("purchased_minutes_used") or 0)
+          extra=int(d.get("extra_shared_runners_minutes_limit") or 0)
+          remaining=max(0, limit-used)
+          print(f"GitLab free compute remaining: {remaining}; purchased usage: {purchased}; extra allocation: {extra}")
+          if limit <= 0 or purchased > 0 or extra > 0 or remaining < 120:
+              sys.exit("FALLBACK BLOCKED: require at least 120 unused free minutes and zero paid-minute allocation/usage.")
+          open("gitlab-free-minutes.txt","w").write(str(remaining))
+          PY
+          remaining="$(cat gitlab-free-minutes.txt)"
+          curl --fail --silent --show-error --request POST \
+            --header "PRIVATE-TOKEN: ${GITLAB_API_TOKEN}" \
+            --form "ref=ci/ffmpeg-fallback" \
+            --form "variables[GITLAB_FREE_QUOTA_VERIFIED]=YES" \
+            --form "variables[GITLAB_FREE_MINUTES_REMAINING]=${remaining}" \
+            --form "variables[GITLAB_PURCHASED_MINUTES_ALLOWED]=NO" \
+            --form "variables[RENDER_MODE]=${RENDER_MODE}" \
+            --form "variables[RENDER_MANIFEST]=${RENDER_MANIFEST}" \
+            "https://gitlab.com/api/v4/projects/89693553/pipeline"
